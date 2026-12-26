@@ -1,0 +1,969 @@
+
+\pdfcompresslevel=9
+\pdfobjcompresslevel=2
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Radiative Cooling Caps Atmospheric Outflow from Planets of Any Shape, Spin and Tide},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bOmega}{\boldsymbol{\Omega}}
+\newcommand{\btau}{\boldsymbol{\tau}}
+\newcommand{\Dom}{\mathcal{D}}
+\newcommand{\PhiEff}{\Phi_{\mathrm{eff}}}
+\newcommand{\dPhi}{\Delta\Phi}
+\newcommand{\Mdot}{\dot{M}}
+\newcommand{\PXUV}{\mathcal{P}_{\mathrm{XUV}}}
+\newcommand{\Ein}{E_{\mathrm{in}}}
+\newcommand{\Ftot}{F_{\mathrm{tot}}}
+\newcommand{\Fnonadv}{\mathcal{F}_{\mathrm{non\text{-}adv}}}
+\newcommand{\Fcond}{\mathcal{F}_{\mathrm{cond}}}
+\newcommand{\Qabs}{Q_{\mathrm{abs}}}
+\newcommand{\Lcool}{\Lambda_{\mathrm{cool}}}
+\newcommand{\Ggrav}{G_{\mathrm{grav}}}
+\newcommand{\Gmax}{G_{\max}}
+\newcommand{\Gopen}{G_{\mathrm{open}}}
+\newcommand{\GammaThree}{\Gamma_{\mathrm{3D}}}
+\newcommand{\GammaZero}{\Gamma_{0}}
+\newcommand{\Ktide}{K_{\mathrm{tide}}}
+\newcommand{\Seff}{\mathcal{S}_{\mathrm{eff}}}
+\newcommand{\Srot}{\mathcal{S}_{\mathrm{rot}}}
+\newcommand{\Sdip}{\mathcal{S}_{\mathrm{dip}}}
+\newcommand{\Ndot}{\dot{N}}
+\newcommand{\Nphot}{\dot{\mathcal{N}}_\gamma^{\mathrm{abs}}}
+\newcommand{\Vint}{V_{\mathrm{int}}}
+\newcommand{\Pcond}{\mathcal{P}_{\mathrm{cond}}}
+\newcommand{\Scond}{\dot{S}_{\mathrm{cond}}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\mH}{m_{\mathrm{H}}}
+\newcommand{\vesc}{v_{\mathrm{esc}}}
+\newcommand{\vth}{v_{\mathrm{th}}}
+
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Radiative cooling caps atmospheric outflow]{Radiative Cooling Caps Atmospheric Outflow from Planets of Any Shape, Spin and Tide}
+\author{Dave Goel}
+\subjclass[2020]{Primary 85A20; Secondary 76N15, 76W05, 80A21}
+\keywords{atmospheric escape, energy-limited escape, hydrodynamic outflow, radiative cooling, Roche potential, Gauss's law, coarea formula, magnetohydrodynamics, thermal conduction, exobase, exoplanets}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25655145}{December 26, 2026, 11:50 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/HFJCG.WCVTH}{mathpreprints.org/HFJCG.WCVTH}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+How fast can a planet lose its atmosphere to space? Estimates usually combine an energy budget with a fitted heating efficiency and with approximate factors for tides and rotation. We prove five theorems in three dimensions that need no fitted efficiency. They are conditional on stated physical inputs, such as a lower bound $\Lambda_0\rho^2$ on the radiative cooling of gas of density $\rho$. The main tool is Gauss's law. Through each level surface of the combined gravitational, tidal and centrifugal potential, the total gravity of a planet of given mass is the same for every shape and every tide, and rotation only lowers it. (1)~If a steady flow rises everywhere in a shell between two such surfaces, and no net heat or work flows inward, then the mass-loss rate has an explicit ceiling. For weak cooling it is the energy limit. For strong cooling it grows only like the $2/3$ power of the input power, and at a fixed tidal factor the mass of the planet cancels. (2)~For turbulent flows that also fall back, but receive no mean energy from above, a ceiling holds at a given rms speed. (3)~A magnetic field that closes part of each surface lowers both strong-cooling ceilings, for a dipole by factors in closed form. (4)~Without rotation, and if the conductivity depends only on temperature, the average heat conducted down through a shell depends only on the temperatures on its two boundary surfaces, whatever the gas does in between. The entropy produced by conduction has a sharp lower bound. (5)~The absorbed stellar power has a ceiling without an assumed absorption radius, and the flux of particles that escape from the exobase has a sharp ceiling in terms of density and kinetic temperature. Computed steady winds in one, two and three dimensions obey the bounds that apply to them. With a reference cooling rate for hydrogen, we estimate for which of 5,531 known exoplanets cooling limited the escape in their youth.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/HFJCG.WCVTH}{mathpreprints.org/HFJCG.WCVTH} and \href{https://github.com/david44hello/paper_atmospheric_escape_bounds/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 11:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25655145}{doi:10.5281/zenodo.25655145} (latest \href{https://doi.org/10.5281/zenodo.25655144}{25655144}) \textperiodcentered{} \href{https://github.com/david44hello/paper_atmospheric_escape_bounds/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+The escape of atmospheres to space shapes planets. It stripped primordial hydrogen from early Venus and Mars~\cite{watson1981,kasting1983,jakosky2018,brain2016}, it divides planets with atmospheres from airless worlds along the ``Cosmic Shoreline''~\cite{zahnle2017}, and it sculpts the short-period Neptunian desert~\cite{mazeh2016} and the radius valley between rocky super-Earths and volatile-rich sub-Neptunes~\cite{owen2013,lopez2013,fulton2017,owen2017,ginzburg2018,owen2019}. Escaping gas is now seen directly on close-in exoplanets in hydrogen Lyman-$\alpha$, H-$\alpha$~\cite{yan2018} and metastable helium at $10{,}830\,\text{\AA}$~\cite{vidalmadjar2003,lecavelier2010,ehrenreich2015,bourrier2018,spake2018,nortmann2018,allart2018,lampon2021,zhang2022,kirk2022}, and spacecraft have measured it at Mars and Pluto~\cite{jakosky2018,gladstone2019,gronoff2020}. This paper asks how large the mass-loss rate $\Mdot$ of a planet can be, and answers with upper bounds that hold in three dimensions and contain no fitted efficiency.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.74\textwidth]{fig1_universal_escape_law.pdf}
+\caption{\textbf{The ceiling of Theorem~\ref{thm:roche-holder}.} The part $y$ of the input power that lifts gas, against the cooling parameter $\GammaThree$; both are defined in~\eqref{eq:intro-transcendental}. Navy: the ceiling $y_*(\GammaThree)$ that~\eqref{eq:intro-transcendental} implies; the shaded region above it is excluded under the hypotheses of the theorem. Dashed: the simpler cubic bound $y + 2\GammaThree y^3 \le 1$, at most $7.14\%$ higher. Dotted: the energy limit $y = 1$ and the strong-cooling law $(2\GammaThree)^{-1/3}$. Circles: solutions of the mass and energy balances that reach the ceiling. Orange: a pressureless flow that also obeys the momentum equation. Triangles: $32$ steady one-dimensional winds (four of them, two without cooling and two with $\GammaThree$ below the plotted range, are placed at the left edge). Squares, diamonds and the plus sign: $15$ two- and three-dimensional simulations; the run with the plus sign has some falling gas and belongs to Theorem~\ref{thm:recomb}(a). For the runs with a magnetic dipole, $\Gmax$ is replaced by the largest open flux. Red stars: $11$ observed exoplanets, placed at $\GammaZero$, which has $4\pi G M_p$ in place of $\Gmax$. The stars are estimates and not tests of the theorem, because they use a reference value of $\Lambda_0$, an absorption radius equal to the planetary radius, and an approximate tidal factor. HD~73583\,b lies at $1.25$ times the estimated ceiling, and at $0.41$ times if the absorption radius is doubled.}
+\label{fig:universal-law}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.68\textwidth]{fig4_exoplanet_demographics.pdf}
+\caption{\textbf{Where cooling limits escape.} Estimated ceiling $y_*(\GammaZero)$ of Theorem~\ref{thm:roche-holder} for confirmed planets of the NASA Exoplanet Archive at an age of $100$ million years, when stars are bright in X-rays and extreme ultraviolet light ($L_{\mathrm{XUV}} = 10^{-3}\min(L_{\mathrm{bol}}, 10\,L_\odot)$, absorption radius $R_p$, reference cooling $\Lambda_0 = 5.4\times 10^{-37}\,\mathrm{W\,m^3}/\mH^2$, tidal factor of Erkaev et al.~\cite{erkaev2007}). Of the $5{,}531$ planets with complete data inside their Roche lobes, $5{,}170$ lie in the plotted range. For $64.1\%$ of the $5{,}531$ cooling dominates ($\GammaZero > 1$), and for $48.8\%$ if $\Lambda_0$ is four times smaller. The colour scale saturates below $y_* = 0.05$. Boxes: reference regions for the radius valley ($725$ planets) and the Neptunian desert ($197$ planets). Red stars: the $12$ planets of Table~\ref{tab:obs-outflows} with observed escape.}
+\label{fig:demographics}
+\end{figure}
+
+\paragraph{What was known.}
+Most of the analytic theory of hydrodynamic escape is one-dimensional or approximate. After Parker's theory of the solar wind~\cite{parker1958}, Watson, Donahue and Walker~\cite{watson1981} computed the maximum flux of a spherical atmosphere together with the depth at which it is heated and the heat that it conducts downward (their Eqs.~15--17 and Appendix). Later work condensed this into the energy-limited formula $\Mdot_{\mathrm{EL}} = \varepsilon\,\pi R_{\mathrm{XUV}}^2 R_p F_{\mathrm{XUV}}/(G M_p)$ with an empirical heating efficiency $\varepsilon \sim 0.1$ to $0.3$~\cite{lammer2003}. Erkaev et al.~\cite{erkaev2007} added the approximate tidal factor $1 - \frac{3}{2\xi_R} + \frac{1}{2\xi_R^3}$, where $\xi_R$ is the Roche-lobe radius in units of the planetary radius. Krenn et al.~\cite{krenn2021} examined where such formulas apply, and Vissapragada et al.~\cite{vissapragada2022} derived a ceiling on the efficiency of isothermal Parker winds that are driven by photoionization. At high irradiation radiative losses break the linear law. Murray-Clay, Chiang and Murray~\cite{murrayclay2009} found $\Mdot \propto F_{\mathrm{XUV}}^{1/2}$ when recombination balances ionization, and Owen and Alvarez~\cite{owen2016} described the photon-limited regime. An analytic model of the efficiency across these regimes is due to Mitani, Nakatani and Kuiper~\cite{mitani2025}.
+
+Planetary magnetic fields hold gas on closed field lines~\cite{adams2011,trammell2011,owen2014}, although simulations can also show little net suppression or a slight increase~\cite{carolan2021}. Numerical models cover radiation hydrodynamics in one dimension~\cite{yelle2004,tian2005,salz2016,kubyshkina2018,caldiroli2021} and outflows in stellar tides in three~\cite{sethi2026}. The kinetic theory of the exobase, above which collisions are rare, goes back to Jeans and Chamberlain~\cite{chamberlain1963,hunten1973,catling2017}. We know of no earlier upper bound on $\Mdot$ from the conservation laws that holds for oblate, rotating and tidally distorted planets in three dimensions without a fitted efficiency.
+
+\paragraph{The idea.}
+Let $\PhiEff$ be the sum of the gravitational potential of the planet, the tidal potential of the star and the centrifugal potential, in a frame that rotates with angular velocity $\bOmega$. We cut the atmosphere into its level surfaces $\Sigma_\phi = \{\PhiEff = \phi\}$ instead of spheres. With the gravitational constant $G$, a planet of mass $M_p$ then satisfies
+\begin{equation}
+\label{eq:intro-gauss}
+\Ggrav(\phi) := \oint_{\Sigma_\phi} |\nabla\PhiEff|\dd S = 4\pi G M_p - 2\Omega^2 \Vint(\phi) \le \Gmax \le 4\pi G M_p,
+\end{equation}
+where $\Vint(\phi)$ is the volume inside $\Sigma_\phi$, and $\Gmax$ is the value of $\Ggrav$ on the lowest surface $\Sigma_{\Phi_0}$. This is Gauss's law of gravity, and it is classical for rotating stars~\cite{tassoul2000}. Without rotation the total gravity through every level surface is $4\pi G M_p$, for every oblateness ($J_2, J_4, \dots$) and every tide. Rotation only lowers it. The potential difference across the atmosphere, the energy budget and $\Vint(\phi)$ still depend on the geometry. We combine~\eqref{eq:intro-gauss} with Federer's coarea formula~\cite{federer1969}, which turns volume integrals of heating and cooling into integrals over the levels $\phi$, and with H\"older's inequality on each surface.
+
+\paragraph{Results.}
+We work on a shell $\Phi_0 < \PhiEff < \Phi_L$ of closed level surfaces around the planet, inside its Roche lobe, and write $\dPhi = \Phi_L - \Phi_0$. The input power $\Ein$ is the radiative heating of the shell plus the energy that enters through its lower surface. The complete hypotheses stand in the theorems of Section~\ref{sec:theory}.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=3pt]
+\item \emph{Cooling caps a rising outflow} (Theorem~\ref{thm:roche-holder}). Let the gas rise everywhere in a steady flow, let it radiate energy at the rate $\Lambda_0\rho^2$ per volume or faster, where $\rho$ is its density and $\Lambda_0 > 0$, and let heat conduction, viscosity and electromagnetic fields carry no net energy inward through the level surfaces. Then
+\begin{equation}
+\label{eq:intro-transcendental}
+1 - y \ge \GammaThree\, y^2 \ln\!\left(1 + \frac{1}{\GammaThree\, y^2}\right), \qquad y := \frac{\Mdot\dPhi}{\Ein}, \qquad \GammaThree := \frac{\Lambda_0 \Ein}{2\Gmax(\dPhi)^2},
+\end{equation}
+and therefore $y + 2\GammaThree y^3 \le 1$ (Figure~\ref{fig:universal-law}). For weak cooling this is the energy limit $\Mdot \le \Ein/\dPhi$, with the exact potential difference in place of an approximate tidal factor. For strong cooling it gives
+\begin{equation}
+\label{eq:intro-strong}
+\Mdot \le \left(\frac{4\pi R_0}{\Lambda_0\Ktide}\right)^{1/3}\Ein^{2/3}, \qquad \Ktide := \frac{\dPhi}{G M_p/R_0},
+\end{equation}
+where $R_0$ is a reference radius of the planet. At a fixed tidal factor $\Ktide$ the mass of the planet cancels. On a non-rotating sphere the bound~\eqref{eq:intro-transcendental} is sharp in the reduced class in which only mass and energy have to balance. With rotation a second ceiling also holds, and it is tighter for strong cooling. A pressureless flow that also obeys the momentum equation reaches $2^{-1/3} \approx 79.4\%$ of it for strong cooling. The best constant for all Euler flows is not known. Figure~\ref{fig:demographics} estimates for which known planets cooling matters.
+\item \emph{A bound for falling and turbulent gas} (Theorem~\ref{thm:recomb}). If gas may also sink, in a steady or a statistically steady flow with a mean outward mass flux and no mean energy inflow from above, then
+\[
+\Mdot\dPhi + \frac{\Lambda_0\dPhi}{4\pi G M_p u_{\mathrm{eff}}^2}\Mdot^2 \le \Ein,
+\]
+where $u_{\mathrm{eff}}$ is a gravity-weighted rms speed across the level surfaces. This contains the energy limit and, for strong heating, a three-dimensional form of the $\Ein^{1/2}$ law of Murray-Clay et al.~\cite{murrayclay2009}. The balance of ions alone, with no assumption on the cooling, gives the photon limit of Owen and Alvarez~\cite{owen2016} for the net flux of escaping ions, and a recombination bound beyond the ionization front.
+\item \emph{Closed magnetic field lines lower the strong-cooling ceilings} (Theorem~\ref{thm:mhd}). If closed field lines cover a fixed part of each level surface and no gas crosses there, only the gravity through the open part counts. This gives $y^2 + 2\GammaZero\Seff y^3 \le 1$, where $\GammaZero$ is $\GammaThree$ with $\Gmax$ replaced by $4\pi G M_p$, and $\Seff \ge 1$ is an average over the shell of the inverse open flux. For a centered dipole on a non-rotating sphere whose closed zone reaches a given equatorial radius $R_A$, we compute $\Seff = \Sdip(R_A/R_0)$ in closed form, with $\Sdip \sim R_A/R_0$ for a large closed zone. At equal input, the strong-cooling ceiling of (1) is multiplied by $\Sdip^{-1/3}$, and that of (2), for an equal bound on the rms speed, by $\Sdip^{-1/2}$.
+\item \emph{An identity for downward conduction} (Theorem~\ref{thm:conduction}). Below the level $\Phi_m$ of the temperature maximum heat is conducted down, and Theorem~\ref{thm:roche-holder} does not apply there. For a scalar conductivity $\kappa(T) > 0$ and $\Omega = 0$, the downward conducted power through $\Sigma_\phi$, averaged over $\Phi_0 < \phi < \Phi_m$, equals
+\[
+\frac{4\pi G M_p}{\Phi_m - \Phi_0}\left[\bar{K}(\Phi_m) - \bar{K}(\Phi_0)\right], \qquad K(T) = \int_{T_0}^{T}\kappa(\theta)\dd\theta,
+\]
+where $T_0$ is a reference temperature and the bar is the gravity-weighted average over a level surface. This holds for every flow between the two surfaces, and rotation adds an explicit volume term. We derive a necessary condition for a hydrostatic atmosphere, under a sign condition on the energy flux through its outer boundary, and a sharp lower bound on the entropy that conduction produces.
+\item \emph{Ceilings on absorbed starlight and on particle escape} (Theorem~\ref{thm:closure}). For parallel starlight we bound the absorbed power without assuming an absorption radius, provided that the outer halo radiates no more than this absorbed power plus the energy that enters from below. At an exobase with number density $n$, particle mass $m$, escape speed $\vesc$ and kinetic temperature $T_{\mathrm{kin}}$, which is defined by the full second moment of the velocity, the flux of escaping particles satisfies
+\begin{equation}
+\label{eq:intro-kinetic}
+j_{\mathrm{esc}} \le n\min\!\left(\sqrt{\frac{3\kB T_{\mathrm{kin}}}{m}},\;\frac{3\kB T_{\mathrm{kin}}}{m\vesc}\right)
+\end{equation}
+for every velocity distribution, thermal or not, and both branches are sharp.
+\end{enumerate}
+
+\paragraph{What the bounds do not say.}
+The theorems are conditional on their hypotheses and on physical inputs that must be supplied: the cooling coefficient $\Lambda_0$ and, where they occur, the speed $u_{\mathrm{eff}}$, the open part of the magnetic field and the volume of the outer halo. Theorems~\ref{thm:roche-holder}--\ref{thm:mhd} bound the net mass flux through the level surfaces of the shell. Gas that crosses the top surface can still fall back if that surface lies inside the Roche lobe. Lyman-$\alpha$ cooling has no universal lower bound of the form $\Lambda_0\rho^2$, so our comparisons with observed planets are estimates at a reference value of $\Lambda_0$ and not tests of the theorems.
+
+\paragraph{Organization.}
+Section~\ref{sec:theory} proves the theorems. Section~\ref{sec:comparison} summarizes the comparison with simulations and observations. Section~\ref{sec:scope} says how each hypothesis can fail and lists open questions. Appendix~\ref{app:details} contains two longer calculations, and Appendix~\ref{sec:numerics} gives the numerical and observational details.
+
+\section{Exact Three-Dimensional Laws of Planetary Atmospheric Escape}
+\label{sec:theory}
+
+We formulate the three-dimensional (3D) conservation laws on an arbitrary nested Roche equipotential shell and prove Theorems~\ref{thm:roche-holder}--\ref{thm:closure} directly from first principles. Throughout this section, $\Dom \subset \R^3$ denotes the atmospheric domain, while $\bOmega \in \R^3$ (with scalar magnitude $\Omega := |\bOmega| \ge 0$) denotes the constant frame angular velocity.
+
+\subsection{Geometric Setup, Coarea, and Exact Gauss's Law of Gravity}
+\label{sec:setup}
+
+Let $G$ be the gravitational constant and let $M_p > 0$ be the planetary mass contained within a compact planetary interior $B_p \subset \R^3$. In a frame rotating at constant angular velocity $\bOmega \in \R^3$, define the effective gravitational--tidal--centrifugal potential
+\begin{equation}
+\label{eq:phi-eff}
+\PhiEff(\br) := \Phi_{\mathrm{grav}}(\br) + \Phi_{\mathrm{tide}}(\br) - \frac{1}{2}|\bOmega \times \br|^2,
+\end{equation}
+where $\Phi_{\mathrm{grav}}$ is the planetary gravitational potential---permitting arbitrary planetary multipoles ($J_2, J_4, \dots$), with $\nabla^2\Phi_{\mathrm{grav}} = 4\pi G\rho_{\mathrm{int}}$ inside $B_p$ and $\nabla^2\Phi_{\mathrm{grav}} = 0$ outside $B_p$ when atmospheric self-gravity is negligible (see Remark~\ref{rem:selfgrav})---and $\Phi_{\mathrm{tide}}$ is the gravitational potential of all external bodies (host star, companion stars, moons) located strictly outside the planetary Roche lobe, so $\nabla^2\Phi_{\mathrm{tide}} = 0$ inside the Roche lobe. (In~\eqref{eq:phi-eff}, either the coordinate origin $\br = \mathbf{0}$ lies on the rotation axis through the system barycenter with $B_p$ centered at $\br_p$, or $\br = \mathbf{0}$ is placed at the planet center with the affine orbital centripetal-balance term absorbed into the harmonic potential $\Phi_{\mathrm{tide}}$.) Consequently, throughout the atmospheric domain $\Dom \subset \R^3 \setminus B_p$,
+\begin{equation}
+\label{eq:laplacian-phi}
+\nabla^2 \PhiEff(\br) = -2\Omega^2 \qquad \forall\,\br \in \Dom.
+\end{equation}
+
+Fix base and escape potential levels $\Phi_0 < \Phi_L \le \Phi_{L_1}$ (where $\Phi_{L_1}$ is the first Roche/Lagrange saddle level, or $\Phi_L = 0$ for an isolated non-rotating planet escaping to infinity), with potential drop $\dPhi := \Phi_L - \Phi_0 > 0$, and let $R_0 > 0$ denote a chosen planetary reference base radius (e.g., the equatorial or volume-equivalent radius of $\Sigma_{\Phi_0}$, reducing to the base sphere radius when $\Sigma_{\Phi_0} = \{r = R_0\}$). Define the nested planetary atmospheric shell $\Dom$ to be the \emph{connected planetary component} enclosing $B_p$ of the preimage
+\begin{equation}
+\label{eq:domain}
+\Dom \subset \{\br \in \R^3 \setminus B_p : \Phi_0 < \PhiEff(\br) < \Phi_L\}
+\end{equation}
+(excluding any exterior disconnected branches beyond the centrifugal or Roche saddle where $\PhiEff$ drops again), with equipotential level surfaces $\Sigma_\phi := \{\br \in \overline{\Dom} : \PhiEff(\br) = \phi\}$ for $\phi \in [\Phi_0, \Phi_L]$. Assume that every interior level $\Sigma_\phi$ ($\phi \in [\Phi_0, \Phi_L)$) is a compact, closed surface enclosing $B_p$, with $\PhiEff < \phi$ on the planetary side and $\PhiEff > \phi$ on the exterior side. Let $\Vint(\phi)$ denote the 3D volume enclosed inside $\Sigma_\phi$ (including $B_p$). When $\Phi_L = \Phi_{L_1}$ touches the critical saddle or $\Phi_L = 0$ corresponds to an unbounded isolated shell, all surface-flux identities and bounds below are understood by taking regular closed subshells $[\Phi_0, \Phi_L']$ with $\Phi_L' \uparrow \Phi_L$ assuming finite limiting fluxes $\Ftot(\Phi_L) := \lim_{\Phi_L'\uparrow\Phi_L}\Ftot(\Phi_L')$ and $\PXUV := \lim_{\Phi_L'\uparrow\Phi_L}\int_{\Phi_0}^{\Phi_L'}\tilde{Q}\dd\phi < \infty$.
+
+\begin{lemma}[Equipotential Regularity, Coarea, and Exact Gauss's Law of Gravity]
+\label{lem:gauss}
+Let $\PhiEff \in C^\infty(\overline{\Dom})$ satisfy~\eqref{eq:laplacian-phi} on the nested Roche shell $\Dom$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{(Morse--Sard regularity)} For Lebesgue-almost every $\phi \in (\Phi_0, \Phi_L)$, $\Sigma_\phi$ is a smooth, compact, oriented $2$-manifold with $|\nabla\PhiEff| > 0$ everywhere on $\Sigma_\phi$, outward unit normal $\bn = \nabla\PhiEff/|\nabla\PhiEff|$, and $\nabla\PhiEff\cdot\bn = |\nabla\PhiEff|$. Even if $\Phi_L = \Phi_{L_1}$ touches the critical Roche saddle $L_1$ where $\nabla\PhiEff = \mathbf{0}$, the set of critical values has one-dimensional Lebesgue measure zero.
+\item \emph{(Exact Gauss's law on arbitrary oblate/tidal equipotentials)} For a.e.\ $\phi \in (\Phi_0, \Phi_L)$,
+\begin{equation}
+\label{eq:gauss-law}
+\Ggrav(\phi) := \oint_{\Sigma_\phi} |\nabla\PhiEff|\dd S = \oint_{\Sigma_\phi} \nabla\PhiEff\cdot\dd\mathbf{S} = 4\pi G M_p - 2\Omega^2 \Vint(\phi),
+\end{equation}
+which is non-increasing in $\phi$ and satisfies
+\begin{equation}
+\label{eq:gmax}
+0 < \Ggrav(\phi) \le \Gmax := 4\pi G M_p - 2\Omega^2 \Vint(\Phi_0) \le 4\pi G M_p,
+\end{equation}
+provided $\Ggrav(\Phi_L) > 0$. In particular, when $\Omega = 0$, $\Ggrav(\phi) \equiv 4\pi G M_p$ identically for all planetary multipoles ($J_2, J_4, \dots$) and all external tidal fields. (The rotating Gauss-law identity~\eqref{eq:gauss-law} with $-2\Omega^2\Vint(\phi)$ is classical in rotating stellar structure~\cite{tassoul2000}; here we pair it with Federer's coarea formula to bound 3D planetary atmospheric escape.)
+\item \emph{(Coarea formula)} For every measurable $f \ge 0$ (or $f \in L^1(\Dom)$),
+\begin{equation}
+\label{eq:coarea}
+\int_{\Dom} f(\br)\dd V = \int_{\Phi_0}^{\Phi_L} \left(\oint_{\Sigma_\phi} \frac{f(\br)}{|\nabla\PhiEff(\br)|}\dd S\right)\dd\phi.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~By Sard's theorem and the Regular Value Theorem, the set of critical values $\{\PhiEff(\br) : \nabla\PhiEff(\br) = \mathbf{0}\}$ has one-dimensional Lebesgue measure zero; every regular level $\Sigma_\phi$ is a smooth compact $2$-manifold without boundary whose outward unit normal (pointing toward increasing $\PhiEff$) is $\bn = \nabla\PhiEff/|\nabla\PhiEff|$.
+(2)~Apply the Gauss--Ostrogradsky divergence theorem to $\nabla\PhiEff$ over the interior region $D_\phi := \mathrm{Int}(\Sigma_\phi)$ bounded by $\Sigma_\phi$. Inside $D_\phi$, $\int_{B_p}\nabla^2\Phi_{\mathrm{grav}}\dd V = 4\pi G M_p$, $\nabla^2\Phi_{\mathrm{tide}} = 0$ (all external masses lie outside $D_\phi$), and $\nabla^2(-\frac{1}{2}|\bOmega\times\br|^2) = -2\Omega^2$ throughout $D_\phi$, yielding~\eqref{eq:gauss-law}. Because $\Vint(\phi)$ is non-decreasing across nested shells, $\Ggrav(\phi) \le \Ggrav(\Phi_0) = \Gmax \le 4\pi G M_p$.
+(3)~Applying Federer's coarea formula~\cite{federer1969} to the Lipschitz map $\PhiEff : \Dom \to (\Phi_0, \Phi_L)$ gives $\int_{\Dom} g|\nabla\PhiEff|\dd V = \int_{\Phi_0}^{\Phi_L}(\oint_{\Sigma_\phi} g\dd S)\dd\phi$. Setting $g = f/|\nabla\PhiEff|$ yields~\eqref{eq:coarea}, since $\PhiEff$ is real-analytic and non-constant on connected $\Dom$, so $\{\nabla\PhiEff = \mathbf{0}\}$ has zero three-dimensional Lebesgue measure.
+\end{proof}
+
+\begin{remark}[Atmospheric Self-Gravity]
+\label{rem:selfgrav}
+If steady atmospheric self-gravity ($\nabla^2\Phi_{\mathrm{grav}} = 4\pi G\rho$ inside $\Dom$) is retained and the nested level-set and coarea regularity hypotheses of Lemma~\ref{lem:gauss} continue to hold (as a density-dependent Poisson equation does not automatically preserve the real-analyticity argument of Lemma~\ref{lem:gauss}), $M_p$ in~\eqref{eq:gauss-law} becomes the enclosed mass $M_{\mathrm{enc}}(\phi) := M_p + M_{\mathrm{atm}}(\phi) \le M_p + M_{\mathrm{atm}}(\Phi_L)$, which varies with $\phi$ even at $\Omega = 0$. Consequently, replacing $M_p \mapsto M_p + M_{\mathrm{atm}}(\Phi_L)$ gives a conservative uniform upper bound $\Ggrav(\phi) \le 4\pi G(M_p + M_{\mathrm{atm}}(\Phi_L)) - 2\Omega^2\Vint(\Phi_0)$ that preserves the \emph{inequalities} of Theorems~\ref{thm:roche-holder}--\ref{thm:mhd} for steady potentials (whereas exact equalities, normalized geometric factors, dipole closed forms, and time-dependent self-gravity with $\partial_t\Phi_{\mathrm{grav}} \neq 0$ in Theorem~\ref{thm:recomb}a require re-derivation with variable $M_{\mathrm{enc}}(\phi)$). In Theorem~\ref{thm:conduction}, $\nabla^2\PhiEff = 4\pi G\rho - 2\Omega^2$ adds the explicit volume term $-4\pi G\int_{\Dom_m}\rho[g - \bar{g}(\Phi_0)]\dd V$ to Green's identity~\eqref{eq:green-master}.
+\end{remark}
+
+\subsection{Governing 3D Conservation Laws and Equipotential Energy Identity}
+\label{sec:conservation}
+
+Consider a steady 3D compressible radiative-hydrodynamic or magnetohydrodynamic (MHD) flow $(\rho, \bu, p, T, \bB)$ with density $\rho > 0$, velocity $\bu$, pressure $p$, temperature $T$, magnetic field $\bB$, specific internal energy $e$ and non-negative specific enthalpy $h = e + p/\rho \ge 0$ whose mass and total-energy flux vector fields $\mathbf{J}_m := \rho\bu$ and $\mathbf{J}_E := \rho\bu(\frac{1}{2}|\bu|^2 + h + \PhiEff) + \bq_{\mathrm{cond}} - \btau\cdot\bu + \bS_{\mathrm{Poynt}}$ are $C^1(\overline{\Dom})$ (or $W^{1,1}(\Dom)$ / divergence-measure vector fields whose distributional divergences lie in $L^1(\Dom)$ with compatible integrable normal traces on $\partial\Dom_\phi$):
+\begin{align}
+\nabla\cdot(\rho\bu) &= 0, \label{eq:mass-cons} \\
+\nabla\cdot\!\left[\rho\bu\!\left(\frac{1}{2}|\bu|^2 + h + \PhiEff\right) + \bq_{\mathrm{cond}} - \btau\cdot\bu + \bS_{\mathrm{Poynt}}\right] &= \Qabs(\br) - \Lcool(\br), \label{eq:energy-cons}
+\end{align}
+where $\bq_{\mathrm{cond}}$ is conductive heat flux, $\btau$ is the viscous stress tensor, $\bS_{\mathrm{Poynt}} = (\bE \times \bB)/\mu_0$ is the corotating Poynting flux (with the electric field $\bE$ and the vacuum permeability $\mu_0$), $\Qabs \ge 0$ is volumetric radiative (XUV/EUV/bolometric) heating, and $\Lcool \ge 0$ is volumetric radiative cooling. Whenever separate heating and cooling budgets are written (as in Lemma~\ref{lem:energy-flux} and Theorems~\ref{thm:roche-holder}--\ref{thm:mhd}), we assume separate integrability $\Qabs, \Lcool \in L^1(\Dom)$ (so $\PXUV := \int_{\Dom}\Qabs\dd V < \infty$ and $\int_{\Dom}\Lcool\dd V < \infty$ are each finite, preventing $\infty - \infty$ cancellations even on bounded regular shells). In the corotating frame, the Coriolis force $-2\rho\,\bOmega\times\bu$ satisfies $(-2\rho\,\bOmega\times\bu)\cdot\bu \equiv 0$ identically and performs zero mechanical work in~\eqref{eq:energy-cons}.
+
+By~\eqref{eq:mass-cons} and the divergence theorem on $\Dom_\phi := \{\Phi_0 < \PhiEff < \phi\}$, the mass-loss rate $\Mdot := \oint_{\Sigma_\phi} \rho u_n\dd S$ (with $u_n := \bu\cdot\bn$) is independent of $\phi \in [\Phi_0, \Phi_L]$. Define the outward non-gravitational energy flux, its non-advective component, the shell heating and cooling densities per unit potential, and the total available input power:
+\begin{align}
+\Ftot(\phi) &:= \oint_{\Sigma_\phi}\!\left[\rho u_n\!\left(\frac{1}{2}|\bu|^2 + h\right) + (\bq_{\mathrm{cond}} - \btau\cdot\bu + \bS_{\mathrm{Poynt}})\cdot\bn\right]\dd S, \label{eq:ftot} \\
+\Fnonadv(\phi) &:= \oint_{\Sigma_\phi} (\bq_{\mathrm{cond}} - \btau\cdot\bu + \bS_{\mathrm{Poynt}})\cdot\bn\dd S, \label{eq:fnonadv} \\
+\tilde{Q}(\phi) &:= \oint_{\Sigma_\phi}\frac{\Qabs}{|\nabla\PhiEff|}\dd S \ge 0, \qquad \tilde{C}(\phi) := \oint_{\Sigma_\phi}\frac{\Lcool}{|\nabla\PhiEff|}\dd S \ge 0, \label{eq:qtilde} \\
+\PXUV &:= \int_{\Dom}\Qabs\dd V = \int_{\Phi_0}^{\Phi_L}\tilde{Q}(\phi)\dd\phi, \qquad \Ein := \Ftot(\Phi_0) + \PXUV. \label{eq:ein}
+\end{align}
+Note that $\PXUV := \int_{\Dom}\Qabs\dd V$ denotes the total volumetric radiative heating deposited in $\Dom$ (distinguished from the attenuated incident stellar XUV power $\PXUV^{\mathrm{abs}}$ bounded in Theorem~\ref{thm:closure}a; the relation $\PXUV \le \PXUV^{\mathrm{abs}}$ holds specifically when the deposited heating $\Qabs$ originates solely from the modeled intercepted XUV beam with local thermalization efficiency $\le 1$, and does not control separate optical, FUV/NUV, or other non-XUV heating channels), and $\Ein$ explicitly includes base enthalpy/kinetic advective flux plus any base conductive, viscous, or Poynting flux $\Fnonadv(\Phi_0)$; downward conduction into the planetary interior ($\Fcond(\Phi_0) < 0$, where $\Fcond(\phi) := \oint_{\Sigma_\phi}\bq_{\mathrm{cond}}\cdot\bn\dd S$) strictly reduces $\Ein$.
+
+\begin{lemma}[Exact Equipotential Energy-Flux Identity]
+\label{lem:energy-flux}
+For any solution of~\eqref{eq:mass-cons}--\eqref{eq:energy-cons} with net source $\Qabs - \Lcool \in L^1(\Dom)$, define the shell-integrated net source $\tilde{S}(\phi) := \oint_{\Sigma_\phi}\frac{\Qabs - \Lcool}{|\nabla\PhiEff|}\dd S \in L^1(\Phi_0, \Phi_L)$; then the continuous normal-trace representative $\Ftot(\phi)$ across $\partial\Dom_\phi$ is absolutely continuous on $[\Phi_0, \Phi_L]$ and satisfies $\Ftot(\phi) - \Ftot(\Phi_0) + \Mdot(\phi - \Phi_0) = \int_{\Phi_0}^\phi \tilde{S}(\phi')\dd\phi'$. Under the separate integrability hypothesis $\Qabs, \Lcool \in L^1(\Dom)$ (so $\tilde{Q}, \tilde{C} \in L^1(\Phi_0, \Phi_L)$ separately with $\tilde{S} = \tilde{Q} - \tilde{C}$ a.e.), this splits for every $\phi \in [\Phi_0, \Phi_L]$ into finite separate budgets
+\begin{equation}
+\label{eq:energy-integral}
+\Ftot(\phi) - \Ftot(\Phi_0) + \Mdot(\phi - \Phi_0) = \int_{\Phi_0}^\phi \tilde{Q}(\phi')\dd\phi' - \int_{\Phi_0}^\phi \tilde{C}(\phi')\dd\phi',
+\end{equation}
+and for a.e.\ $\phi \in (\Phi_0, \Phi_L)$,
+\begin{equation}
+\label{eq:energy-ode}
+\frac{\dd\Ftot}{\dd\phi}(\phi) = \tilde{Q}(\phi) - \Mdot - \tilde{C}(\phi).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Integrate~\eqref{eq:energy-cons} over $\Dom_\phi = \{\Phi_0 < \PhiEff < \phi\}$ using the divergence theorem. Because $\PhiEff \equiv \phi$ on $\Sigma_\phi$ and $\PhiEff \equiv \Phi_0$ on $\Sigma_{\Phi_0}$, the gravitational potential flux difference simplifies identically to $\phi\oint_{\Sigma_\phi}\rho u_n\dd S - \Phi_0\oint_{\Sigma_{\Phi_0}}\rho u_n\dd S = \Mdot(\phi - \Phi_0)$. Applying the coarea formula~\eqref{eq:coarea} to the integrable net source $\Qabs - \Lcool \in L^1(\Dom)$ gives $\int_{\Phi_0}^\phi \tilde{S}(\phi')\dd\phi'$ directly, and separate integrability $\Qabs, \Lcool \in L^1(\Dom)$ allows splitting the integral into finite non-negative terms $\int_{\Phi_0}^\phi\tilde{Q}\dd\phi' - \int_{\Phi_0}^\phi\tilde{C}\dd\phi'$, yielding~\eqref{eq:energy-integral}; differentiating in $\phi$ via the Lebesgue differentiation theorem gives~\eqref{eq:energy-ode}.
+\end{proof}
+
+\subsection{Theorem 1: Exact 3D Roche--Gauss--H\"older Energy--Cooling Escape Law}
+\label{sec:thm1}
+
+\begin{theorem}[Exact 3D Roche--Gauss--H\"older Energy--Cooling Escape Law]
+\label{thm:roche-holder}
+Let $(\rho, \bu, h, \dots)$ satisfy~\eqref{eq:mass-cons}--\eqref{eq:energy-cons} with $\Qabs, \Lcool \in L^1(\Dom)$ on the nested Roche shell $\Dom = \{\Phi_0 < \PhiEff < \Phi_L\}$ with $\Ggrav(\Phi_L) > 0$, $\Mdot \ge 0$, $\Ein > 0$, $h \ge 0$, $\Qabs \ge 0$, and radiative cooling satisfying $\Lcool(\br) \ge \Lambda_0\rho(\br)^2$ ($\Lambda_0 > 0$; for $\Lambda_0 = 0$ the statement is $y \le 1$). Assume:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{(H1.1 Monotone ascent)} $u_n \ge 0$ on a.e.\ $\Sigma_\phi$ (or restrict to an escaping streamtube bundle $\Dom_{\mathrm{esc}} \subset \Dom$ satisfying $u_n \ge 0$ on a.e.\ $\Sigma_\phi \cap \Dom_{\mathrm{esc}}$ and full lateral energetic isolation on its lateral boundary $\Gamma_{\mathrm{lat}}$ with outward unit normal $\bn_{\mathrm{lat}}$, namely $\bu\cdot\bn_{\mathrm{lat}} = 0$ and $(\bq_{\mathrm{cond}} - \btau\cdot\bu + \bS_{\mathrm{Poynt}})\cdot\bn_{\mathrm{lat}} \ge 0$, in which case all quantities $\Mdot$, $\Ftot(\phi)$, $\Fnonadv(\phi)$, $\PXUV$, and $\Ein$ in (H1.2)--(H1.3) and~\eqref{eq:y-gamma} are evaluated strictly on $\Dom_{\mathrm{esc}}$ and the open-bundle flux $\int_{\Sigma_\phi\cap\Dom_{\mathrm{esc}}}|\nabla\PhiEff|\dd S$ is bounded by $\Gmax$);
+\item \emph{(H1.2 Non-negative interior non-advective flux)} $\Fnonadv(\phi) \ge 0$ for a.e.\ $\phi \in (\Phi_0, \Phi_L)$ (e.g., inviscid zero-conduction Euler/field-aligned ideal MHD, or an upper shell $[\Phi_m, \Phi_L]$ with $\Phi_0 < \Phi_m < \Phi_L$ on which equipotential-integrated non-advective flux is outward; downward conduction below the temperature maximum is treated in Theorem~\ref{thm:conduction});
+\item \emph{(H1.3 Non-negative exit budget)} $\Ftot(\Phi_L) \ge 0$ (which follows automatically from H1.1--H1.2 and $h \ge 0$ whenever $\Ftot$ is continuous up to $\Phi_L$, and is stated explicitly for weak/endpoint limits).
+\end{itemize}
+Define the dimensionless energy-limited efficiency and 3D cooling parameter
+\begin{equation}
+\label{eq:y-gamma}
+y := \frac{\Mdot\dPhi}{\Ein}, \qquad \GammaThree := \frac{\Lambda_0\Ein}{2\Gmax(\dPhi)^2} \qquad \left(= \frac{\Lambda_0\Ein}{8\pi G M_p(\dPhi)^2} \text{ when } \Omega = 0\right).
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{(Exact transcendental escape law)} $y \in [0, 1)$ satisfies
+\begin{equation}
+\label{eq:thm1-transcendental}
+1 - y \ge \GammaThree\, y^2 \ln\!\left(1 + \frac{1}{\GammaThree\, y^2}\right) \qquad (\text{RHS} := 0 \text{ at } y = 0),
+\end{equation}
+which defines a unique upper bound $y \le y_*(\GammaThree) \in (0, 1)$.
+\item \emph{(Elementary Cardano cubic envelope)} For all $\GammaThree \ge 0$,
+\begin{equation}
+\label{eq:thm1-cubic}
+y + 2\GammaThree\, y^3 \le 1,
+\end{equation}
+whose unique positive root $y_{\mathrm{cub}}(\GammaThree)$ matches $y_*(\GammaThree)$ asymptotically as $\GammaThree \to 0^+$ and $\GammaThree \to \infty$ and satisfies $1 \le y_{\mathrm{cub}}(\GammaThree)/y_*(\GammaThree) \le 1.0714$ uniformly on $(0,\infty)$.
+\item \emph{(Exact asymptotic laws and planetary-mass cancellation)} As $\GammaThree \to 0^+$ (or $\Lambda_0 \to 0^+$), $y \le 1 \implies \Mdot \le \Ein/\dPhi$, providing the exact 3D generalization of the energy-limited scaling~\cite{watson1981,lammer2003,erkaev2007} with $\Ktide := \dPhi/(G M_p/R_0)$. For all $\GammaThree > 0$, $y \le (2\GammaThree)^{-1/3}$, i.e.,
+\begin{equation}
+\label{eq:thm1-strong}
+\Mdot \le \left(\frac{\Gmax}{\Lambda_0\dPhi}\right)^{1/3}\Ein^{2/3} \le \left(\frac{4\pi R_0}{\Lambda_0\Ktide}\right)^{1/3}\Ein^{2/3},
+\end{equation}
+where the second inequality holds with equality for any non-rotating ($\Omega = 0$) multipole/tidal geometry and remains a strict conservative upper bound for corotating Roche lobes ($\Omega > 0$, where $\Gmax \le 4\pi G M_p$) when evaluated with the exact potential-drop factor $\Ktide := \dPhi/(G M_p/R_0)$ (whereas substituting Erkaev et al.'s~\cite{erkaev2007} 1D substellar quadrupole formula with volumetric planetary radius $R_p$ is an approximate Hill/Roche reduction rather than an exact identity). At fixed $(R_0, \Lambda_0, \Ein, \Ktide)$ (in particular for an isolated non-rotating sphere $\Ktide = 1$), the planetary mass $M_p$ cancels identically from the strong-cooling ceiling.
+\item \emph{(Additional rotating variable-geometry bound)} For $\Omega > 0$, with $\GammaZero := \Lambda_0\Ein/(8\pi G M_p(\dPhi)^2)$ and
+\begin{equation}
+\Srot := \frac{4\pi G M_p}{\dPhi}\int_{\Phi_0}^{\Phi_L}\frac{\dd\phi}{4\pi G M_p - 2\Omega^2\Vint(\phi)} > 1,
+\end{equation}
+the additional variable-geometry bound $y^2 + 2\GammaZero\Srot y^3 \le 1$ also holds (Corollary~\ref{cor:rot}), tightening the strong-cooling asymptote by $\Srot^{-1/3}$ relative to the non-rotating ceiling.
+\item \emph{(Sharpness, endpoint regularity, and unforced Euler attainment)} For $\GammaThree = 0$ ($\Lambda_0 = 0$), the continuous extension of~\eqref{eq:thm1-transcendental} gives $y_*(0) = 1$, attained on a non-rotating sphere, where we write $\Phi$ for $\PhiEff$ and $E(\phi)$ for the outward energy flux, by $E(\phi) = \Mdot(\Phi_L - \phi)$ and $u(r) = \sqrt{2(\Phi_L - \phi)}$ ($h \to 0$). For every $\GammaThree > 0$, equality in~\eqref{eq:thm1-transcendental} is attained on a non-rotating sphere within the reduced mass-and-energy-cooling variational class solving $-\dd E/\dd\phi = \Mdot + b/E$ ($b = \Lambda_0\Mdot^3/(8\pi G M_p) > 0$) with $E(\Phi_0) = \Ein$, $E(\Phi_L) = 0$, $h \to 0$, and $u(r) = \sqrt{2E(\phi)/\Mdot}$; near $\delta := \Phi_L - \phi \to 0^+$, $E \sim \sqrt{2b\delta}$ and $u \sim C\delta^{1/4}$ with a constant $C > 0$, so the surface-integrated cooling density $\tilde{C}(\phi) = \Lambda_0\oint_{\Sigma_\phi}\rho^2/|\nabla\Phi|\dd S$ scales as $\delta^{-1/2} \in L^1$, while at finite terminal radius $\rho \sim \delta^{-1/4}$ is singular at $\Phi_L$ (outside $C^1(\overline{\Dom})$ and $W^{1,1}(\Dom)$, interpreted via regular subshells $\Phi_L' \uparrow \Phi_L$; on an unbounded sphere $\Phi_L = 0$, local $\rho \sim \delta^{7/4} \to 0$ and local $\rho^2/|\nabla\Phi| \sim \delta^{3/2}$ while surface-integrated $\tilde{C}(\phi) \sim \delta^{-1/2} \in L^1$). Distinct from this sharp reduced-class variational ceiling, the optimal strong-cooling constant over unrestricted unforced steady compressible Euler flows ($p \ge 0$, zero external momentum sink) remains open (Section~\ref{sec:open-questions}): the explicit 1D spherical momentum-unforced cold ballistic Euler solution ($p \equiv 0$, $h \equiv 0$, $u(r) = \sqrt{u_\infty^2 + 2(\Phi_L - \Phi(r))}$, with prescribed heating balancing cooling $\Qabs = \Lambda_0\rho^2$) provides an attainable lower comparison $y_{\mathrm{bal}}(\GammaThree)$, the supremum of $y$ over all exit speeds $u_\infty > 0$, satisfying $\lim_{\GammaThree \to 0^+} y_{\mathrm{bal}}/y_* = 1$ and
+\begin{equation}
+\label{eq:ballistic-ratio}
+\lim_{\GammaThree \to \infty} \frac{y_{\mathrm{bal}}(\GammaThree)}{y_*(\GammaThree)} = 2^{-1/3} \approx 0.793701.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Edge cases).} If $\Mdot = 0$, then $y = 0$ and~\eqref{eq:thm1-transcendental}--\eqref{eq:thm1-cubic} hold trivially ($1 \ge 0$). If $\Lambda_0 = 0$,~\eqref{eq:energy-integral} at $\phi = \Phi_L$ with $\Ftot(\Phi_L) \ge 0$ and $\tilde{C} \ge 0$ yields $\Mdot\dPhi \le \Ein$, i.e., $y \le 1$. Assume henceforth $\Mdot > 0$ and $\Lambda_0 > 0$.
+
+\emph{Step 2 (3-term H\"older inequality on $\Sigma_\phi$).} On any regular level $\Sigma_\phi$ ($\phi \in (\Phi_0, \Phi_L)$), hypothesis (H1.1) gives $\rho u_n \ge 0$. Factoring $\rho u_n = (\rho u_n^3)^{1/3}(\rho^2/|\nabla\PhiEff|)^{1/3}|\nabla\PhiEff|^{1/3}$ and applying the 3-term H\"older inequality with exponents $(3,3,3)$ yields
+\begin{equation}
+\label{eq:thm1-holder}
+\Mdot = \oint_{\Sigma_\phi}\rho u_n\dd S \le \left(\oint_{\Sigma_\phi}\rho u_n^3\dd S\right)^{1/3}\left(\oint_{\Sigma_\phi}\frac{\rho^2}{|\nabla\PhiEff|}\dd S\right)^{1/3}\left(\oint_{\Sigma_\phi}|\nabla\PhiEff|\dd S\right)^{1/3}.
+\end{equation}
+
+\emph{Step 3 (Bounding each factor).} Cubing~\eqref{eq:thm1-holder}: (i)~since $u_n \ge 0$, $|\bu|^2 \ge u_n^2$, $h \ge 0$, and $\Fnonadv(\phi) \ge 0$ by (H1.2), $\oint_{\Sigma_\phi}\rho u_n^3\dd S \le 2\oint_{\Sigma_\phi}\rho u_n(\frac{1}{2}|\bu|^2 + h)\dd S \le 2\Ftot(\phi)$ (which in particular forces $\Ftot(\phi) > 0$ a.e.); (ii)~$\Lcool \ge \Lambda_0\rho^2$ gives $\oint_{\Sigma_\phi}\rho^2/|\nabla\PhiEff|\dd S \le \tilde{C}(\phi)/\Lambda_0$; and (iii)~Lemma~\ref{lem:gauss} gives $\oint_{\Sigma_\phi}|\nabla\PhiEff|\dd S = \Ggrav(\phi) \le \Gmax$. Therefore,
+\begin{equation}
+\label{eq:cooling-floor}
+\tilde{C}(\phi) \ge \frac{\Lambda_0\Mdot^3}{2\Ggrav(\phi)\Ftot(\phi)} \ge \frac{\Lambda_0\Mdot^3}{2\Gmax\Ftot(\phi)}.
+\end{equation}
+
+\emph{Step 4 (Absolutely continuous shifted energy majorant for arbitrary 3D heating and lateral bundle losses).} Define the absolutely continuous majorant
+\begin{equation}
+\label{eq:ehat}
+\widehat{E}(\phi) := \Ein - \Mdot(\phi - \Phi_0) - \int_{\Phi_0}^{\phi}\tilde{C}(s)\dd s, \qquad \phi \in [\Phi_0, \Phi_L].
+\end{equation}
+On a complete closed shell $\Dom$, Lemma~\ref{lem:energy-flux} gives $\widehat{E}(\phi) = \Ftot(\phi) + \int_\phi^{\Phi_L}\tilde{Q}(s)\dd s$. On a laterally mass- and energetically-isolated escaping bundle $\Dom_{\mathrm{esc}}$ ($\bu\cdot\bn_{\mathrm{lat}} = 0$ and $(\bq_{\mathrm{cond}} - \btau\cdot\bu + \bS_{\mathrm{Poynt}})\cdot\bn_{\mathrm{lat}} \ge 0$ on $\Gamma_{\mathrm{lat}}$), integrating~\eqref{eq:energy-cons} over $\Dom_{\mathrm{esc}} \cap \{\Phi_0 < \PhiEff < \phi\}$ adds the cumulative non-negative lateral energy loss $L_{\mathrm{lat}}(\phi) := \int_{\Gamma_{\mathrm{lat}}\cap\{\Phi_0<\PhiEff<\phi\}}(\bq_{\mathrm{cond}} - \btau\cdot\bu + \bS_{\mathrm{Poynt}})\cdot\bn_{\mathrm{lat}}\dd S \ge 0$ (with $L_{\mathrm{lat}} \equiv 0$ on a complete shell), yielding
+\begin{equation}
+\widehat{E}(\phi) = \Ftot(\phi) + \int_\phi^{\Phi_L}\tilde{Q}(s)\dd s + L_{\mathrm{lat}}(\phi) \ge \Ftot(\phi) > 0 \qquad \text{for a.e.\ }\phi \in (\Phi_0, \Phi_L),
+\end{equation}
+with boundary values $\widehat{E}(\Phi_0) = \Ein$ and $\widehat{E}(\Phi_L) = \Ftot(\Phi_L) + L_{\mathrm{lat}}(\Phi_L) \ge \Ftot(\Phi_L) \ge 0$ by (H1.3). Differentiating~\eqref{eq:ehat} directly---requiring no absolute continuity of $L_{\mathrm{lat}}(\phi)$---and inserting~\eqref{eq:cooling-floor} with $\Ftot(\phi) \le \widehat{E}(\phi)$ gives, for a.e.\ $\phi \in (\Phi_0, \Phi_L)$,
+\begin{equation}
+\label{eq:ehat-ode}
+-\frac{\dd\widehat{E}}{\dd\phi}(\phi) = \Mdot + \tilde{C}(\phi) \ge \Mdot + \frac{b}{\widehat{E}(\phi)}, \qquad b := \frac{\Lambda_0\Mdot^3}{2\Gmax} > 0.
+\end{equation}
+
+\emph{Step 5 (Exact separation of variables).} Since $\widehat{E}$ is strictly decreasing and positive on $[\Phi_0, \Phi_L)$, multiply~\eqref{eq:ehat-ode} by $\widehat{E}/(\Mdot\widehat{E} + b) > 0$ and integrate from $\Phi_0$ to $\Phi_L$:
+\begin{align}
+\label{eq:sep-int}
+\dPhi \le \int_{\Phi_0}^{\Phi_L}\frac{\widehat{E}}{\Mdot\widehat{E} + b}\left(-\frac{\dd\widehat{E}}{\dd\phi}\right)\dd\phi &= \int_{\widehat{E}(\Phi_L)}^{\Ein}\frac{E\dd E}{\Mdot E + b} \nonumber \\
+&\le \int_0^{\Ein}\frac{E\dd E}{\Mdot E + b} = \frac{\Ein}{\Mdot} - \frac{b}{\Mdot^2}\ln\!\left(1 + \frac{\Mdot\Ein}{b}\right).
+\end{align}
+Multiplying~\eqref{eq:sep-int} by $\Mdot/\Ein = y/\dPhi$ and noting $b/(\Mdot\Ein) = \Lambda_0\Mdot^2/(2\Gmax\Ein) = \GammaThree y^2$ yields~\eqref{eq:thm1-transcendental}. For $z > 0$, $g(z) := z\ln(1+1/z)$ obeys $g'(z) = \ln(1+1/z) - (1+z)^{-1} > 0$ with $g(0^+) = 0$ and $g(\infty) = 1$; thus $y + g(\GammaThree y^2)$ increases strictly from $0$ to $1 + g(\GammaThree) > 1$ on $[0, 1]$, establishing uniqueness of $y_*(\GammaThree) \in (0, 1)$.
+
+\emph{Step 6 (Cardano cubic envelope and sharpness).} For $t \ge 0$, $\varphi(t) := \ln(1+t) - \frac{2t}{2+t}$ satisfies $\varphi(0) = 0$ and $\varphi'(t) = \frac{t^2}{(1+t)(2+t)^2} > 0$ for $t > 0$, so $g(z) \ge \frac{z}{z+1/2}$. Substituting $z = \GammaThree y^2$ into~\eqref{eq:thm1-transcendental} yields $(1 - y)(2\GammaThree y^2 + 1) \ge 2\GammaThree y^2$, which rearranges identically to $y + 2\GammaThree y^3 \le 1$, implying $y \le (2\GammaThree)^{-1/3}$ and~\eqref{eq:thm1-strong}. The uniform ratio bound $y_{\mathrm{cub}}/y_* \le 1.0714$ and exact cold ballistic Euler calculation~\eqref{eq:ballistic-ratio} are proved in Appendix~\ref{app:thm1-details}.
+\end{proof}
+
+\subsection{Theorem 2: Exact 3D Arbitrary-Recirculation and Partial-Ionization Recombination Law}
+\label{sec:thm2}
+
+\begin{theorem}[Exact 3D Arbitrary-Recirculation and Partial-Ionization Recombination Law]
+\label{thm:recomb}
+Let $\Dom = \{\Phi_0 < \PhiEff < \Phi_L\}$ satisfy Lemma~\ref{lem:gauss} with $\Ggrav(\Phi_L) > 0$.
+
+\noindent\textbf{Part (a) (Thermal cooling --- arbitrary 3D recirculation $u_n \gtrless 0$ and stationary statistically steady turbulence).}
+Let $(\rho, \bu, h, \dots)$ be any 3D compressible radiative-hydrodynamic or MHD flow with separately integrable heating and cooling ($\Qabs, \Lcool \in L^1(\Dom)$, or finite mean integrated heating and cooling in the averaged regimes) satisfying $\Lcool \ge \Lambda_0\rho^2$ ($\Lambda_0 > 0$), non-negative mean mass flux $\langle\Mdot\rangle \ge 0$, and non-negative mean exit energy flux $\langle\Ftot(\Phi_L)\rangle \ge 0$---with \emph{no sign restriction on $u_n$ or $\Fnonadv(\phi)$}---under any of three regimes: (i)~a steady 3D solution of~\eqref{eq:mass-cons}--\eqref{eq:energy-cons} (with $\langle\cdot\rangle$ the identity); (ii)~a stationary stochastic ensemble with expectation $\langle\cdot\rangle = \mathbb{E}[\cdot]$ having finite mean fluxes, finite shellwise second moments, and zero mean storage; or (iii)~an unsteady flow with deterministic long-time averages $\bar{X}_T := \frac{1}{T}\int_0^T X(t)\dd t$ satisfying convergent limiting shell mass flux $\bar{\Mdot}_T(\phi) \to \langle\Mdot\rangle$ (for a.e.\ $\phi$, compatible with the shellwise mass-storage limit), convergent global input/exit powers $\bar{E}_{\mathrm{in},T} \to \langle\Ein\rangle$ and $\bar{F}_{\mathrm{tot},T}(\Phi_L) \to \langle\Ftot(\Phi_L)\rangle$, vanishing shellwise mass- and global energy-storage limits $\bar{\Delta}_{\mathrm{stor},T} \to 0$ (where $\bar{\Delta}_{\mathrm{stor},T}$ is the time average of the energy-storage rate of $\Dom$ plus the mass-storage term $\Phi_0[\bar{\Mdot}_T(\Phi_L) - \bar{\Mdot}_T(\Phi_0)]$), and finite limiting upper second moments. Define the gravity-weighted equipotential rms normal velocity squared (taking the expectation or $\limsup_{T\to\infty}$ outside the surface integral) and its harmonic mean over $[\Phi_0, \Phi_L]$:
+\begin{equation}
+\label{eq:ueff}
+u_{\mathrm{rms},\Phi}^2(\phi) := \frac{1}{\Ggrav(\phi)}\left\langle\oint_{\Sigma_\phi} u_n^2 |\nabla\PhiEff|\dd S\right\rangle_{\!\mathrm{sup}}, \qquad \frac{1}{u_{\mathrm{eff}}^2} := \frac{1}{\dPhi}\int_{\Phi_0}^{\Phi_L}\frac{4\pi G M_p}{\Ggrav(\phi)\,u_{\mathrm{rms},\Phi}^2(\phi)}\dd\phi,
+\end{equation}
+Here $\langle Y\rangle_{\mathrm{sup}}$ denotes $\mathbb{E}[Y]$ for a stationary ensemble (or $Y$ in steady flow) and $\limsup_{T\to\infty}\bar{Y}_T$ for deterministic time averages. Provided $u_{\mathrm{eff}} \in (0, \infty)$ (with $1/u_{\mathrm{eff}}^2 = 0$ recovering $\langle\Mdot\rangle\dPhi \le \langle\Ein\rangle$),
+\begin{equation}
+\label{eq:thm2-quad}
+\langle\Mdot\rangle\dPhi + \frac{\Lambda_0\dPhi}{4\pi G M_p u_{\mathrm{eff}}^2}\langle\Mdot\rangle^2 \le \langle\Ein\rangle,
+\end{equation}
+or equivalently, in closed form,
+\begin{equation}
+\label{eq:thm2-closed}
+\langle\Mdot\rangle \le \frac{2\langle\Ein\rangle}{\dPhi\!\left(1 + \sqrt{1 + \frac{\Lambda_0\langle\Ein\rangle}{\pi G M_p u_{\mathrm{eff}}^2\dPhi}}\right)}.
+\end{equation}
+At low irradiance this recovers $\langle\Mdot\rangle \le \langle\Ein\rangle/\dPhi$; at high irradiance (dropping the positive $\langle\Mdot\rangle\dPhi$ term) it implies the strict 3D Murray--Clay~\cite{murrayclay2009} recombination/cooling ceiling
+\begin{equation}
+\label{eq:thm2-high}
+\langle\Mdot\rangle < \sqrt{\frac{4\pi G M_p u_{\mathrm{eff}}^2}{\Lambda_0\dPhi}}\,\langle\Ein\rangle^{1/2} \xrightarrow{\text{sphere, }\Omega=0} \sqrt{\frac{4\pi R_0 u_{\mathrm{eff}}^2}{\Lambda_0\Ktide}}\,\langle\Ein\rangle^{1/2} \qquad (\langle\Mdot\rangle > 0).
+\end{equation}
+Equality holds in~\eqref{eq:thm2-quad}--\eqref{eq:thm2-closed} for any steady non-rotating spherically symmetric outflow ($\Omega = 0$, $\rho = \rho(r)$) with $\Lcool = \Lambda_0\rho^2$, constant $u_n = u_{\mathrm{eff}}$, and $\Ftot(\Phi_L) = 0$ (which for constant $u_n > 0$ requires an inward non-advective flux at $\Phi_L$ balancing exit kinetic and enthalpy flux). More generally, along a family of steady flows or stationary ensembles with $\langle\Ein\rangle > 0$, the ratio of the left-hand side of~\eqref{eq:thm2-quad} to $\langle\Ein\rangle$ approaches $1$ iff three non-negative integrated relative slacks vanish simultaneously: (i)~vanishing relative exit power $\langle\Ftot(\Phi_L)\rangle/\langle\Ein\rangle \to 0$ (note $u_{\mathrm{eff}}^2 \ll \dPhi$ alone does not ensure this if exit enthalpy flux remains comparable to $\langle\Mdot\rangle\dPhi$), (ii)~vanishing integrated relative cooling excess $\langle\int_{\Dom}(\Lcool - \Lambda_0\rho^2)\dd V\rangle/\langle\Ein\rangle \to 0$ (the exact integrated relative cooling-excess criterion), and (iii)~vanishing integrated spatial-and-ensemble Cauchy--Schwarz deficit
+\begin{equation}
+\frac{1}{\langle\Ein\rangle}\int_{\Phi_0}^{\Phi_L}\!\left[\Lambda_0\left\langle\oint_{\Sigma_\phi}\frac{\rho^2}{|\nabla\PhiEff|}\dd S\right\rangle - \frac{\Lambda_0\langle\Mdot\rangle^2}{\Ggrav(\phi)\,u_{\mathrm{rms},\Phi}^2(\phi)}\right]\dd\phi \to 0
+\end{equation}
+(vanishing asymptotically iff surface proportionality and ensemble alignment hold in the integrated relative sense, and identically at exact equality). The quadratic ceiling~\eqref{eq:thm2-closed} approaches the high-irradiance asymptote~\eqref{eq:thm2-high} precisely in the large-parameter regime $X := \Lambda_0\langle\Ein\rangle / (\pi G M_p u_{\mathrm{eff}}^2\dPhi) \to \infty$ (and $\Omega \to 0$ for the spherical form); accordingly, a family of flows approaches~\eqref{eq:thm2-high} iff both $X \to \infty$ and all three integrated relative slacks vanish simultaneously.
+
+\noindent\textbf{Part (b) (Partial ionization --- no ionization-fraction floor required).}
+Consider steady 3D ion continuity in $\Dom$,
+\begin{equation}
+\label{eq:ion-cont}
+\nabla\cdot(n_+\bu) = \Gamma_{\mathrm{ion}}(\br)\,n_0(\br) - \alpha_B(T(\br))\,n_+(\br)^2,
+\end{equation}
+with number densities $n_+ \ge 0$ of ions and $n_0 \ge 0$ of neutral particles, ionization rate $\Gamma_{\mathrm{ion}}$ per neutral particle, $\Gamma_{\mathrm{ion}} n_0 \in L^1(\Dom)$ non-negative, and recombination coefficient $\alpha_B(T) \ge 0$ in $\Dom$ (with $\alpha_B n_+^2 \in L^1(\Dom)$). Let $\Nphot := \int_{\Dom}\Gamma_{\mathrm{ion}} n_0\dd V$ (counting modeled volumetric ionization events inside $\Dom$; relating $\Nphot$ to an incident stellar ionizing photon flux requires compatible assumptions on secondary and non-photonic ionization), $\Ndot_{+,0} := \oint_{\Sigma_{\Phi_0}} n_+ u_n\dd S$, and $\Ndot_{+,\mathrm{esc}} := \oint_{\Sigma_{\Phi_L}} n_+ u_n\dd S \ge 0$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{(Unconditional 3D Owen--Alvarez photon limit on net escaping ion flux~\cite{owen2016})} $\Ndot_{+,\mathrm{esc}} - \Ndot_{+,0} \le \Nphot$ (bounding total mass loss $\Mdot \le m_i(\Nphot + \Ndot_{+,0})$, where $m_i$ denotes mass per ion--electron pair, $m_p + m_e \approx \mH$ for pure hydrogen, whenever the exit flow on $\Sigma_{\Phi_L}$ is fully ionized; a predominantly neutral exit wind can carry additional neutral mass flux while strictly obeying the ion-flux bound).
+\item \emph{(Exact 3D post-ionization-front recombination law)} Assume in addition that $\alpha_B(T) \ge \alpha_{\min} > 0$ in $\Dom$. If $\Ndot_{+,\mathrm{esc}} = 0$, the bound reduces trivially to $0 \le \Nphot + \Ndot_{+,0}$. Otherwise ($\Ndot_{+,\mathrm{esc}} > 0$), let $[\Phi_{\mathrm{ion}}, \Phi_L] \subset [\Phi_0, \Phi_L]$ be any positive-width upper shell ($\Phi_L - \Phi_{\mathrm{ion}} > 0$) on which $\Ndot_+(\phi) := \oint_{\Sigma_\phi} n_+ u_n\dd S \ge \Ndot_{+,\mathrm{esc}}$ for a.e.\ $\phi \in [\Phi_{\mathrm{ion}}, \Phi_L]$ (which holds automatically whenever net recombination exceeds residual photoionization on every upper sub-shell $[\phi, \Phi_L]$ for a.e.\ $\phi \in [\Phi_{\mathrm{ion}}, \Phi_L]$), with finite positive effective speed
+\begin{equation}
+\frac{1}{u_{\mathrm{eff},+}^2} := \frac{1}{\Phi_L - \Phi_{\mathrm{ion}}}\int_{\Phi_{\mathrm{ion}}}^{\Phi_L}\frac{4\pi G M_p}{\Ggrav(\phi)\,u_{\mathrm{rms},\Phi}^2(\phi)}\dd\phi \in (0, \infty).
+\end{equation}
+Then
+\begin{equation}
+\label{eq:thm2-ion}
+\Ndot_{+,\mathrm{esc}} + \frac{\alpha_{\min}(\Phi_L - \Phi_{\mathrm{ion}})}{4\pi G M_p u_{\mathrm{eff},+}^2}\Ndot_{+,\mathrm{esc}}^2 \le \Nphot + \Ndot_{+,0}.
+\end{equation}
+\end{enumerate}
+(For stationary stochastic ensembles via Tonelli's theorem, or deterministic long-time averages via Fatou's lemma on the finite-time integrated ion balance as in Part~(a), with $\langle\Ndot_{+,\mathrm{esc}}\rangle \ge 0$, vanishing shellwise ion-storage limits, and limiting flux ordering $\langle\Ndot_+(\phi)\rangle \ge \langle\Ndot_{+,\mathrm{esc}}\rangle$---or $\liminf_{T\to\infty}\bar{\Ndot}_{+,T}(\phi) \ge \langle\Ndot_{+,\mathrm{esc}}\rangle$ for deterministic time averages---on $[\Phi_{\mathrm{ion}}, \Phi_L]$, spatial then ensemble/temporal Cauchy--Schwarz gives the photon limit and~\eqref{eq:thm2-ion} identically with averaged fluxes $\langle\Ndot_{+,\mathrm{esc}}\rangle$, $\langle\Nphot\rangle$, $\langle\Ndot_{+,0}\rangle$, and $u_{\mathrm{rms},\Phi}^2(\phi)$ from~\eqref{eq:ueff}.)
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Part a).} For a steady flow or stationary stochastic ensemble $\langle\cdot\rangle = \mathbb{E}[\cdot]$ (with zero mean storage), applying Tonelli's theorem to $\tilde{C}(\phi) \ge 0$ in the ensemble-averaged energy balance gives the exact identity
+\begin{equation}
+\label{eq:thm2-budget}
+\langle\Mdot\rangle\dPhi + \int_{\Phi_0}^{\Phi_L}\langle\tilde{C}(\phi)\rangle\dd\phi = \langle\Ein\rangle - \langle\Ftot(\Phi_L)\rangle \le \langle\Ein\rangle,
+\end{equation}
+and for a.e.\ $\phi \in (\Phi_0, \Phi_L)$, writing $|\rho u_n| = (\rho/|\nabla\PhiEff|^{1/2})(|u_n||\nabla\PhiEff|^{1/2})$ and applying spatial Cauchy--Schwarz on $\Sigma_\phi$ followed by ensemble Cauchy--Schwarz (with no sign restriction on $u_n$) gives
+\begin{align}
+\label{eq:thm2-cs}
+\langle\Mdot\rangle^2 = \left\langle\oint_{\Sigma_\phi}\rho u_n\dd S\right\rangle^2 &\le \left\langle\oint_{\Sigma_\phi}\frac{\rho^2}{|\nabla\PhiEff|}\dd S\right\rangle\left\langle\oint_{\Sigma_\phi} u_n^2 |\nabla\PhiEff|\dd S\right\rangle \nonumber \\
+&\le \frac{\langle\tilde{C}(\phi)\rangle}{\Lambda_0}\,\Ggrav(\phi)\,u_{\mathrm{rms},\Phi}^2(\phi).
+\end{align}
+For deterministic long-time averages $\bar{X}_T := \frac{1}{T}\int_0^T X(t)\dd t$, integrating the unsteady total-energy equation over $\Dom \times [0, T]$ and applying Tonelli on $[0, T]\times[\Phi_0, \Phi_L]$ yields the exact finite-time balance $\int_{\Phi_0}^{\Phi_L}\bar{C}_T(\phi)\dd\phi = \bar{E}_{\mathrm{in},T} - \bar{F}_{\mathrm{tot},T}(\Phi_L) - \bar{\Mdot}_T(\Phi_L)\dPhi - \bar{\Delta}_{\mathrm{stor},T}$ (where $\bar{\Delta}_{\mathrm{stor},T} \to 0$ combines the energy-storage term and $\Phi_0[\bar{\Mdot}_T(\Phi_L)-\bar{\Mdot}_T(\Phi_0)]$). Applying Fatou's lemma to $\bar{C}_T(\phi) \ge 0$ avoids any unjustified limit interchange and yields
+\begin{align}
+\int_{\Phi_0}^{\Phi_L}\left(\liminf_{T\to\infty}\bar{C}_T(\phi)\right)\dd\phi &\le \liminf_{T\to\infty}\int_{\Phi_0}^{\Phi_L}\bar{C}_T(\phi)\dd\phi \nonumber \\
+&= \langle\Ein\rangle - \langle\Ftot(\Phi_L)\rangle - \langle\Mdot\rangle\dPhi \le \langle\Ein\rangle - \langle\Mdot\rangle\dPhi.
+\end{align}
+On each regular $\Sigma_\phi$, finite-time spatial-then-temporal Cauchy--Schwarz over $\Sigma_\phi\times[0, T]$ gives $(\bar{\Mdot}_T(\phi))^2 \le (\bar{C}_T(\phi)/\Lambda_0)\,\Ggrav(\phi)\,\bar{U}_T(\phi)$, with $\bar{U}_T(\phi) := \Ggrav(\phi)^{-1} T^{-1}\!\int_0^T(\oint_{\Sigma_\phi} u_n^2|\nabla\PhiEff|\dd S)\dd t$; taking $\liminf_{T\to\infty}$ yields $\liminf_{T\to\infty}\bar{C}_T(\phi) \ge \Lambda_0\langle\Mdot\rangle^2/[\Ggrav(\phi)u_{\mathrm{rms},\Phi}^2(\phi)]$ with $u_{\mathrm{rms},\Phi}^2(\phi) = \limsup_{T\to\infty}\bar{U}_T(\phi)$. In both cases, dividing by $\Ggrav(\phi)u_{\mathrm{rms},\Phi}^2(\phi)/\Lambda_0$, integrating over $\phi \in [\Phi_0, \Phi_L]$, and substituting into the global budget yields~\eqref{eq:thm2-quad}; solving the convex quadratic for $\langle\Mdot\rangle \ge 0$ gives~\eqref{eq:thm2-closed} and~\eqref{eq:thm2-high}.
+
+\emph{Step 2 (Part b).} Integrating~\eqref{eq:ion-cont} over $\Dom$ via the divergence theorem gives $\Ndot_{+,\mathrm{esc}} - \Ndot_{+,0} + \int_{\Dom}\alpha_B(T)n_+^2\dd V = \Nphot$. Dropping $\int_{\Dom}\alpha_B n_+^2\dd V \ge 0$ proves the 3D photon limit. On $[\Phi_{\mathrm{ion}}, \Phi_L]$, applying Cauchy--Schwarz to $\Ndot_+(\phi) = \oint_{\Sigma_\phi} n_+ u_n\dd S$ yields
+\begin{equation}
+\Ndot_{+,\mathrm{esc}}^2 \le \Ndot_+(\phi)^2 \le \left(\oint_{\Sigma_\phi}\frac{n_+^2}{|\nabla\PhiEff|}\dd S\right)\Ggrav(\phi)\,u_{\mathrm{rms},\Phi}^2(\phi).
+\end{equation}
+Dividing by $\Ggrav(\phi)u_{\mathrm{rms},\Phi}^2(\phi)/\alpha_{\min}$ and integrating over $[\Phi_{\mathrm{ion}}, \Phi_L]$, then bounding the resulting recombination integral above by $\int_{\Dom}\alpha_B n_+^2\dd V$ via the coarea formula~\eqref{eq:coarea} and $\alpha_B \ge \alpha_{\min}$, proves~\eqref{eq:thm2-ion}.
+\end{proof}
+
+\subsection{Theorem 3: Exact 3D MHD Open-Field-Line and Dipole Magnetosphere Suppression Law}
+\label{sec:thm3}
+
+\begin{theorem}[Exact 3D MHD Open-Field-Line and Dipole Magnetosphere Suppression Law]
+\label{thm:mhd}
+Consider a 3D compressible MHD outflow $(\rho, \bu, h, \bB)$ in $\Dom$ with $\nabla\cdot\bB = 0$ and separately integrable heating and cooling ($\Qabs, \Lcool \in L^1(\Dom)$ in the steady case, or finite mean integrated sources in the averaged regimes): steady (satisfying~\eqref{eq:mass-cons}--\eqref{eq:energy-cons}) for part~(1), and steady, stationary stochastic, or deterministic long-time-averaged (satisfying the hypotheses of Theorem~\ref{thm:recomb}a) for part~(2). Suppose each regular equipotential $\Sigma_\phi$ admits a time-independent measurable partition $\Sigma_\phi = \Sigma_\phi^{\mathrm{open}} \sqcup \Sigma_\phi^{\mathrm{closed}}$ with zero normal velocity across closed magnetic loops ($u_n = 0$ on $\Sigma_\phi^{\mathrm{closed}}$). Define the open-field gravitational flux and effective magnetospheric shielding factor
+\begin{align}
+\label{eq:seff}
+\Gopen(\phi) &:= \int_{\Sigma_\phi^{\mathrm{open}}}|\nabla\PhiEff|\dd S = f_{\mathrm{open}}(\phi)\,\Ggrav(\phi) \le \Ggrav(\phi), \\
+\Seff &:= \frac{4\pi G M_p}{\dPhi}\int_{\Phi_0}^{\Phi_L}\frac{\dd\phi}{\Gopen(\phi)} \ge 1. \nonumber
+\end{align}
+(For field-aligned corotating ideal MHD $\bu \parallel \bB$, $\bE_{\mathrm{corot}} = -\bu\times\bB \equiv \mathbf{0} \implies \bS_{\mathrm{Poynt}}^{\mathrm{corot}} \equiv \mathbf{0}$; for general rotating MHD with magnetic torque, $\bS_{\mathrm{Poynt}}^{\mathrm{corot}}$ enters explicitly in $\Ftot(\phi)$ and $\Ein$.) Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{(Exact open-field variable-$\Gopen$ energy--cooling law for all $\GammaZero \ge 0$)} Assume steady flow with $\Mdot \ge 0$, $\Ein > 0$, $h \ge 0$, $\Qabs \ge 0$, radiative cooling $\Lcool(\br) \ge \Lambda_0\rho(\br)^2$ ($\Lambda_0 > 0$, with $\Lambda_0 = 0$ giving $y \le 1$), (H1.1) on $\Sigma_\phi^{\mathrm{open}}$ ($u_n \ge 0$ on $\Sigma_\phi^{\mathrm{open}}$, $u_n = 0$ on $\Sigma_\phi^{\mathrm{closed}}$), (H1.2)--(H1.3) on $\Sigma_\phi$---or on a laterally mass- and energetically-isolated open-field bundle $\Dom_{\mathrm{open}} \subset \Dom$ satisfying $\bu\cdot\bn_{\mathrm{lat}} = 0$ and $(\bq_{\mathrm{cond}} - \btau\cdot\bu + \bS_{\mathrm{Poynt}})\cdot\bn_{\mathrm{lat}} \ge 0$ on lateral boundaries, in which case \emph{all} mass and energy quantities ($\Mdot$, $\Ftot(\phi)$, $\Fnonadv(\phi)$, $\PXUV$, $\Ein$) in (H1.2)--(H1.3) and~\eqref{eq:thm3-allgamma}--\eqref{eq:thm3-strong} are evaluated strictly on $\Dom_{\mathrm{open}}$ with $\int_{\Sigma_\phi\cap\Dom_{\mathrm{open}}}|\nabla\PhiEff|\dd S \le \Gopen(\phi)$ (reducing to global $\Mdot$ whenever $\Sigma_\phi \cap \Dom_{\mathrm{open}} = \Sigma_\phi^{\mathrm{open}}$ a.e.)---and $\Gopen(\phi) > 0$ a.e.\ with $\Seff < \infty$. (In the degenerate boundary cases: if $\Gopen(\phi) = 0$ on a regular level $\Sigma_\phi$, or if $\Ein = 0$, or if $\Seff = \infty$ with $\Lambda_0 > 0$ and finite $\Ein$, then $\Mdot = 0$ identically under the stated hypotheses, avoiding any undefined $\infty\cdot 0$ product in~\eqref{eq:thm3-allgamma}.) With $y := \Mdot\dPhi/\Ein$ and $\GammaZero := \Lambda_0\Ein/(8\pi G M_p(\dPhi)^2)$, the pre-normalization dimensional inequality $(\Mdot\dPhi)^2 + \frac{\Lambda_0\dPhi\,\Seff}{4\pi G M_p}\Mdot^3 \le \Ein^2$ holds (forcing $\Mdot = 0$ directly if $\Ein = 0$, and reducing to $\Mdot\dPhi \le \Ein$ if $\Lambda_0 = 0$ before forming any product with $\Seff$); dividing by $\Ein^2 > 0$ gives
+\begin{equation}
+\label{eq:thm3-allgamma}
+y^2 + 2\GammaZero\,\Seff\,y^3 \le 1,
+\end{equation}
+which recovers $y \le 1$ as $\GammaZero \to 0^+$ and yields the strong-cooling magnetospheric suppression ceiling
+\begin{equation}
+\label{eq:thm3-strong}
+\Mdot \le \left(\frac{4\pi G M_p}{\Lambda_0\dPhi\,\Seff}\right)^{1/3}\Ein^{2/3} = \Seff^{-1/3}\,\Mdot_{\mathrm{Thm1,strong}},
+\end{equation}
+where $\Mdot_{\mathrm{Thm1,strong}} := (4\pi G M_p/(\Lambda_0\dPhi))^{1/3}\Ein^{2/3}$ is the non-rotating unmagnetized strong-cooling ceiling of Theorem~\ref{thm:roche-holder}. (No full 3D MHD extremizer is constructed here; for the normalized equality ODE $-\dd e/\dd s = y + \GammaZero\Seff y^3/(e\,w(s))$, where $s = (\phi - \Phi_0)/\dPhi$, $e(s)$ is the energy flux divided by $\Ein$ and $w = \Seff\Gopen/(4\pi G M_p)$, with $e(0) = 1$, $e(1) = 0$, and $\int_0^1 w(s)^{-1}\dd s = 1$, multiplying by $2e \in [0, 2]$ and integrating over $[0,1]$ yields $0 \le 1 - 2\GammaZero\Seff y^3 = 2y\!\int_0^1 e(s)\dd s \le 2y$, so $y/(2\GammaZero\Seff)^{-1/3} \to 1$ as $\Seff \to \infty$ at any fixed $\GammaZero > 0$.)
+\item \emph{(Exact open-field arbitrary-recirculation recombination law)} Under the hypotheses of Theorem~\ref{thm:recomb}(a) (using Tonelli for stationary ensembles or Fatou for deterministic long-time averages) with the time-independent partition $\Sigma_\phi = \Sigma_\phi^{\mathrm{open}} \sqcup \Sigma_\phi^{\mathrm{closed}}$ satisfying $u_n(\br, t) = 0$ on $\Sigma_\phi^{\mathrm{closed}}$, $\Seff < \infty$, and $u_{\mathrm{rms},\mathrm{open}}^2(\phi) := \Gopen(\phi)^{-1}\allowbreak\langle\int_{\Sigma_\phi^{\mathrm{open}}} u_n^2 |\nabla\PhiEff|\dd S\rangle_{\mathrm{sup}} \le u_{\max}^2$ ($u_{\max} > 0$) (by the pre-division Cauchy--Schwarz inequality, extending outside the strictly positive $u_{\mathrm{eff}}$ regime of Theorem~\ref{thm:recomb}a, if $\Seff = \infty$ with $\Lambda_0 > 0$, finite $\langle\Ein\rangle$, and $u_{\max} < \infty$, then $\langle\Mdot\rangle = 0$ identically),
+\begin{equation}
+\label{eq:thm3-recomb}
+\langle\Mdot\rangle\dPhi + \frac{\Lambda_0\dPhi\,\Seff}{4\pi G M_p u_{\max}^2}\langle\Mdot\rangle^2 \le \langle\Ein\rangle,
+\end{equation}
+which at $\langle\Ein\rangle = 0$ forces $\langle\Mdot\rangle = 0$ directly, and for $\Lambda_0 > 0$ gives the strong-cooling suppression ceiling $\langle\Mdot\rangle \le \Seff^{-1/2}\Mdot_{\mathrm{Thm2,strong}}$, where $\Mdot_{\mathrm{Thm2,strong}} := (4\pi G M_p u_{\max}^2/(\Lambda_0\dPhi))^{1/2}\langle\Ein\rangle^{1/2}$.
+\item \emph{(Closed-form planetary dipole shielding factor)} On a non-rotating sphere ($\Phi = -G M_p/r$, $\Phi_L = 0$) with a centered dipole whose last closed field line has equatorial Alfv\'en/dead-zone closure radius $R_A \ge R_0$ ($r = R_A\sin^2\theta$ with the magnetic colatitude $\theta$, open polar caps $\sin^2\theta < r/R_A$ for $r < R_A$ and fully open for $r \ge R_A$), $f_{\mathrm{open}}(r) = 1 - \sqrt{1 - r/R_A}$ on $[R_0, R_A)$ and $1$ on $[R_A, \infty)$. With $\xi := R_A/R_0 \ge 1$, $\Seff = \Sdip(\xi)$ has the exact elementary closed form
+\begin{equation}
+\label{eq:sdip}
+\Sdip(\xi) = \frac{\xi}{2} + \left(\frac{\xi}{2} - \frac{1}{4}\right)\sqrt{1 - \frac{1}{\xi}} + \frac{1}{2\xi} - \frac{1}{4\xi}\operatorname{arccosh}(\sqrt{\xi}),
+\end{equation}
+with $\Sdip(1) = 1$, $\Sdip(\xi) < \xi$ for all $\xi > 1$, and large-magnetosphere asymptotic expansion $\Sdip(\xi) = \xi - \frac{1}{2} + \frac{9 - 2\ln(4\xi)}{16\xi} + O(\xi^{-2})$. For strictly positive cooling floor ($\Lambda_0 > 0$) and strictly positive matched reference input power ($\Ein > 0$ in part~1; $\langle\Ein\rangle > 0$ and matched $u_{\max} > 0$ in part~2; at zero input or $\Lambda_0 = 0$, the dimensional inequalities $(\Mdot\dPhi)^2 + \frac{\Lambda_0\dPhi\,\Seff}{4\pi G M_p}\Mdot^3 \le \Ein^2$ and~\eqref{eq:thm3-recomb}---or the pre-normalization energy balance when $\Lambda_0 = 0$---apply directly), this proves the exact strong-dipole ceiling ratios for the mass-loss rate $\Mdot_{\mathrm{mag}}$ with the dipole (comparing the conditional ceilings rather than ratios of measured rates at different input powers, with $(R_0/R_A)^{1/2}$ and $(R_0/R_A)^{1/3}$ asymptotic as $\xi \to \infty$):
+\begin{align}
+\label{eq:dipole-scaling}
+\frac{\langle\Mdot_{\mathrm{mag}}\rangle}{\Mdot_{\mathrm{Thm2,strong}}} &\le \Sdip(\xi)^{-1/2} \sim \left(\frac{R_0}{R_A}\right)^{1/2} \quad (\text{Thm~\ref{thm:mhd}(2), }\langle\Ein\rangle > 0,\;\Lambda_0 > 0), \\
+\frac{\Mdot_{\mathrm{mag}}}{\Mdot_{\mathrm{Thm1,strong}}} &\le \Sdip(\xi)^{-1/3} \sim \left(\frac{R_0}{R_A}\right)^{1/3} \quad (\text{Thm~\ref{thm:mhd}(1), }\Ein > 0,\;\Lambda_0 > 0). \nonumber
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Restricting inequalities to $\Sigma_\phi^{\mathrm{open}}$ or $\Sigma_\phi \cap \Dom_{\mathrm{open}}$).} Since $u_n = 0$ on $\Sigma_\phi^{\mathrm{closed}}$, global $\Mdot = \int_{\Sigma_\phi^{\mathrm{open}}}\rho u_n\dd S$; on a laterally mass-isolated open-field bundle $\Dom_{\mathrm{open}}$, $\Mdot = \int_{\Sigma_\phi\cap\Dom_{\mathrm{open}}}\rho u_n\dd S$ with $\int_{\Sigma_\phi\cap\Dom_{\mathrm{open}}}|\nabla\PhiEff|\dd S \le \Gopen(\phi)$ (equaling $\Gopen(\phi)$ when $\Sigma_\phi\cap\Dom_{\mathrm{open}} = \Sigma_\phi^{\mathrm{open}}$ a.e.). Applying 3-term H\"older (Theorem~\ref{thm:roche-holder} Step~2) and 2-term Cauchy--Schwarz (Theorem~\ref{thm:recomb} Step~1) strictly on $\Sigma_\phi^{\mathrm{open}}$ (or $\Sigma_\phi\cap\Dom_{\mathrm{open}}$ in part~1) replaces $\Ggrav(\phi)$ by $\Gopen(\phi)$ (strengthening the geometric factor), while discarding non-negative cooling over the closed dead zone $\Sigma_\phi^{\mathrm{closed}}$ preserves a valid lower bound on $\tilde{C}(\phi)$.
+
+\emph{Step 2 (Proof of~\eqref{eq:thm3-allgamma} for variable $\Gopen(\phi)$ and laterally isolated bundles).} Assuming $\Mdot > 0$ (as $\Mdot = 0$ is trivial), define the absolutely continuous majorant $\widehat{E}(\phi) := \Ein - \Mdot(\phi - \Phi_0) - \int_{\Phi_0}^{\phi}\tilde{C}(s)\dd s$ as in~\eqref{eq:ehat}, with all mass and energy quantities ($\Mdot$, $\Ftot$, $\PXUV$, $\Ein$, $\tilde{C}$) evaluated consistently on $\Dom$ or strictly on the laterally isolated bundle $\Dom_{\mathrm{open}}$ (where integrating~\eqref{eq:energy-cons} over $\Dom_{\mathrm{open}}\cap\{\Phi_0<\PhiEff<\phi\}$ gives gravitational work $\Mdot(\phi-\Phi_0)$ and $\widehat{E}(\phi) = \Ftot(\phi) + \int_\phi^{\Phi_L}\tilde{Q}(s)\dd s + L_{\mathrm{lat}}(\phi) \ge \Ftot(\phi) > 0$ a.e.\ with $\widehat{E}(\Phi_L) = \Ftot(\Phi_L) + L_{\mathrm{lat}}(\Phi_L) \ge 0$, requiring no absolute continuity of $L_{\mathrm{lat}}$). Step~1 yields
+\begin{equation}
+\label{eq:thm3-ode}
+-\frac{\dd\widehat{E}}{\dd\phi}(\phi) = \Mdot + \tilde{C}(\phi) \ge \Mdot + \frac{\Lambda_0\Mdot^3}{2\Gopen(\phi)\,\widehat{E}(\phi)}.
+\end{equation}
+Because $-\dd\widehat{E}/\dd\phi \ge \Mdot$ and $\widehat{E}(\Phi_L) \ge 0$, integrating from $\phi$ to $\Phi_L$ gives $\widehat{E}(\phi) \ge \widehat{E}(\Phi_L) + \Mdot(\Phi_L - \phi) \ge \Mdot(\Phi_L - \phi)$ on $[\Phi_0, \Phi_L]$. Multiplying~\eqref{eq:thm3-ode} by $\widehat{E}(\phi) > 0$ gives
+\begin{equation}
+-\frac{1}{2}\frac{\dd(\widehat{E}^2)}{\dd\phi} \ge \Mdot\widehat{E}(\phi) + \frac{\Lambda_0\Mdot^3}{2\Gopen(\phi)} \ge \Mdot^2(\Phi_L - \phi) + \frac{\Lambda_0\Mdot^3}{2\Gopen(\phi)}.
+\end{equation}
+Integrating over $[\Phi_0, \Phi_L]$ with $\widehat{E}(\Phi_0) = \Ein$ and $\widehat{E}(\Phi_L) \ge 0$ yields $\frac{1}{2}\Ein^2 \ge \frac{1}{2}\Mdot^2(\dPhi)^2 + \frac{\Lambda_0\Mdot^3\dPhi\,\Seff}{8\pi G M_p}$; multiplying by $2/\Ein^2$ gives~\eqref{eq:thm3-allgamma} and~\eqref{eq:thm3-strong}. Replacing $\Ggrav$ by $\Gopen$ in Theorem~\ref{thm:recomb}(a) with $u_{\mathrm{rms},\mathrm{open}}^2 \le u_{\max}^2$ immediately proves~\eqref{eq:thm3-recomb}. The elementary partial-fraction evaluation of~\eqref{eq:sdip} and its asymptotic expansion are given in Appendix~\ref{app:dipole-details}.
+\end{proof}
+
+\begin{corollary}[Additional Rotating Non-Magnetized Bound]
+\label{cor:rot}
+Under the hypotheses of Theorem~\ref{thm:roche-holder}, setting $\Sigma_\phi^{\mathrm{open}} = \Sigma_\phi$ ($f_{\mathrm{open}} \equiv 1$) in Step~2 of the proof of Theorem~\ref{thm:mhd} proves Theorem~\ref{thm:roche-holder}(4): for any $\Omega > 0$, $y^2 + 2\GammaZero\Srot y^3 \le 1$ with $\Srot := \frac{4\pi G M_p}{\dPhi}\int_{\Phi_0}^{\Phi_L}\frac{\dd\phi}{4\pi G M_p - 2\Omega^2\Vint(\phi)} > 1$.
+\end{corollary}
+
+\subsection{Theorem 4: Exact 3D Harmonic-Equipotential Conduction Identity and Entropy Floor}
+\label{sec:thm4}
+
+\begin{theorem}[Exact 3D Harmonic-Equipotential Thermal-Conduction Identity and Entropy Floor]
+\label{thm:conduction}
+Let $\Dom_m := \{\Phi_0 < \PhiEff < \Phi_m\} \subset \Dom$ ($\dPhi_m := \Phi_m - \Phi_0 > 0$, e.g., between base $\Sigma_{\Phi_0}$ and the thermospheric temperature maximum $\Sigma_{\Phi_m}$) be a bounded nested Roche subshell ($\Phi_m < 0$ when $\Phi_L = 0$ is unbounded, so $\overline{\Dom}_m$ is compact and $T \in C^1(\overline{\Dom}_m)$, $T > 0$ guarantees $\min_{\overline{\Dom}_m} T > 0$; unbounded extensions require compatible decay and trace integrability) satisfying Lemma~\ref{lem:gauss} with $\Ggrav(\Phi_m) > 0$ and scalar Fourier--Spitzer conduction $\bq_{\mathrm{cond}} = -\kappa(T)\nabla T$ ($\kappa \in C((0,\infty);(0,\infty))$). Fix a reference temperature $T_0 > 0$. Define the Kirchhoff conductive potential, the conductive entropy potential, and the gravity-weighted equipotential average of a continuous function $g$:
+\begin{equation}
+\label{eq:cond-defs}
+K(T) := \int_{T_0}^T \kappa(\theta)\dd\theta, \qquad \Psi(T) := \int_{T_0}^T \frac{\sqrt{\kappa(\theta)}}{\theta}\dd\theta, \qquad \bar{g}(\phi) := \frac{1}{\Ggrav(\phi)}\oint_{\Sigma_\phi} g(\br)\,|\nabla\PhiEff|\dd S,
+\end{equation}
+and let $\Fcond(\phi) := \oint_{\Sigma_\phi}\bq_{\mathrm{cond}}\cdot\bn\dd S$ be the outward conductive flux across $\Sigma_\phi$. Then, for \emph{every} 3D fluid state (laminar or turbulent, arbitrary advection $\bu$, arbitrary heating/cooling, arbitrary oblateness and stellar tides):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{(Exact potential-averaged downward conduction identity)}
+\begin{align}
+\label{eq:thm4-id}
+\overline{\Pcond}^{\downarrow} &:= \frac{1}{\dPhi_m}\int_{\Phi_0}^{\Phi_m}\!\left(-\Fcond(\phi)\right)\dd\phi \nonumber \\
+&= \frac{\Ggrav(\Phi_m)[\bar{K}(\Phi_m) - \bar{K}(\Phi_0)] + 2\Omega^2\int_{\Dom_m}[K(T) - \bar{K}(\Phi_0)]\dd V}{\dPhi_m}.
+\end{align}
+When $\Omega = 0$ ($\nabla^2\PhiEff = 0$), this reduces identically to
+\begin{equation}
+\label{eq:thm4-id-norot}
+\overline{\Pcond}^{\downarrow} = \frac{4\pi G M_p}{\dPhi_m}\!\left[\bar{K}(\Phi_m) - \bar{K}(\Phi_0)\right],
+\end{equation}
+providing a 3D equipotential-averaged counterpart (distinct from Watson, Donahue, and Walker's~\cite{watson1981} 1D spherical coupled maximum-flux and deposition-level construction in their Eqs.~15--17 and Appendix) valid for arbitrary oblate/tidally distorted geometries and arbitrary 3D turbulence. For any steady hydrostatic conductive atmosphere ($\bu \equiv \mathbf{0}$) heated above $\Phi_m$ that additionally satisfies the independent outer-boundary sign condition $\Fnonadv(\Phi_L) = \Fcond(\Phi_L) + \mathcal{F}_{\mathrm{Poynt}}(\Phi_L) \ge 0$, letting $\mathcal{F}_{\mathrm{Poynt}}(\phi) := \oint_{\Sigma_\phi}\bS_{\mathrm{Poynt}}\cdot\bn\dd S$, integrating~\eqref{eq:energy-cons} over $\{\phi < \PhiEff < \Phi_L\}$ gives $-\Fcond(\phi) = \mathcal{F}_{\mathrm{Poynt}}(\phi) + \int_\phi^{\Phi_L}(\tilde{Q} - \tilde{C})\dd\phi' - \Fnonadv(\Phi_L) \le \PXUV + \mathcal{F}_{\mathrm{Poynt}}(\phi)$ on $[\Phi_0, \Phi_m]$; averaging over $\phi \in [\Phi_0, \Phi_m]$ yields
+\begin{equation}
+\label{eq:thm4-hydro}
+\PXUV + \frac{1}{\dPhi_m}\int_{\Phi_0}^{\Phi_m}\mathcal{F}_{\mathrm{Poynt}}(\phi)\dd\phi \ge \overline{\Pcond}^{\downarrow},
+\end{equation}
+which reduces to the necessary 3D hydrostatic heating condition $\PXUV \ge \overline{\Pcond}^{\downarrow}$ whenever $\mathcal{F}_{\mathrm{Poynt}}(\phi) \le 0$ on $[\Phi_0, \Phi_m]$ \emph{and} the outer-boundary condition $\Fcond(\Phi_L) + \mathcal{F}_{\mathrm{Poynt}}(\Phi_L) \ge 0$ holds. (Note that hydrostatic equilibrium $\bu \equiv \mathbf{0}$ and $\bS_{\mathrm{Poynt}} \equiv \mathbf{0}$ do \emph{not} imply $\Fcond(\Phi_L) \ge 0$---for example, at $\Omega = 0$ with constant $\kappa > 0$, harmonic $T = T_0 + a(\PhiEff - \Phi_0)$ ($a > 0$) has $\Fcond = -4\pi G M_p \kappa a < 0$, and more generally any affine Kirchhoff potential $K(T) = K(T_0) + a(\PhiEff - \Phi_0)$ ($a > 0$) satisfies $\nabla\cdot\bq_{\mathrm{cond}} = -\nabla^2 K = 0$ and $\Fcond = -4\pi G M_p a < 0$ everywhere---so $\Fcond(\Phi_L) \ge 0$ remains an independent boundary hypothesis even for unmagnetized or ideal-MHD hydrostatic shells.)
+\item \emph{(Sharp 3D conductive entropy-production floor)} Define the conductive entropy-production rate $\Scond := \int_{\Dom_m}\kappa(T)|\nabla T|^2 T^{-2}\dd V = \int_{\Dom_m}|\nabla\Psi(T)|^2\dd V$ and the potential Dirichlet energy
+\begin{align}
+I_\Phi := \int_{\Dom_m}|\nabla\PhiEff|^2\dd V &= \Ggrav(\Phi_m)\dPhi_m + 2\Omega^2\int_{\Dom_m}(\PhiEff - \Phi_0)\dd V \nonumber \\
+&\le \Ggrav(\Phi_0)\dPhi_m \le 4\pi G M_p\dPhi_m.
+\end{align}
+Then
+\begin{equation}
+\label{eq:thm4-ent}
+\Scond \ge \frac{\left(\Ggrav(\Phi_m)[\bar{\Psi}(\Phi_m) - \bar{\Psi}(\Phi_0)] + 2\Omega^2\int_{\Dom_m}[\Psi(T) - \bar{\Psi}(\Phi_0)]\dd V\right)^2}{I_\Phi}.
+\end{equation}
+When $\Omega = 0$, $I_\Phi = 4\pi G M_p\dPhi_m$ identically and~\eqref{eq:thm4-ent} simplifies to the sharp harmonic-capacity floor
+\begin{equation}
+\label{eq:thm4-ent-norot}
+\Scond \ge \frac{4\pi G M_p}{\dPhi_m}\!\left[\bar{\Psi}(\Phi_m) - \bar{\Psi}(\Phi_0)\right]^2.
+\end{equation}
+For any $\Omega \ge 0$, equality in~\eqref{eq:thm4-ent} (and in~\eqref{eq:thm4-ent-norot} at $\Omega = 0$) is attained iff $\Psi(T(\br))$ is an affine function of $\PhiEff(\br)$ (including constant $T$).
+\item \emph{(Explicit closed forms)} Let $T_m > 0$ be a second temperature. For Spitzer plasma conductivity~\cite{spitzer1953} ($\kappa(T) = \kappa_0 T^{5/2}$), $K(T_m) - K(T_0) = \frac{2}{7}\kappa_0(T_m^{7/2} - T_0^{7/2})$ and $\Psi(T_m) - \Psi(T_0) = \frac{4}{5}\sqrt{\kappa_0}(T_m^{5/4} - T_0^{5/4})$. For general power-law neutral conductivity ($\kappa(T) = \kappa_0 T^p$, $p > 0$), $K(T_m) - K(T_0) = \frac{\kappa_0}{p+1}(T_m^{p+1} - T_0^{p+1})$ and $\Psi(T_m) - \Psi(T_0) = \frac{2\sqrt{\kappa_0}}{p}(T_m^{p/2} - T_0^{p/2})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Shift-invariant Green's identity).} For any $g \in C^1(\overline{\Dom}_m)$, set $c := \bar{g}(\Phi_0)$ and apply the divergence theorem to $(g - c)\nabla\PhiEff$ on $\Dom_m$. Because the $\Sigma_{\Phi_0}$ boundary integral vanishes by definition of $c$ and $\nabla^2\PhiEff = -2\Omega^2$,
+\begin{equation}
+\label{eq:green-master}
+\int_{\Dom_m}\nabla g\cdot\nabla\PhiEff\dd V = \Ggrav(\Phi_m)[\bar{g}(\Phi_m) - \bar{g}(\Phi_0)] + 2\Omega^2\int_{\Dom_m}[g - \bar{g}(\Phi_0)]\dd V.
+\end{equation}
+
+\emph{Step 2 (Proof of~\eqref{eq:thm4-id}--\eqref{eq:thm4-id-norot}).} Take $g = K(T)$ in~\eqref{eq:green-master}. Since $\nabla K(T) = \kappa(T)\nabla T = -\bq_{\mathrm{cond}}$, the coarea formula~\eqref{eq:coarea} evaluates the left-hand side as $\int_{\Phi_0}^{\Phi_m}(\oint_{\Sigma_\phi}(-\bq_{\mathrm{cond}})\cdot\bn\dd S)\dd\phi = \int_{\Phi_0}^{\Phi_m}(-\Fcond(\phi))\dd\phi$. Dividing by $\dPhi_m$ proves~\eqref{eq:thm4-id}, and setting $\Omega = 0$ yields~\eqref{eq:thm4-id-norot}.
+
+\emph{Step 3 (Proof of~\eqref{eq:thm4-ent}--\eqref{eq:thm4-ent-norot}).} Setting $g = \PhiEff$ in~\eqref{eq:green-master} evaluates
+\begin{align}
+I_\Phi = \int_{\Dom_m}|\nabla\PhiEff|^2\dd V &= \Ggrav(\Phi_m)\dPhi_m + 2\Omega^2\int_{\Dom_m}(\PhiEff - \Phi_0)\dd V \nonumber \\
+&\le \Ggrav(\Phi_0)\dPhi_m \le 4\pi G M_p\dPhi_m,
+\end{align}
+using $\PhiEff - \Phi_0 \le \dPhi_m$ on $\Dom_m$ and $\Ggrav(\Phi_m) + 2\Omega^2\mathrm{vol}(\Dom_m) = \Ggrav(\Phi_0)$, with exact equality $I_\Phi = 4\pi G M_p\dPhi_m$ at $\Omega = 0$. Setting $g = \Psi(T)$ in~\eqref{eq:green-master} and applying $L^2(\Dom_m)$ Cauchy--Schwarz,
+\begin{equation}
+\left(\int_{\Dom_m}\nabla\Psi\cdot\nabla\PhiEff\dd V\right)^2 \le \left(\int_{\Dom_m}|\nabla\Psi|^2\dd V\right)\left(\int_{\Dom_m}|\nabla\PhiEff|^2\dd V\right) = \Scond\,I_\Phi,
+\end{equation}
+yields~\eqref{eq:thm4-ent}--\eqref{eq:thm4-ent-norot}, with exact equality iff $\nabla\Psi = \alpha\nabla\PhiEff$ for a constant $\alpha \in \R$. Direct integration of $\kappa_0\theta^p$ and $\sqrt{\kappa_0}\theta^{p/2-1}$ gives part~(3).
+\end{proof}
+
+\subsection{Theorem 5: Self-Consistent 3D XUV Optical-Depth Closure and Kinetic Exobase Bridge}
+\label{sec:thm5}
+
+\begin{theorem}[Self-Consistent 3D XUV Optical-Depth Closure and Kinetic Exobase Bridge]
+\label{thm:closure}
+\noindent\textbf{Part (a) (Self-consistent 3D XUV absorption closure --- eliminating ad-hoc $R_{\mathrm{XUV}}$).}
+Let parallel stellar XUV irradiance $F_{\mathrm{XUV}} > 0$ along $\hat{\mathbf{e}}_x$ illuminate absorbing gas of non-negative number density $0 \le n_{\mathrm{abs}}(\br) \le \rho(\br)/m_{\mathrm{abs}}$ ($m_{\mathrm{abs}} > 0$, extended by $0$ outside a bounded Roche domain $\Dom_{\mathrm{Roche}}$) and cross-section $\sigma_{\mathrm{abs}} > 0$, where $m_{\mathrm{abs}}$ is the gas mass per absorbing particle, $\mathbf{b} \in \R^2_\perp$ is the position across the beam, and the projected shadow $D_{\mathrm{Roche}} \subset \R^2_\perp$ has positive finite area $A_{\mathrm{Roche}} := \mathrm{area}(D_{\mathrm{Roche}}) > 0$. (If an opaque planetary core $B_p \subset \{|\mathbf{b}| \le R_0\}$ blocks rays, setting $n_{\mathrm{abs}} = 0$ inside $B_p$ and its nightside geometric shadow cylinder preserves $0 \le n_{\mathrm{abs}} \le \rho/m_{\mathrm{abs}}$ and leaves $\Dom_{\mathrm{out}}(R_*)$ unaffected for every $R_* \ge R_0$.) Let the optical depth be $\tau(\mathbf{b}) := \int_{-\infty}^{\infty}\sigma_{\mathrm{abs}} n_{\mathrm{abs}}(\mathbf{b} + x\hat{\mathbf{e}}_x)\dd x \ge 0$, $\PXUV^{\mathrm{abs}} := F_{\mathrm{XUV}}\iint_{D_{\mathrm{Roche}}}(1 - e^{-\tau(\mathbf{b})})\dd^2\mathbf{b}$, and $M_{\mathrm{abs}} := \int_{\Dom_{\mathrm{Roche}}} m_{\mathrm{abs}} n_{\mathrm{abs}}\dd V$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{(Roche-shadow Jensen law)}
+\begin{equation}
+\label{eq:thm5-jensen}
+\PXUV^{\mathrm{abs}} \le F_{\mathrm{XUV}} A_{\mathrm{Roche}}\!\left[1 - \exp\!\left(-\frac{\sigma_{\mathrm{abs}} M_{\mathrm{abs}}}{m_{\mathrm{abs}} A_{\mathrm{Roche}}}\right)\right] \le F_{\mathrm{XUV}}\min\!\left(A_{\mathrm{Roche}},\;\frac{\sigma_{\mathrm{abs}} M_{\mathrm{abs}}}{m_{\mathrm{abs}}}\right).
+\end{equation}
+\item \emph{(Self-consistent cooling--optical-depth closure)} Given a positive cooling constant $\Lambda_0 > 0$, for any disk cutoff $R_* \ge R_0$ with area $A_* := \pi R_*^2$ and outer Roche halo $\Dom_{\mathrm{out}}(R_*) := \Dom_{\mathrm{Roche}} \cap \{|\mathbf{b}| > R_*\}$ of finite volume $V_{\mathrm{out}}(R_*)$, if the outer halo satisfies the global cooling budget $\int_{\Dom_{\mathrm{out}}}\Lambda_0\rho^2\dd V \le \PXUV^{\mathrm{abs}} + E_0^+$ (with $E_0^+ := \max(0, \Ftot(\Phi_0))$, which follows directly from~\eqref{eq:thm2-budget} whenever $\Dom_{\mathrm{out}}(R_*) \subset \Dom \subset \Dom_{\mathrm{Roche}}$, $\Lcool \ge \Lambda_0\rho^2$, $\Mdot \ge 0$, $\Ftot(\Phi_L) \ge 0$, and the deposited volumetric heating $\Qabs$ inside $\Dom$ comes solely from the modeled intercepted XUV beam with local heating efficiency $\le 1$, so $\PXUV = \int_{\Dom}\Qabs\dd V \le \PXUV^{\mathrm{abs}}$), then with $\beta_{\mathrm{opt}}(R_*) := \frac{\sigma_{\mathrm{abs}}}{m_{\mathrm{abs}}}\sqrt{V_{\mathrm{out}}(R_*)/\Lambda_0}$,
+\begin{equation}
+\label{eq:thm5-closure}
+\PXUV^{\mathrm{abs}} \le \left[\frac{F_{\mathrm{XUV}}\beta_{\mathrm{opt}}(R_*)}{2} + \sqrt{\left(\frac{F_{\mathrm{XUV}}\beta_{\mathrm{opt}}(R_*)}{2}\right)^2 + F_{\mathrm{XUV}} A_* + E_0^+}\right]^2 - E_0^+.
+\end{equation}
+Minimizing~\eqref{eq:thm5-closure} over admissible cutoffs $R_* \in [R_0, R_{\mathrm{Roche}}]$ (where $R_{\mathrm{Roche}} := \sup_{\mathbf{b}\in D_{\mathrm{Roche}}}|\mathbf{b}|$) that satisfy the outer cooling-budget hypothesis yields a conditional upper bound on $\PXUV^{\mathrm{abs}}$ and $R_{\mathrm{XUV}} := \sqrt{\PXUV^{\mathrm{abs}}/(\pi F_{\mathrm{XUV}})}$ with no fitted absorption radius (given $F_{\mathrm{XUV}}$, $\sigma_{\mathrm{abs}}/m_{\mathrm{abs}}$, $\Lambda_0 > 0$, $V_{\mathrm{out}}(R_*)$, and $E_0^+$); this also bounds $\PXUV$ in Theorems~\ref{thm:roche-holder}--\ref{thm:mhd} whenever $\Qabs$ arises solely from the modeled XUV beam (not additional optical, FUV/NUV, or other non-XUV heating channels).
+\end{enumerate}
+
+\noindent\textbf{Part (b) (Sharp kinetic velocity-moment exobase envelope and Jeans--hydrodynamic bridge).}
+Let $S_{\mathrm{exo}}$ be any collisionless exobase surface with outward unit normal $\bn$, let $v_n := \bv\cdot\bn$, and let $\kB$ be Boltzmann's constant. On $S_{\mathrm{exo}}$ let particles of mass $m > 0$ have a non-negative 3D velocity distribution $f(\br, \bv) \ge 0$ (admitting non-negative Radon velocity measures; Maxwellian, $\kappa$-distribution, or non-thermal/photochemical/sputtered tail) with finite positive number density $n(\br) := \int_{\R^3} f\dd^3\bv \in (0, \infty)$ and finite positive uncentered second velocity moment defining the kinetic temperature $\frac{3}{2}n\kB T_{\mathrm{kin}} := \int_{\R^3}\frac{1}{2}m|\bv|^2 f\dd^3\bv \in (0, \infty)$ (i.e., $0 < T_{\mathrm{kin}} < \infty$, including any bulk drift velocity). Let $\vesc(\br) := [2(\Phi_L - \PhiEff(\br))]^{1/2} > 0$, $\vth := (2\kB T_{\mathrm{kin}}/m)^{1/2} > 0$, and let $\lambda_J := \vesc^2/\vth^2 > 0$ be the Jeans parameter. Then the local escaping number flux $j_{\mathrm{esc}}(\br) := \int_{v_n > 0,\,|\bv| \ge \vesc} v_n f(\br, \bv)\dd^3\bv$ satisfies the complete sharp moment envelope
+\begin{align}
+\label{eq:thm5-kinetic}
+j_{\mathrm{esc}}(\br) &\le n(\br)\min\!\left(\sqrt{\frac{3\kB T_{\mathrm{kin}}(\br)}{m}},\;\frac{3\,\kB T_{\mathrm{kin}}(\br)}{m\,\vesc(\br)}\right) \nonumber \\
+&= n(\br)\,\vth(\br)\min\!\left(\sqrt{\frac{3}{2}},\;\frac{3}{2\sqrt{\lambda_J(\br)}}\right),
+\end{align}
+where the first (dimensional) inequality extends continuously to the degenerate rest case $T_{\mathrm{kin}} = 0$ ($f = n\delta_{\mathbf{0}} \implies j_{\mathrm{esc}} = 0$), and in the second-moment-over-threshold branch ($\lambda_J \ge 3/2$) the local escaping mass flux $m j_{\mathrm{esc}} \le 3 n \kB T_{\mathrm{kin}}/\vesc$ is independent of particle mass $m$ at fixed $(n, T_{\mathrm{kin}}, \vesc)$. For every $0 < T_{\mathrm{kin}} < \infty$, exact equality is attained in the class of non-negative velocity measures for every $\lambda_J \ge 3/2$ by the two-component distribution (with the Dirac measure $\delta$) $f(\bv) = n(1 - \frac{3}{2\lambda_J})\delta(\bv) + n\frac{3}{2\lambda_J}\delta(\bv - \vesc\bn)$ (reducing at $\lambda_J = 3/2$ to a pure monoenergetic outward radial beam $f(\bv) = n\,\delta(\bv - \vesc\bn)$ with $j_{\mathrm{esc}} = n\vesc$) and for every $\lambda_J < 3/2$ by a monoenergetic outward radial beam at the rms speed $f(\bv) = n\,\delta(\bv - \sqrt{3\kB T_{\mathrm{kin}}/m}\,\bn)$, and both branches are realized as sharp suprema over smooth compactly supported $L^1$ velocity densities with exact prescribed moments $(n, T_{\mathrm{kin}})$. Moreover, whenever the third velocity moment is finite ($\int_{\R^3}|\bv|^3 f\dd^3\bv < \infty$), the finite outgoing escaping kinetic energy flux $q_{\mathrm{esc}}(\br) := \int_{v_n > 0,\,|\bv| \ge \vesc}\frac{1}{2}m|\bv|^2 v_n f\dd^3\bv$ obeys
+\begin{equation}
+\label{eq:thm5-bridge}
+q_{\mathrm{esc}}(\br) \ge \frac{1}{2}m\vesc(\br)^2 j_{\mathrm{esc}}(\br) = m(\Phi_L - \PhiEff(\br))\,j_{\mathrm{esc}}(\br).
+\end{equation}
+Whenever $q_{\mathrm{esc}}$ is area-integrable over $S_{\mathrm{exo}}$ (e.g., $\int_{S_{\mathrm{exo}}}(\int_{\R^3}|\bv|^3 f\dd^3\bv)\dd S < \infty$), integrating~\eqref{eq:thm5-bridge} over a general exobase $S_{\mathrm{exo}}$ yields the exact selected escaping power bound $\dot{E}_{\mathrm{esc}} := \int_{S_{\mathrm{exo}}} q_{\mathrm{esc}}(\br)\dd S \ge \int_{S_{\mathrm{exo}}} m(\Phi_L - \PhiEff(\br))\,j_{\mathrm{esc}}(\br)\dd S$, which on an equipotential exobase $S_{\mathrm{exo}} = \Sigma_{\Phi_{\mathrm{exo}}}$ reduces to $\dot{E}_{\mathrm{esc}} \ge \dot{M}_{\mathrm{esc}}(\Phi_L - \Phi_{\mathrm{exo}})$ with $\dot{M}_{\mathrm{esc}} := m\int_{S_{\mathrm{exo}}} j_{\mathrm{esc}}\dd S$. Defining the net fluid mass and kinetic-power fluxes across $S_{\mathrm{exo}}$ by $\Mdot := m\int_{S_{\mathrm{exo}}}(\int_{\R^3} v_n f\dd^3\bv)\dd S$ and $\dot{E}_{\mathrm{exo}} := \int_{S_{\mathrm{exo}}}(\int_{\R^3}\frac{1}{2}m|\bv|^2 v_n f\dd^3\bv)\dd S$, this bridges to the hydrodynamic inequality $\dot{E}_{\mathrm{exo}} \ge \Mdot(\Phi_L - \Phi_{\mathrm{exo}})$ (with $\Mdot = \dot{M}_{\mathrm{esc}}$ and $\dot{E}_{\mathrm{exo}} \ge \dot{E}_{\mathrm{esc}}$) under the explicit boundary matching conditions: (i)~no inward superthreshold flux crosses $S_{\mathrm{exo}}$ ($\int_{v_n < 0,\,|\bv| \ge \vesc} |v_n| f\dd^3\bv = 0$, geometric escape accessibility with no returning escaping particles), and (ii)~the subthreshold bound population ($|\bv| < \vesc$) has vanishing net mass flux $\int_{S_{\mathrm{exo}}}\int_{|\bv| < \vesc} v_n f\dd^3\bv\dd S = 0$ and non-negative net kinetic power $\int_{S_{\mathrm{exo}}}\int_{|\bv| < \vesc}\frac{1}{2}m|\bv|^2 v_n f\dd^3\bv\dd S \ge 0$ (e.g., conservative stationary ballistic pairing of outgoing and returning bound trajectories).
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Part a).} Because $\tau \mapsto 1 - e^{-\tau}$ is strictly concave on $[0,\infty)$, Jensen's inequality on the uniform probability measure $\dd^2\mathbf{b}/A_{\mathrm{Roche}}$ together with Fubini's theorem ($\iint_{D_{\mathrm{Roche}}}\tau\dd^2\mathbf{b} = \sigma_{\mathrm{abs}} M_{\mathrm{abs}}/m_{\mathrm{abs}}$) proves~\eqref{eq:thm5-jensen}. For~\eqref{eq:thm5-closure}, split $D_{\mathrm{Roche}}$ into $|\mathbf{b}| \le R_*$ (using $1 - e^{-\tau} \le 1$) and $|\mathbf{b}| > R_*$ (using $1 - e^{-\tau} \le \tau$ and $m_{\mathrm{abs}} n_{\mathrm{abs}} \le \rho$):
+\begin{align}
+\PXUV^{\mathrm{abs}} &\le F_{\mathrm{XUV}}\!\left(A_* + \frac{\sigma_{\mathrm{abs}}}{m_{\mathrm{abs}}}\int_{\Dom_{\mathrm{out}}(R_*)}\rho\dd V\right) \nonumber \\
+&\le F_{\mathrm{XUV}}\!\left(A_* + \beta_{\mathrm{opt}}(R_*)\sqrt{\PXUV^{\mathrm{abs}} + E_0^+}\right),
+\end{align}
+where the second inequality applies $L^2(\Dom_{\mathrm{out}})$ Cauchy--Schwarz and $\int_{\Dom_{\mathrm{out}}}\Lambda_0\rho^2\dd V \le \PXUV^{\mathrm{abs}} + E_0^+$. Setting $X := \sqrt{\PXUV^{\mathrm{abs}} + E_0^+} \ge 0$ gives $X^2 - F_{\mathrm{XUV}}\beta_{\mathrm{opt}} X - (F_{\mathrm{XUV}} A_* + E_0^+) \le 0$; solving for the positive root and squaring yields~\eqref{eq:thm5-closure}.
+
+\emph{Step 2 (Part b).} For every $\bv \in \R^3$, whenever $v_n > 0$ and $|\bv| \ge \vesc > 0$ we have $v_n \le |\bv| \le |\bv|^2/\vesc$, whereas outside this escape cone the indicator vanishes and $|\bv|^2/\vesc \ge 0$. Thus $v_n\mathbf{1}_{v_n > 0,\,|\bv| \ge \vesc} \le |\bv|^2/\vesc$ pointwise on $\R^3$, with equality iff $\bv = \mathbf{0}$ or $\bv = \vesc\bn$. Multiplying by $f(\br, \bv) \ge 0$ and integrating over $\R^3$ gives $j_{\mathrm{esc}} \le \vesc^{-1}\int_{\R^3}|\bv|^2 f\dd^3\bv = 3n\kB T_{\mathrm{kin}}/(m\vesc) = \frac{3}{2\sqrt{\lambda_J}}n\vth$. Simultaneously, Cauchy--Schwarz gives
+\begin{equation}
+j_{\mathrm{esc}} \le \int_{\R^3}|\bv| f\dd^3\bv \le \left(\int_{\R^3} f\dd^3\bv\right)^{1/2}\!\left(\int_{\R^3}|\bv|^2 f\dd^3\bv\right)^{1/2} = n\sqrt{\frac{3\kB T_{\mathrm{kin}}}{m}} = \sqrt{\frac{3}{2}}\,n\vth,
+\end{equation}
+proving both branches of~\eqref{eq:thm5-kinetic}. To realize the supremum by smooth $C_c^\infty(\R^3)$ densities with exact prescribed $(n, s^2 := 3\kB T_{\mathrm{kin}}/m)$ at $\lambda_J \ge 3/2$ ($s \le \vesc$), pick $\varepsilon > 0$ with $\varepsilon\vesc < s$, smooth probability densities $\psi_0$ supported in $B_{\varepsilon\vesc}(\mathbf{0})$ (mean-square speed $m_0^2 < \varepsilon^2\vesc^2 < s^2$) and $\psi_1$ supported strictly inside $\{v_n > 0,\,|\bv| > \vesc\}$ within $B_{\varepsilon\vesc}((1 + 2\varepsilon)\vesc\bn)$ (mean-square speed $m_1^2 \in [(1+\varepsilon)^2\vesc^2, (1+3\varepsilon)^2\vesc^2]$ and mean normal speed $\bar{v}_{n,1} \ge (1+\varepsilon)\vesc$); the mixture $f_\varepsilon := n[(1-\alpha_\varepsilon)\psi_0 + \alpha_\varepsilon\psi_1]$ with $\alpha_\varepsilon := (s^2 - m_0^2)/(m_1^2 - m_0^2) \in (0, 1)$ matches $(n, T_{\mathrm{kin}})$ identically and satisfies $j_{\mathrm{esc}}(f_\varepsilon) \ge n\alpha_\varepsilon\bar{v}_{n,1} \to ns^2/\vesc$ as $\varepsilon \to 0^+$ (for $\lambda_J < 3/2$, rescaling a single narrow smooth bump near $s\bn$ inside the escape cone matches $(n, s^2)$ identically and approaches $ns$). Finally, on the escape cone, $\frac{1}{2}m|\bv|^2 \ge \frac{1}{2}m\vesc^2 = m(\Phi_L - \PhiEff)$; multiplying by $v_n f \ge 0$ and integrating proves~\eqref{eq:thm5-bridge}.
+\end{proof}
+
+\section{Comparison with Simulations and Observations}
+\label{sec:comparison}
+
+This section collects the outcome. Appendix~\ref{sec:numerics} has the methods, the tables and the limits of each comparison.
+
+\paragraph{Sharpness.} Over eight decades of $\GammaThree$, numerical solutions of the reduced mass and energy balances reach the ceiling of Theorem~\ref{thm:roche-holder} to a relative error of $7.21\times 10^{-12}$ (Figure~\ref{fig:universal-law}).
+
+\paragraph{Computed winds.} All $32$ steady one-dimensional transonic winds, with cooling that removes up to $89\%$ of the input power, obey the bounds that apply to them. They reach at most $0.48$ of the bound in Theorem~\ref{thm:roche-holder} with cooling and $0.57$ without, and $0.90$ of the bound in Theorem~\ref{thm:recomb}(a). The flow of ions and the conduction of heat were computed afterwards on the finished winds. They reach $0.99$ of the photon limit of Theorem~\ref{thm:recomb}(b) and $0.92$ of the entropy bound of Theorem~\ref{thm:conduction} (Figure~\ref{fig:cond-exobase}a). Of sixteen two- and three-dimensional simulations, fifteen met six criteria for a steady state and a consistent energy balance, and these fifteen obey the applicable bounds (Table~\ref{tab:gpu-suite3}, Figure~\ref{fig:bench-mag}b). One of the criteria already implies the bound of Theorem~\ref{thm:recomb}(a), so for that bound they are no independent test. The runs include oblate planets, tidally distorted Roche lobes with the Coriolis force, and prescribed dipole geometries. They use coarse first-order grids, and we made no study of mesh convergence. They are consistency checks.
+
+\paragraph{Published simulations and observed planets.} The ceiling of Theorem~\ref{thm:roche-holder}, estimated with a reference Lyman-$\alpha$ cooling coefficient, lies above the mass-loss rates of all $16$ planets for which Salz et al.~\cite{salz2016cat} computed a rate. Six planets of low gravity reach $73\%$ to $96\%$ of it (Figure~\ref{fig:bench-mag}a). For $11$ exoplanets whose observed outflows are driven by X-rays and extreme ultraviolet light, ten adopted rates lie between $0.03$ and $0.45$ of the estimate, and the rate of HD~73583\,b lies at $1.25$ times the estimate. The upper ends of the published ranges exceed it for three planets, and for five if one leaves out the angular factor $1/4$ that we apply to the rates of four planets (Table~\ref{tab:obs-outflows}). The outflow of KELT-9\,b exceeds the estimate $41$ times when only light below $912\,\text{\AA}$ is counted, because that planet is heated mainly by near-ultraviolet light. The input power has to include every band that heats the gas.
+
+\paragraph{The Solar System and the exoplanet population.} The reference values for Earth, Venus, Mars, Titan and Pluto lie below the ceiling of Theorem~\ref{thm:closure}(b), the highest being Titan at $0.15$ of it (Table~\ref{tab:solar-system}). For Venus and Mars the comparison is between different species and serves only as a reference. For the young phase of $5{,}531$ planets in the NASA Exoplanet Archive, the estimate places $64.1\%$ in the regime in which cooling dominates, and $48.8\%$ if $\Lambda_0$ is reduced by a factor of four (Figure~\ref{fig:demographics}).
+
+\section{Scope, Failure Boundaries, and Open Questions}
+\label{sec:scope}
+
+Because exact non-perturbative bounds derive their utility from knowing precisely when they hold and how they can be breached when hypotheses fail, we summarize the exact physical scope and failure boundaries of Theorems~\ref{thm:roche-holder}--\ref{thm:closure}.
+
+\subsection{Exact Scope and Failure Boundaries (How Each Hypothesis Can Fail)}
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{Base enthalpy, internal heat ($\Ftot(\Phi_0)$), and negative exit flux ($\langle\Ftot(\Phi_L)\rangle < 0$):} All energy-cooling laws use the total input power $\Ein = \Ftot(\Phi_0) + \PXUV$ rather than $\PXUV$ alone, and require non-negative mass flux ($\Mdot \ge 0$, or $\langle\Mdot\rangle \ge 0$) and a non-negative exit energy budget $\Ftot(\Phi_L) \ge 0$ (or $\langle\Ftot(\Phi_L)\rangle \ge 0$ in Theorem~\ref{thm:recomb}a). If a planet has high intrinsic luminosity or core-powered thermal enthalpy ($c_p T_0 \sim \dPhi$, as in young inflated sub-Neptunes undergoing core-powered mass loss~\cite{ginzburg2018}), $\Ftot(\Phi_0)$ is non-negligible and $\Mdot$ can exceed $\PXUV/\dPhi$ while strictly obeying $\Mdot \le \Ein/\dPhi$. Conversely, if external energy enters inward across the outer surface $\Sigma_{\Phi_L}$ (e.g., downward conduction from a hot stellar wind, inward Poynting flux, or hot infalling gas so that $\langle\Ftot(\Phi_L)\rangle < 0$), the global budget $\langle\Mdot\rangle\dPhi + \int\langle\tilde{C}\rangle\dd\phi = \langle\Ein\rangle - \langle\Ftot(\Phi_L)\rangle$ increases by $|\langle\Ftot(\Phi_L)\rangle|$. For Theorems~\ref{thm:recomb}(a) and~\ref{thm:mhd}(2) (which use only the global energy budget without requiring interior $\Fnonadv(\phi) \ge 0$), adding $-\langle\Ftot(\Phi_L)\rangle > 0$ to $\langle\Ein\rangle$ restores both quadratic bounds identically. By contrast, for Theorems~\ref{thm:roche-holder} and~\ref{thm:mhd}(1), a negative exit flux $\Ftot(\Phi_L) < 0$ implies that (H1.1) or (H1.2) has already failed (whenever $h \ge 0$ and $\Ftot$ is continuous), and merely adding $-\Ftot(\Phi_L)$ to $\Ein$ does \emph{not} restore the interior kinetic-flux inequality $\frac{1}{2}\oint\rho u_n^3\dd S \le \Ftot(\phi)$ at levels where $\Fnonadv(\phi) < 0$; retaining (H1.1) and $h \ge 0$, Theorems~\ref{thm:roche-holder} and~\ref{thm:mhd}(1) are restored instead by replacing $\Ein$ with $\Ein + \Delta_{\mathrm{in}}$, where $\Delta_{\mathrm{in}} := \sup_{\phi \in [\Phi_0, \Phi_L]}\max(0, -\Fnonadv(\phi))$ (so the shifted majorant $\widehat{E}(\phi) + \Delta_{\mathrm{in}}$ dominates $\Ftot(\phi) - \Fnonadv(\phi) \ge \frac{1}{2}\oint\rho u_n^3\dd S$ for a.e.\ $\phi$ and remains non-negative at $\Phi_L$, carrying Steps~3--5 of Theorem~\ref{thm:roche-holder} and Step~2 of Theorem~\ref{thm:mhd} through unchanged).
+\item \textbf{Recirculation and negative normal flux ($u_n < 0$):} Theorem~\ref{thm:roche-holder} assumes monotone ascent ($u_n \ge 0$ on $\Sigma_\phi$) or restriction to a laterally mass- and energetically-isolated escaping streamtube bundle with $u_n \ge 0$, because strong convective/baroclinic overturning with large ascending kinetic flux and descending kinetic and enthalpy return flux can carry smaller net outward energy flux $\Ftot(\phi)$ than $\frac{1}{2}\int_{u_n>0}\rho u_n^3\dd S$. Theorem~\ref{thm:recomb}(a) removes the $u_n \ge 0$ sign restriction completely and holds for arbitrary 3D turbulent recirculation and stationary statistically steady unsteady flows provided $\langle\Mdot\rangle \ge 0$, $\langle\Ftot(\Phi_L)\rangle \ge 0$, vanishing shellwise storage terms, $\Lcool \ge \Lambda_0\rho^2$, and finite positive $u_{\mathrm{eff}} \in (0, \infty)$.
+\item \textbf{Optically thick cooling and neutral winds ($\Lambda_{\mathrm{cool}} < \Lambda_0\rho^2$):} Theorem~\ref{thm:roche-holder} and Theorem~\ref{thm:recomb}(a) require a pointwise quadratic cooling floor $\Lambda_{\mathrm{cool}} \ge \Lambda_0\rho^2$ across the escape shell. In cold neutral winds where Lyman-$\alpha$ and recombination cooling vanish, or in optically thick resonant-line cores where photon trapping suppresses local net cooling below $\Lambda_0\rho^2$, the cooling ceiling relaxes toward the $\Lambda_0 \to 0^+$ energy limit $y \le 1$. Theorem~\ref{thm:recomb}(b) bypasses any cooling or ionization-fraction floor by using exact 3D ion continuity for the ionized escape rate $\Ndot_{+,\mathrm{esc}}$.
+\item \textbf{Externally powered MHD torque and magnetic siphoning:} Theorem~\ref{thm:mhd} assumes pointwise zero normal velocity across closed magnetic loops ($u_n = 0$ on $\Sigma_\phi^{\mathrm{closed}}$) and consistent global or isolated-bundle mass and energy budgets, while explicitly tracking Poynting flux $\bS_{\mathrm{Poynt}}$ inside $\Ftot(\phi)$. For field-aligned corotating ideal MHD ($\bu \parallel \bB$), $\bS_{\mathrm{Poynt}}^{\mathrm{corot}} \equiv \mathbf{0}$ identically. When a rapidly spinning magnetosphere or a star--planet magnetic reconnection bridge injects external electromagnetic power ($\bS_{\mathrm{Poynt}}\cdot\bn \neq 0$, e.g., centrifugal slingshot or stellar magnetic siphoning), its accounting depends on the boundary through which it enters: base electromagnetic power ($\mathcal{F}_{\mathrm{Poynt}}(\Phi_0) > 0$ across $\Sigma_{\Phi_0}$) enters $\Ein = \Ftot(\Phi_0) + \PXUV$ additively; inward Poynting power entering across the outer exit $\Sigma_{\Phi_L}$ ($\mathcal{F}_{\mathrm{Poynt}}(\Phi_L) < 0$) lowers $\Ftot(\Phi_L)$ and is accounted for via $-\langle\Ftot(\Phi_L)\rangle$ in Theorems~\ref{thm:recomb}(a) and~\ref{thm:mhd}(2) or via the interior shift $\sup_\phi\max(0, -\Fnonadv(\phi))$ in Theorems~\ref{thm:roche-holder} and~\ref{thm:mhd}(1); and across the lateral boundary $\Gamma_{\mathrm{lat}}$ of an open bundle, the isolation hypothesis constrains the \emph{combined} non-advective flux $(\bq_{\mathrm{cond}} - \btau\cdot\bu + \bS_{\mathrm{Poynt}})\cdot\bn_{\mathrm{lat}} \ge 0$ (so inward lateral Poynting power can be compensated by outward conductive or viscous flux without breaking isolation; only any uncompensated net inward combined flux must be added consistently to the bundle energy budget without double-counting other channels). Furthermore, Theorem~\ref{thm:mhd} takes the open-field fraction $f_{\mathrm{open}}(\phi)$ (or Alfv\'en radius $R_A$) as geometric input rather than solving the free-boundary 3D Grad--Shafranov equilibrium analytically.
+\item \textbf{Downward conduction, Poynting flux, and finite rotation in Theorem~\ref{thm:conduction}:} Below the thermospheric temperature maximum $T_{\max}$, downward conduction ($\mathcal{F}_{\mathrm{cond}} < 0$) violates the $\mathcal{F}_{\mathrm{non\text{-}adv}} \ge 0$ hypothesis of Theorem~\ref{thm:roche-holder} whenever it is not offset by outward viscous or Poynting flux; splitting the atmosphere at an equipotential $\Phi_m$ applies Theorem~\ref{thm:conduction} to $[\Phi_0, \Phi_m]$ and Theorem~\ref{thm:roche-holder} to $[\Phi_m, \Phi_L]$ provided the equipotential-integrated non-advective flux satisfies $\Fnonadv(\phi) \ge 0$ above $\Phi_m$ (a local temperature maximum on $\Sigma_{\Phi_m}$ does not automatically imply $\Fnonadv \ge 0$ in a horizontally varying 3D thermosphere). Furthermore, the necessary hydrostatic heating condition~\eqref{eq:thm4-hydro} includes the potential-averaged interior Poynting flux $\frac{1}{\dPhi_m}\int_{\Phi_0}^{\Phi_m}\mathcal{F}_{\mathrm{Poynt}}(\phi)\dd\phi$ alongside $\PXUV$, and \emph{always} requires the independent outer-boundary sign condition $\Fnonadv(\Phi_L) = \Fcond(\Phi_L) + \mathcal{F}_{\mathrm{Poynt}}(\Phi_L) \ge 0$ (which is not implied by hydrostatic equilibrium or $\bS_{\mathrm{Poynt}} \equiv \mathbf{0}$ alone, since harmonic downward conduction from the top boundary can persist with $\Qabs = \Lcool = 0$); it reduces to $\PXUV \ge \overline{\Pcond}^\downarrow$ when $\Fcond(\Phi_L) + \mathcal{F}_{\mathrm{Poynt}}(\Phi_L) \ge 0$ and $\mathcal{F}_{\mathrm{Poynt}}(\phi) \le 0$ on $[\Phi_0, \Phi_m]$ (in particular $\Fcond(\Phi_L) \ge 0$ for unmagnetized or ideal-MHD hydrostatic shells). When $\Omega > 0$, $\nabla^2\PhiEff = -2\Omega^2$ adds the explicit centrifugal volume integral $+2\Omega^2\int_{\Dom_m}(K - \bar{K}(\Phi_0))\dd V$ to the exact conduction identity.
+\item \textbf{Unsteady bursts, Roche-lobe overflow, and self-gravity:} Instantaneous stellar flares or coronal mass ejections violate steady conservation ($\partial_t = 0$), though statistically steady time averages with vanishing storage terms and $\langle\Ftot(\Phi_L)\rangle \ge 0$ obey Theorem~\ref{thm:recomb}(a). If atmospheric mass $M_{\mathrm{atm}}$ is comparable to $M_p$ in a steady potential, $M_p$ is replaced by $M_{\mathrm{enc}}(\phi) = M_p + M_{\mathrm{atm}}(\phi)$ in Gauss's law~\eqref{eq:intro-gauss}, yielding conservative upper bounds in Theorems~\ref{thm:roche-holder}--\ref{thm:mhd} via $M_p \mapsto M_p + M_{\mathrm{atm}}(\Phi_L)$ (while exact equalities, dipole formulas, time-dependent self-gravity, and Theorem~\ref{thm:conduction}'s extra volume term require separate treatment; Remark~\ref{rem:selfgrav}). Above the $L_1$ Roche equipotential $\Phi_{L_1}$, equipotentials are no longer closed around the planet and outflow can proceed beyond the $L_1$ saddle (not necessarily confined to a single nozzle).
+\end{enumerate}
+
+\subsection{Open Questions}
+\label{sec:open-questions}
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Question 1 (Exact Unforced Euler Strong-Cooling Constant):} Theorem~\ref{thm:roche-holder} is attained with exact equality for the mass-and-energy-cooling variational system, while an explicit unforced cold ballistic Euler flow ($p \equiv 0$) approaches equality as $\GammaThree \to 0^+$ and achieves $2^{-1/3} \approx 79.37\%$ as $\GammaThree \to \infty$ (without establishing optimality over all pressure-supported Euler winds). We do not claim that $2^{-1/3}$ is optimal. What is the largest fraction of the Theorem~\ref{thm:roche-holder} ceiling that unforced steady 3D compressible Euler outflows with $p \ge 0$ and $\Lambda_{\mathrm{cool}} = \Lambda_0\rho^2$ can reach as $\GammaThree \to \infty$?
+\item \textbf{Question 2 (Self-Consistent 3D Free-Boundary Magnetospheric $R_A$ Ceiling):} Can the open-field gravitational flux $\Gopen(\phi)$ in Theorem~\ref{thm:mhd} be bounded \emph{a priori} solely in terms of the surface dipole magnetic moment $B_0 R_0^3$, planetary mass $M_p$, and XUV power $\PXUV$ directly from the 3D compressible MHD momentum and induction equations without prescribing $R_A$?
+\item \textbf{Question 3 (Optically Thick Resonant-Line Cooling Floor):} When Lyman-$\alpha$ or metal-line radiation is partially optically thick (escape probability $P_{\mathrm{esc}}(\tau) < 1$), can the radiative-transfer escape probability be coupled with gravitational coarea to establish an exact non-local cooling floor generalizing $\Lambda_{\mathrm{cool}} \ge \Lambda_0\rho^2$?
+\item \textbf{Question 4 (Knudsen-Layer Hydrodynamic--Kinetic Matching):} Theorem~\ref{thm:closure}(b) bounds the kinetic escape flux at an exobase $S_{\mathrm{exo}}$ in terms of local $n$ and $T_{\mathrm{kin}}$, whereas Theorems~\ref{thm:roche-holder}--\ref{thm:conduction} govern the collisional continuum below $S_{\mathrm{exo}}$. What is the sharpest coupling law connecting the collisional fluid equations across the finite-Knudsen-number transition zone ($\mathrm{Kn} \sim 0.1\text{--}1$) directly to the kinetic Boltzmann--BGK exobase?
+\end{itemize}
+
+
+\appendix
+\section{Auxiliary Derivations and Sharpness Proofs}
+\label{app:details}
+
+\subsection{Cardano Cubic Envelope Ratio and Unforced Cold Ballistic Euler Attainment}
+\label{app:thm1-details}
+
+\paragraph{Uniform ratio of Cardano cubic to transcendental root.}
+For any $\GammaThree > 0$, let $y_*(\GammaThree) \in (0, 1)$ be the unique root of $1 - y = \GammaThree y^2\ln(1 + 1/(\GammaThree y^2))$ and $y_{\mathrm{cub}}(\GammaThree) \in (0, 1)$ be the unique positive root of $y + 2\GammaThree y^3 = 1$, which admits the explicit Cardano formula (taking real cube roots)
+\begin{equation}
+\label{eq:cardano}
+y_{\mathrm{cub}}(\GammaThree) = \left(\frac{1}{4\GammaThree} + \sqrt{\frac{1}{16\GammaThree^2} + \frac{1}{216\GammaThree^3}}\right)^{1/3} + \left(\frac{1}{4\GammaThree} - \sqrt{\frac{1}{16\GammaThree^2} + \frac{1}{216\GammaThree^3}}\right)^{1/3}.
+\end{equation}
+Setting $z := \GammaThree y_*^2 > 0$, the exact transcendental equation gives $y_* = a(z) := 1 - z\ln(1 + 1/z) = \int_0^1 \frac{t}{t+z}\dd t > 0$, and therefore $\GammaThree = z/a(z)^2$. Writing $R(z) := y_{\mathrm{cub}}/y_* \ge 1$, substituting $y_{\mathrm{cub}} = R y_*$ into $y_{\mathrm{cub}} + 2\GammaThree y_{\mathrm{cub}}^3 = 1$ yields the one-parameter cubic
+\begin{equation}
+\label{eq:ratio-cubic}
+a(z)\,R + 2 z\,a(z)\,R^3 = 1.
+\end{equation}
+As $z \to 0^+$, $a(z) \to 1$ and $R(z) \to 1$; as $z \to \infty$, $a(z) = \frac{1}{2z} - \frac{1}{3z^2} + O(z^{-3})$, so $2z\,a(z) \to 1$ and $R(z) \to 1$. To prove $R(z) < c := 1.0714$ uniformly on $(0, \infty)$, define $H_c(z) := (c + 2zc^3)\,a(z)$. Since the left-hand side of~\eqref{eq:ratio-cubic} increases strictly with $R > 0$, $R(z) < c \iff H_c(z) > 1$. Differentiating under the integral sign gives
+\begin{equation}
+\label{eq:hc-deriv}
+H_c'(z) = c\int_0^1 \frac{t(2c^2 t - 1)}{(t+z)^2}\dd t = c\!\left[2c^2 + \frac{1 + 2zc^2}{1+z} - (1 + 4zc^2)\ln\!\left(1 + \frac{1}{z}\right)\right].
+\end{equation}
+Let $t_0 := (2c^2)^{-1} \in (0, \frac{1}{2})$ and $w(t) := t(2c^2 t - 1)$, which is strictly negative on $(0, t_0)$ and strictly positive on $(t_0, 1]$. Defining $F_c(z) := c^{-1}(t_0+z)^2 H_c'(z) = \int_0^1 w(t)\bigl(\frac{t_0+z}{t+z}\bigr)^2\dd t$, we have $\frac{\dd}{\dd z}\bigl[\bigl(\frac{t_0+z}{t+z}\bigr)^2\bigr] = \frac{2(t_0+z)(t-t_0)}{(t+z)^3}$, which has the exact same sign as $w(t)$ for every $t \in (0, 1] \setminus \{t_0\}$. Hence $F_c'(z) > 0$ strictly for all $z > 0$, with $F_c(0^+) = -\infty$ and $F_c(\infty) = \frac{2}{3}c^2 - \frac{1}{2} > 0$. Thus $H_c'(z)$ has a unique zero $z_* \in (0, \infty)$, where $H_c$ attains its unique global minimum. Evaluating~\eqref{eq:hc-deriv} at $c = 1.0714$ on $[z_1, z_2] := [0.13442, 0.13443]$ yields $H_c'(z_1) \approx -4.47\times 10^{-6} < 0 < 1.50\times 10^{-5} \approx H_c'(z_2)$, proving $z_* \in (z_1, z_2)$. Because $z \mapsto c + 2zc^3$ increases strictly while $z \mapsto a(z) = \int_0^1\frac{t}{t+z}\dd t$ decreases strictly on $(0, \infty)$,
+\begin{equation}
+\inf_{z > 0} H_c(z) = H_c(z_*) \ge (c + 2z_1 c^3)\,a(z_2) > 1.000046 > 1,
+\end{equation}
+rigorously certifying $R(z) < 1.0714$ uniformly on $(0, \infty)$. Numerical root-finding locates the peak at $z \approx 0.13448$ ($\GammaThree \approx 0.26438$, $y_* \approx 0.71322$, $y_{\mathrm{cub}} \approx 0.76411$), where $R_{\max} = 1.071353\ldots < 1.0714$.
+
+\paragraph{Exact unforced cold ballistic Euler solution.}
+On a non-rotating sphere ($\Phi(r) = -G M_p/r$, $\Phi_L = 0$, $\dPhi = G M_p/R_0$), consider the steady radial compressible Euler equations with $p \equiv 0$ and $h \equiv 0$:
+\begin{equation}
+\frac{\dd}{\dd r}(4\pi r^2\rho u) = 0, \qquad u\frac{\dd u}{\dd r} = -\frac{G M_p}{r^2}, \qquad 0 = \Qabs(r) - \Lambda_0\rho(r)^2.
+\end{equation}
+For any exit speed $u_\infty > 0$, $u(r) = \sqrt{u_\infty^2 + 2(\Phi_L - \Phi(r))}$ solves momentum balance identically, $\rho(r) = \Mdot/(4\pi r^2 u(r))$ solves mass conservation identically, and $\Qabs(r) = \Lambda_0\rho(r)^2 > 0$ solves internal energy balance identically. Setting $K_\infty := \frac{1}{2}\Mdot u_\infty^2 > 0$, the total input power is
+\begin{align}
+\Ein &= \Ftot(\Phi_0) + \int_{R_0}^\infty 4\pi r^2\Lambda_0\rho(r)^2\dd r \nonumber \\
+&= \Mdot\dPhi + K_\infty + \frac{\Lambda_0\Mdot^3}{8\pi G M_p}\int_{\Phi_0}^{\Phi_L}\frac{\dd\phi}{K_\infty + \Mdot(\Phi_L - \phi)} \nonumber \\
+&= \Mdot\dPhi + K_\infty + \frac{\Lambda_0\Mdot^2}{8\pi G M_p}\ln\!\left(1 + \frac{\Mdot\dPhi}{K_\infty}\right).
+\end{align}
+Dividing by $\Ein$ with $k := K_\infty/\Ein \in (0, 1)$ gives $1 = y + k + \GammaThree y^2\ln(1 + y/k)$, which determines a unique $y(k) \in (0, 1 - k)$ for each $k \in (0, 1)$, and $y_{\mathrm{bal}}(\GammaThree) := \sup_{k \in (0,1)} y(k)$. As $\GammaThree \to 0^+$, choosing $k = \GammaThree^{1/2}$ gives $\GammaThree y^2\ln(1 + y/k) \le \GammaThree\ln(1 + \GammaThree^{-1/2}) \to 0$, so $y_{\mathrm{bal}}(\GammaThree) \ge y(\GammaThree^{1/2}) = 1 - O(\GammaThree^{1/2}) \to 1$, proving $y_{\mathrm{bal}}/y_* \to 1$. For arbitrary $\GammaThree > 0$, the elementary bounds $\frac{t}{1+t} \le \ln(1+t) \le t$ ($t = y/k > 0$) control $y_{\mathrm{bal}}$ on both sides uniformly in $k \in (0, 1)$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Uniform upper bound:} From $\ln(1 + y/k) \ge \frac{y}{k+y}$, setting $u := k + y \in (0, 1)$ yields $1 - u \ge \GammaThree y^3/u \implies \GammaThree y^3 \le u(1 - u) \le \frac{1}{4}$ for every $k \in (0, 1)$, so $y_{\mathrm{bal}}(\GammaThree) \le (4\GammaThree)^{-1/3}$ for all $\GammaThree > 0$.
+\item \emph{Asymptotic lower bound:} Choosing $k = \frac{1}{2}$ and using $\ln(1 + 2y) \le 2y$ gives $1 \le y + \frac{1}{2} + 2\GammaThree y^3$, so $2\GammaThree y(\frac{1}{2})^3 \ge \frac{1}{2} - y(\frac{1}{2}) = \frac{1}{2} - O(\GammaThree^{-1/3})$, whence $y_{\mathrm{bal}}(\GammaThree) \ge y(\frac{1}{2}) \ge (4\GammaThree)^{-1/3}(1 - O(\GammaThree^{-1/3}))$.
+\end{itemize}
+Combining both bounds with $y_*(\GammaThree) = (2\GammaThree)^{-1/3}(1 - O(\GammaThree^{-1/3}))$ proves~\eqref{eq:ballistic-ratio}.
+
+\subsection{Exact Closed-Form Dipole Shielding Integral \texorpdfstring{$\Sdip(\xi)$}{S\_dip(xi)}}
+\label{app:dipole-details}
+
+For a centered planetary dipole with equatorial Alfv\'en/dead-zone closure radius $R_A \ge R_0$, the last closed dipole field line follows $r = R_A\sin^2\theta$. On a sphere of radius $r \in [R_0, R_A)$, open field lines occupy the two polar caps $\theta \in [0, \theta_c(r)] \cup [\pi - \theta_c(r), \pi]$ where $\sin^2\theta_c(r) = r/R_A$, giving open solid-angle fraction
+\begin{equation}
+f_{\mathrm{open}}(r) = \frac{2}{4\pi}\int_0^{\theta_c(r)} 2\pi\sin\theta\dd\theta = 1 - \cos\theta_c(r) = 1 - \sqrt{1 - \frac{r}{R_A}}, \qquad R_0 \le r < R_A,
+\end{equation}
+and $f_{\mathrm{open}}(r) = 1$ for $r \ge R_A$. On a non-rotating sphere ($\dd\phi = G M_p\dd r/r^2$, $\dPhi = G M_p/R_0$), setting $u := r/R_A \in [1/\xi, 1]$ with $\xi := R_A/R_0 \ge 1$ yields
+\begin{equation}
+\Sdip(\xi) = R_0\!\left(\int_{R_0}^{R_A}\frac{\dd r}{r^2(1 - \sqrt{1 - r/R_A})} + \int_{R_A}^\infty\frac{\dd r}{r^2}\right) = \frac{1}{\xi}\!\left(1 + \int_{1/\xi}^1\frac{\dd u}{u^2(1 - \sqrt{1 - u})}\right).
+\end{equation}
+Substituting $s := \sqrt{1 - u} \in [0, s_0]$ with $s_0 := \sqrt{1 - 1/\xi}$, $u = 1 - s^2$, $\dd u = -2s\dd s$, and decomposing into partial fractions:
+\begin{align}
+\int_0^{s_0}\frac{2s\dd s}{(1 - s^2)^2(1 - s)} &= \int_0^{s_0}\!\left[\frac{1}{2(1-s)^3} - \frac{1}{8(1-s)} - \frac{1}{8(1+s)} - \frac{1}{4(1+s)^2}\right]\dd s \nonumber \\
+&= \frac{1}{4(1-s_0)^2} + \frac{1}{4(1+s_0)} - \frac{1}{2} + \frac{1}{8}\ln\!\left(\frac{1-s_0}{1+s_0}\right).
+\end{align}
+Using $1 - s_0^2 = 1/\xi \implies (1 - s_0)^{-1} = \xi(1 + s_0)$ and $(1 - s_0)/(1 + s_0) = [\xi(1 + s_0)^2]^{-1} = (\sqrt{\xi} + \sqrt{\xi - 1})^{-2} = e^{-2\operatorname{arccosh}(\sqrt{\xi})}$, we obtain
+\begin{align}
+\frac{1}{4\xi(1-s_0)^2} &= \frac{\xi}{4}(2 - \xi^{-1} + 2s_0) = \frac{\xi}{2}(1 + s_0) - \frac{1}{4}, \\
+\frac{1}{4\xi(1+s_0)} &= \frac{1 - s_0}{4}, \qquad \frac{1 - 1/2}{\xi} = \frac{1}{2\xi}, \qquad \frac{1}{8\xi}\ln\!\left(\frac{1-s_0}{1+s_0}\right) = -\frac{1}{4\xi}\operatorname{arccosh}(\sqrt{\xi}).
+\end{align}
+Summing these four terms cancels $\pm\frac{1}{4}$ identically and proves~\eqref{eq:sdip}. Because $\sqrt{1 - u} < 1 - u/2$ on $(0, 1)$, we have $(1 - \sqrt{1 - u})^{-1} < 2/u$ on $[1/\xi, 1)$, so $\Sdip(\xi) < \frac{1}{\xi}(1 + 2\int_{1/\xi}^1 u^{-3}\dd u) = \xi$ strictly for all $\xi > 1$ (indeed $\int_{1/\xi}^1\frac{\dd u}{u^2(1 - \sqrt{1 - u})} < \xi^2 - 1$ directly gives $\Sdip(\xi) < \xi$). Expanding $\sqrt{1 - 1/\xi} = 1 - \frac{1}{2\xi} - \frac{1}{8\xi^2} + O(\xi^{-3})$ and $\operatorname{arccosh}(\sqrt{\xi}) = \frac{1}{2}\ln(4\xi) - \frac{1}{4\xi} + O(\xi^{-2})$ yields $\Sdip(\xi) = \xi - \frac{1}{2} + \frac{9 - 2\ln(4\xi)}{16\xi} + O(\xi^{-2})$.
+
+\section{Details of the Simulations and of the Comparison with Observations}
+\label{sec:numerics}
+
+We test Theorems~\ref{thm:roche-holder}--\ref{thm:closure} in five ways: (i)~variational saturation, Cardano envelope tightness, and unforced Euler sharpness across eight decades of $\GammaThree$, together with three algebraic boundary examples; (ii)~steady 1D transonic radiative-cooling ODE winds (with photoionization and both non-rotating and rotating thermal conduction post-processed) plus closed-form dipole quadrature checks; (iii)~direct multi-dimensional GPU conservative total-energy finite-volume radiative-cooling simulations spanning spherical, oblate ($J_2$), closed-lobe 3D Coriolis triaxial tidal Roche, and matched prescribed dipole open-flux-mask geometries (unsteady turbulence and inductive MHD with Poynting flux are not directly simulated here); (iv)~quadrature checks of the optical-depth and kinetic bounds of Theorem~\ref{thm:closure}; and (v)~conditional benchmark evaluations against published hydrodynamic grids, observed exoplanet outflows, Solar System reference scales, and the confirmed NASA Exoplanet Archive population.
+
+\subsection{Exact Variational Saturation, Cardano Envelope, and Unforced Euler Sharpness}
+\label{sec:suite1}
+
+To verify sharpness of Theorem~\ref{thm:roche-holder} across eight orders of magnitude in the 3D cooling parameter $\GammaThree \in [10^{-3}, 10^5]$, we solve the spherical mass-and-energy-cooling ODE boundary-value problem $-\dd E/\dd\phi = \Mdot + \Lambda_0\Mdot^3/(8\pi G M_p E)$ with $E(\Phi_0) = \Ein$ and $E(\Phi_L) = 0$ by high-precision shooting at $25$ log-spaced values of $\GammaThree$ (Figure~\ref{fig:universal-law}). Across the entire eight-decade range, the ODE extremizer attains the transcendental ceiling $y_*(\GammaThree)$ of~\eqref{eq:thm1-transcendental} with maximum relative discrepancy $7.21 \times 10^{-12}$, confirming variational sharpness.
+
+Across the same sweep, the elementary Cardano cubic envelope $y_{\mathrm{cub}}(\GammaThree)$ of~\eqref{eq:thm1-cubic} remains a strict upper bound everywhere, peaking at $y_{\mathrm{cub}}/y_* = 1.0711$ on the discrete grid (continuous global maximum $1.071353 < 1.0714$ at $\GammaThree \approx 0.26438$, certified analytically in Appendix~\ref{app:thm1-details}) and converging to $1$ in both $\GammaThree \to 0^+$ and $\GammaThree \to \infty$ limits. For pure unforced steady compressible Euler flow ($p \equiv 0$, zero external momentum sink, $\Qabs = \Lambda_0\rho^2$), optimizing the cold ballistic exit kinetic energy fraction $k = K_\infty/\Ein$ attains $99.90\%$ of $y_*$ at $\GammaThree = 10^{-3}$, $89.31\%$ at $\GammaThree = 1$, and $79.61\%$ at $\GammaThree = 10^5$, approaching the exact asymptotic ratio $2^{-1/3} \approx 0.793701$ proved in Appendix~\ref{app:thm1-details}.
+
+\paragraph{Algebraic boundary examples (failure of individual hypotheses).}
+Three elementary algebraic examples illustrate where individual proof steps or the $\PXUV$-only energy limit fail when boundary hypotheses are relaxed (Section~\ref{sec:scope}): (i)~with base thermal enthalpy $\Ftot(\Phi_0) = 2.5\PXUV$, an outflow with $\Mdot = 0.85\,\Ein/\dPhi$ exceeds $\PXUV/\dPhi$ by $2.98\times$ while strictly obeying $\Mdot \le \Ein/\dPhi$; (ii)~a two-stream recirculating profile with a high-speed, hotter ascending column ($h_{\mathrm{up}} = 1.2 > h_{\mathrm{dn}} = 0.8$) and a slower descending return column ($u_n < 0$, violating H1.1) violates the single-sign cubic-flux step $\frac{1}{2}\int_{u_n>0}\rho u_n^3\dd S \le \Ftot$ while strictly obeying the Cauchy--Schwarz step of Theorem~\ref{thm:recomb}(a); and (iii)~setting $\Lambda_0 = 0$ removes the cooling ceiling and returns the exact energy limit $y_*(0) = 1$.
+
+\subsection{Steady 1D Transonic ODE Winds and Exact Dipole Quadrature}
+\label{sec:suite2}
+
+We next integrate $32$ steady 1D transonic compressible radiative-cooling ODE wind profiles ($26$ non-rotating and $6$ rotating with $\Omega \in [0.04, 0.07]$, using the spherically angular-averaged centrifugal potential $-\frac{1}{3}\Omega^2 r^2$; $M < 1$ at the base accelerating smoothly through the sonic point to $M \in [1.77, 3.47]$ at the outer boundary, spanning $\gamma \in \{5/3, 7/5\}$, base/distributed/outer heating, $2$ zero-cooling controls plus $30$ positive-cooling winds removing up to $89\%$ of $\Ein$), with energy conservation verified to maximum residual $2.05 \times 10^{-5}$. Passive ion-fraction continuity and Fourier--Spitzer thermal conduction are post-processed on the converged steady temperature and velocity profiles (so Theorem~\ref{thm:conduction} checks quadrature of the harmonic-equipotential identities on smooth wind profiles). Across all $32/32$ winds ($30$ positive-cooling winds testing the literal $\Lambda_0 > 0$ hypotheses of Theorems~\ref{thm:roche-holder} and~\ref{thm:recomb}a, plus $2$ zero-cooling controls testing their continuous $\Lambda_0 \to 0^+$ energy-limit extension), zero violations occur: the maximum observed ratios are $0.5684$ for Theorem~\ref{thm:roche-holder} across all $32/32$ winds ($0.4829$ across the $30$ positive-cooling winds; $0.5684$ on a zero-cooling control), $0.8990$ for Theorem~\ref{thm:recomb}(a) ($32/32$), $0.9906$ for the Theorem~\ref{thm:recomb}(b) net ion-flux photon limit ($32/32$, with post-front recombination evaluated on the $20/32$ winds satisfying flux ordering), and $0.9206$ for the Theorem~\ref{thm:conduction} Spitzer conductive entropy-production floor ($32/32$, evaluating the exact rotating formula~\eqref{eq:thm4-ent} with $+2\Omega^2$ volume term and $I_\Phi$ on all $6/6$ rotating winds; Figure~\ref{fig:cond-exobase}a). For the exact affine-$\Psi$ temperature profile ($\nabla\Psi \propto \nabla\PhiEff$), numerical quadrature attains Theorem~\ref{thm:conduction} to ratio $1.000001$, while the potential-averaged conduction identity~\eqref{eq:thm4-id}--\eqref{eq:thm4-id-norot} holds to relative residual $\le 3.2 \times 10^{-4}$ across all $26/26$ non-rotating winds and $\le 2.7 \times 10^{-5}$ across all $6/6$ rotating winds.
+
+Separately, we evaluate the closed-form planetary dipole shielding factor $\Sdip(\xi)$ of Theorem~\ref{thm:mhd}~\eqref{eq:sdip} against adaptive Gauss--Kronrod quadrature across $11$ closure ratios $\xi = R_A/R_0 \in [1.01, 1000]$. The closed form matches quadrature to maximum relative error $1.39 \times 10^{-14}$, giving $\Sdip = 1.0007$ at $\xi = 1.01$, $1.6702$ at $\xi = 2$, $4.5403$ at $\xi = 5$, $9.5108$ at $\xi = 10$ (implying strong-cooling suppression ceilings $\Sdip^{-1/2} = 0.324$ and $\Sdip^{-1/3} = 0.472$ for an Earth-like magnetosphere), and $999.4995$ at $\xi = 1000$.
+
+\subsection{Direct Multi-Dimensional GPU Compressible Outflows}
+\label{sec:suite3}
+
+To test Theorems~\ref{thm:roche-holder}--\ref{thm:mhd} directly in non-spherical multi-dimensional geometries where 1D theory breaks down, we integrate $16$ double-precision (\texttt{float64}) GPU first-order (unreconstructed cell-state) conservative finite-volume HLLC compressible radiative-cooling Euler simulations (no mesh-refinement study is reported here, and full inductive MHD is not simulated): $4$ 2D spherical runs ($64\times 32$), $1$ 2D oblate run ($64\times 40$, $J_2 = 0.06$), $6$ 2D matched-input prescribed dipole-mask Euler runs ($64\times 64$, fully open baseline $f_{\mathrm{open}} \equiv 1$ [$\xi = 1$] plus $R_A/R_0 \in \{2, 4, 8, 16, 32\}$), and $5$ full 3D non-axisymmetric triaxial tidal Roche runs ($32\times 16\times 20$) that include the exact Coriolis body force $-2\rho(\bOmega\times\bu)$ alongside planetary oblateness ($J_2 \in [0.02, 0.08]$), stellar tides (including \texttt{3D\_roche\_tide1p5}, a parametric tidal-amplitude test at $1.5\times$ the synchronous point-mass quadrupole), frame rotation ($\Omega \in [0.035, 0.045]$), and dayside heating asymmetry ($30\%$--$80\%$). The solver evolves conservative total energy $E_{\mathrm{tot}} = \rho e + \frac{1}{2}\rho|\bu|^2 + \rho\PhiEff$ with face flux $F_{E,\mathrm{tot}} = F_{E,\mathrm{HLLC}} + \Phi_f F_{\rho,\mathrm{HLLC}}$ and zero gravitational or Coriolis work source in the energy equation, paired with photoionization-like heating $Q_{\mathrm{vol}} = q_0 \rho w_{\mathrm{ang}} e^{-(r-R_0)/1.5} \ge 0$ and point-implicit thermally stable cooling $\Lcool = \Lambda_0\rho^2(1 + \alpha_T T/T_{\mathrm{ref}}) \ge \Lambda_0\rho^2$ (the solver contains safety limits on the cooling, and none was active in the final diagnostic of the active band; full cellwise time histories were not kept). All finite-volume mass fluxes, energy budgets, discrete gravity-weighted RMS speeds $u_{\mathrm{eff}}$, recirculation fractions, and theorem ratios are evaluated between discrete staircase equipotential surfaces $\Sigma_{\phi_0}$ and $\Sigma_{\phi_1}$ (for the 3D runs, inside the closed $L_1$ Roche lobe with $\phi_1 < \phi_{L_1}$, maximum sampled cell-center radius $\le 3.29 < x_{L_1} \in [4.98, 6.49]$, and outermost cell faces likewise strictly inside $x_{L_1}$).
+
+We apply six explicit finite-volume classifier thresholds before counting any run as a steady test: (a)~discrete conservative total-energy telescoping residual $e_{\mathrm{L2}} := |(\Ein - F_L) - (\Mdot\dPhi + P_{\mathrm{cool}})|/\Ein < 10^{-6}$ across the staircase control volume (note that subtracting $\phi_{\mathrm{cut}}\Mdot$ from staircase $F_{E,\mathrm{tot}}$ retains discrete face-potential differences $(\Phi_f - \phi_{\mathrm{cut}})F_{\rho,f}$, so small $e_{\mathrm{L2}}$ verifies discrete conservative energy telescoping rather than continuum surface-flux convergence); (b)~shell-to-shell $\Mdot$ CV $< 10^{-6}$; (c)~strictly subsonic base inflow ($M_{\mathrm{base}} < 0.50$, achieved at $0.147$--$0.394$); (d)~$100\%$ uncapped cooling in the final active-band diagnostic; (e)~discrete Cauchy--Schwarz cooling proxy $P_{\mathrm{CS}} := \Lambda_0\dPhi\Mdot^2/(4\pi G M_p u_{\mathrm{eff}}^2) \le P_{\mathrm{cool}}$; and (f)~strict $L_1$-lobe closure. Of the $16$ runs, $15$ pass all six criteria with discrete telescoping residuals $e_{\mathrm{L2}} \in [2.68\times 10^{-16}, 8.64\times 10^{-9}]$ ($< 10^{-14}$ on $13/15$ runs), $\Mdot$ CV $\le 1.52\times 10^{-8}$, discrete $P_{\mathrm{CS}}/P_{\mathrm{cool}} \in [0.012, 0.271] \le 1$, and substantial multi-dimensional radiative cooling ($P_{\mathrm{cool}}/\Ein$ reaching $30.6\%$ in 2D \texttt{2D\_sph\_cool31} and $24.1\%$ in full 3D Coriolis Roche \texttt{3D\_roche\_cool25}, and $2.1\%$--$25.2\%$ across the remaining $13$ 2D/3D runs). These coarse first-order grids show a finite-volume discretization discrepancy: mixing HLLC face mass fluxes $\Mdot$ with cell-centered $u_n$ and exact shell $\Delta\Phi_k$ causes the discrete proxy $P_{\mathrm{CS}}$ to exceed the cell-centered base floor $\Lambda_0\sum\rho_i^2\Delta V_i$ by $1.008\times$--$1.125\times$ on $14/15$ runs ($0.878\times$ on the $15$th), even though $P_{\mathrm{CS}} \le P_{\mathrm{cool}}$ holds comfortably everywhere due to the $(1 + \alpha_T T/T_{\mathrm{ref}})$ thermal enhancement; this reflects face-versus-cell discretization rather than any failure of the continuum Cauchy--Schwarz inequality. Note also that because acceptance criterion~(e) screens for $P_{\mathrm{CS}} \le P_{\mathrm{cool}}$, compliance with the quadratic bound~\eqref{eq:thm2-quad} on accepted runs follows directly from the small telescoping residual and non-negative exit power rather than constituting an independent test beyond those diagnostics. One run (\texttt{2D\_dip\_RA\_4p0}, $e_{\mathrm{L2}} = 5.4\times 10^{-4}$, $\Mdot$ CV $= 1.2\times 10^{-4}$) fails the $10^{-6}$ steadiness threshold and is excluded as diagnostic-only. Table~\ref{tab:gpu-suite3} lists all $15$ converged steady finite-volume tests:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Zero-recirculation steady tests ($14$ runs: $5$ 2D spherical/oblate, $1$ fully open dipole baseline, $3$ dipole-mask runs, and all $5/5$ full 3D Coriolis triaxial Roche runs):} All $14/14$ satisfy H1.1 ($u_n \ge 0$ at all band cell centers) and obey the final inequalities of Theorems~\ref{thm:roche-holder}, \ref{thm:recomb}(a), and~\ref{thm:mhd} (Figures~\ref{fig:universal-law} and~\ref{fig:bench-mag}b). Theorem~\ref{thm:roche-holder} root ratios $y/y_*(\GammaThree)$ reach $0.297$ (\texttt{2D\_sph\_weak}) and $0.206$ (\texttt{3D\_roche\_base}), Theorem~\ref{thm:recomb}(a) normalized quadratic left-hand sides $(\Mdot\dPhi + P_{\mathrm{CS}})/\Ein$ reach $0.279$, and Theorem~\ref{thm:mhd} left-hand sides $y^2 + 2\GammaZero\Seff y^3$ remain $\le 0.076 \le 1$ ($\le 0.0046$ on the dipole-mask runs).
+\item \emph{Steady recirculating dipole-mask test (\texttt{2D\_dip\_RA\_2p0}, $1$ run):} The $R_A/R_0 = 2$ dead-zone corner develops a small steady recirculating zone (volume-weighted recirculation fraction $0.0004$), so this run is classified strictly under Theorem~\ref{thm:recomb}(a) (not Theorem~\ref{thm:roche-holder}, and without evaluating a separate $u_{\max}$ for Theorem~\ref{thm:mhd}(2)) and obeys~\eqref{eq:thm2-quad} at normalized LHS $0.067$ with $e_{\mathrm{L2}} = 4.67\times 10^{-15}$.
+\item \emph{Matched prescribed dipole open-flux-mask Euler sweep (fully open baseline $\xi = 1$ plus $R_A/R_0 \in \{2, 8, 16, 32\}$):} Solving compressible Euler flow through a prescribed dipole open-flux mask with reflective solid-wall boundaries on closed dead-zone faces (distinct from full inductive MHD), all five converged runs hold every physical input parameter identical ($q_0 = 12.0$, $\Lambda_0 = 1.0$, $\alpha_T = 8.0$, $J_2 = 0$, $\Omega = 0$, axisymmetric heating) with $e_{\mathrm{L2}} \le 1.52\times 10^{-10}$ and $P_{\mathrm{cool}}/\Ein \in [12.3\%, 18.3\%]$. Increasing magnetic closure from the fully open baseline (\texttt{2D\_dip\_baseline}, $f_{\mathrm{open}} \equiv 1$, $\Mdot = 1.723$, $\Ein = 18.62$) to $R_A/R_0 = 32$ ($\Mdot = 0.0332$, $\Ein = 0.351$) reduces $\Mdot$ monotonically by $52.0\times$ (reflecting both geometric funneling and the accompanying drop in open-domain heating power $\Ein$), tracking below the reference Theorem~\ref{thm:mhd} scaling curves $\Sdip(\xi)^{-1/2}$ and $\Sdip(\xi)^{-1/3}$ (Figure~\ref{fig:bench-mag}b; note these normalized curves are ceiling-ratio reference scalings at matched $\Ein$ rather than bounds on the ratio of measured rates). For dipole runs in Table~\ref{tab:gpu-suite3} and Figure~\ref{fig:universal-law}, open $\GammaThree$ replaces $\Gmax$ by the exact continuous outer-shell analytic maximum $G_{\mathrm{open},\max} := 4\pi G M_p f_{\mathrm{open}}(r_1)$ to preserve ODE separability in Theorem~\ref{thm:roche-holder} (the larger of the analytic and the mesh-sampled open fraction differs from the analytic one only for \texttt{2D\_dip\_RA\_32}: analytic $0.0687$ gives $\GammaThree = 0.482$ and a Theorem~\ref{thm:roche-holder} ratio $0.095$, mesh-sampled $0.0761$ gives $0.435$ and $0.094$; all inequalities hold with both).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{All $15$ converged steady \texttt{float64} GPU first-order conservative-HLLC radiative-cooling Euler finite-volume tests (acceptance threshold $e_{\mathrm{L2}} < 10^{-6}$, achieved $\le 8.64\times 10^{-9}$; $\Mdot$ CV $\le 1.52\times 10^{-8}$; $M_{\mathrm{base}} < 0.40$; $100\%$ uncapped cooling in the final active-band diagnostic; discrete $P_{\mathrm{CS}}/P_{\mathrm{cool}} \le 0.271$; closed equipotentials inside $L_1$; all $5$ 3D runs include exact Coriolis force; \texttt{3D\_roche\_tide1p5} is a parametric tidal-amplitude test; $1$ additional run \texttt{2D\_dip\_RA\_4p0} is excluded as unsteady diagnostic). Columns report grid size, open/rotating $\GammaThree$ (using $G_{\mathrm{open},\max}$ for dipole masks), $\Mdot$, $P_{\mathrm{cool}}/\Ein$, discrete telescoping residual $e_{\mathrm{L2}}$, $P_{\mathrm{CS}}/P_{\mathrm{cool}}$, Theorem~\ref{thm:roche-holder} root ratio $y/y_*(\GammaThree)$ ($14$ zero-recirculation runs only), and Theorem~\ref{thm:recomb}(a) normalized quadratic LHS $(\Mdot\dPhi + P_{\mathrm{CS}})/\Ein$.}
+\label{tab:gpu-suite3}
+\scriptsize\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Run ID & Grid & $\GammaThree$ & $\Mdot$ & $P_{\mathrm{cool}}/\Ein$ & $e_{\mathrm{L2}}$ & $P_{\mathrm{CS}}/P_{\mathrm{cool}}$ & Thm~1 & Thm~2 \\
+\midrule
+2D\_sph\_weak & $64{\times}32$ & $0.0241$ & $2.151$ & $2.1\%$ & $9.3{\times}10^{-15}$ & $0.270$ & $0.297$ & $0.279$ \\
+2D\_sph\_cool11 & $64{\times}32$ & $1.04$ & $1.923$ & $11.3\%$ & $5.4{\times}10^{-15}$ & $0.158$ & $0.206$ & $0.131$ \\
+2D\_sph\_cool25 & $64{\times}32$ & $5.13$ & $1.511$ & $25.2\%$ & $6.0{\times}10^{-15}$ & $0.016$ & $0.097$ & $0.040$ \\
+2D\_sph\_cool31 & $64{\times}32$ & $13.6$ & $1.314$ & $30.6\%$ & $5.6{\times}10^{-15}$ & $0.012$ & $0.083$ & $0.027$ \\
+2D\_oblate\_J2\_0p06 & $64{\times}40$ & $2.07$ & $1.725$ & $14.9\%$ & $5.2{\times}10^{-15}$ & $0.023$ & $0.121$ & $0.061$ \\
+\midrule
+2D\_dip\_baseline & $64{\times}64$ & $1.76$ & $1.723$ & $18.3\%$ & $2.9{\times}10^{-15}$ & $0.028$ & $0.123$ & $0.065$ \\
+2D\_dip\_RA\_2p0$^\dagger$ & $64{\times}64$ & $0.552$ & $0.576$ & $12.3\%$ & $4.7{\times}10^{-15}$ & $0.028$ & \text{--} & $0.067$ \\
+2D\_dip\_RA\_8p0 & $64{\times}64$ & $0.381$ & $0.124$ & $12.7\%$ & $1.5{\times}10^{-10}$ & $0.029$ & $0.094$ & $0.067$ \\
+2D\_dip\_RA\_16 & $64{\times}64$ & $0.410$ & $0.0600$ & $13.0\%$ & $6.7{\times}10^{-15}$ & $0.029$ & $0.095$ & $0.066$ \\
+2D\_dip\_RA\_32 & $64{\times}64$ & $0.482$ & $0.0332$ & $15.6\%$ & $5.6{\times}10^{-15}$ & $0.029$ & $0.095$ & $0.066$ \\
+\midrule
+3D\_roche\_base & $32{\times}16{\times}20$ & $1.55$ & $2.018$ & $10.6\%$ & $2.6{\times}10^{-15}$ & $0.160$ & $0.206$ & $0.121$ \\
+3D\_roche\_cool25 & $32{\times}16{\times}20$ & $8.01$ & $1.594$ & $24.1\%$ & $2.7{\times}10^{-16}$ & $0.015$ & $0.100$ & $0.037$ \\
+3D\_roche\_oblate & $32{\times}16{\times}20$ & $3.07$ & $1.846$ & $15.5\%$ & $2.5{\times}10^{-15}$ & $0.025$ & $0.124$ & $0.057$ \\
+3D\_roche\_tide1p5 & $32{\times}16{\times}20$ & $2.94$ & $1.819$ & $17.9\%$ & $2.0{\times}10^{-15}$ & $0.029$ & $0.125$ & $0.059$ \\
+3D\_roche\_asym0p8 & $32{\times}16{\times}20$ & $2.26$ & $1.597$ & $18.0\%$ & $8.6{\times}10^{-9}$ & $0.027$ & $0.128$ & $0.063$ \\
+\bottomrule
+\multicolumn{9}{@{}p{0.97\linewidth}@{}}{{\scriptsize $^\dagger$Volume-weighted recirculation fraction $0.0004$ (Theorem~\ref{thm:recomb}(a) test only; all other $14$ runs have zero recirculation). Theorem~\ref{thm:mhd} LHS $y^2 + 2\GammaZero\Seff y^3 \le 0.076$ across all $14$ zero-recirculation runs ($\le 0.0046$ across dipole runs). Dipole $\GammaThree$ uses exact continuous outer-shell $G_{\mathrm{open},\max}$ (for \texttt{2D\_dip\_RA\_32}, the mesh-sampled open fraction gives $\GammaThree = 0.435$, Thm~1 $= 0.094$).}}
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig2_benchmarks_and_magnetosphere.pdf}
+\caption{(a)~Conditional $\GammaZero$ benchmark comparison of $16$ coupled 1D PLUTO--CLOUDY simulations from Salz et al.~\cite{salz2016cat} (blue circles, including WASP-10\,b at $0.50\,\mathrm{kg\,s^{-1}}$), $11$ XUV-driven observed exoplanet outflows (red stars with globally normalized multi-model $[\Mdot_{\mathrm{lo}}, \Mdot_{\mathrm{hi}}]$ spans, Table~\ref{tab:obs-outflows}), and the FUV/NUV Balmer-heated A0 diagnostic control KELT-9\,b (purple cross) evaluated consistently at $R_{\mathrm{XUV}} = R_p$ against the nominal-$\Lambda_0$ benchmark estimate $\Mdot_{\mathrm{Thm1}}(R_p)$ ($\GammaZero$ with Erkaev's approximate 1D tidal barrier $\Ktide$, $\Lambda_0 = 5.4\times 10^{-37}\,\mathrm{W\,m^3}/\mH^2$, $\Ein = \PXUV$, solid navy line). (b)~Fixed-parameter prescribed dipole open-flux-mask Euler sweep versus dead-zone ratio $\xi = R_A/R_0$ (Theorem~\ref{thm:mhd}): exact closed-form matched-input ceiling-ratio reference scalings $\Sdip(\xi)^{-1/3}$ (solid navy) and $\Sdip(\xi)^{-1/2}$ (dashed green), base open polar-cap fraction $f_{\mathrm{open}}(R_0)$ (dotted gray), and steadiness-screened first-order conservative-HLLC 2D GPU Euler runs normalized to the fully open baseline \texttt{2D\_dip\_baseline} ($f_{\mathrm{open}} \equiv 1$; cyan plus for recirculating $R_A/R_0 = 2$; orange squares for zero-recirculation $R_A/R_0 \in \{8, 16, 32\}$).}
+\label{fig:bench-mag}
+\end{figure}
+
+\subsection{3D XUV Optical-Depth Closure and Kinetic Exobase Bridge}
+\label{sec:suite4}
+
+We test Theorem~\ref{thm:closure}(a) on $10$ distinct 3D XUV-absorbing density distributions inside a bounded spherical Roche domain ($R_0 = 1$, $R_L = 5$, $F_{\mathrm{XUV}} = 1$, $\sigma_{\mathrm{abs}}/m_{\mathrm{abs}} = 1$, $\Lambda_0 = 20$, trivial Roche shadow ceiling $F_{\mathrm{XUV}} A_{\mathrm{Roche}} = 78.54$; in this synthetic benchmark, rays with $|\mathbf{b}| < R_0$ are integrated through an empty core $\rho = 0$ for $r < R_0$ without a nightside core shadow---introducing an opaque core shadow strictly lowers $\PXUV^{\mathrm{abs}}$, preserving the unconditional Jensen bound~\eqref{eq:thm5-jensen} and any already-established upper-bound value while requiring a fresh check of the conditional outer-halo cooling-budget hypothesis $C_{\mathrm{out}}(R_*) \le \PXUV^{\mathrm{abs}}$ at the lowered $\PXUV^{\mathrm{abs}}$), evaluated with high-order split-domain Gauss--Legendre cylindrical quadrature using smooth singularity-free radial mappings ($v = \sqrt{R_0^2 - b^2}$ on $b \in [0, R_0]$ and $u = \sqrt{R_L^2 - b^2}$ on $b \in [R_*, R_L]$, eliminating the $\sqrt{R_L^2 - b^2}$ endpoint singularity) paired with the analytic outer halo volume $V_{\mathrm{out}}(R_*) = \frac{4\pi}{3}(R_L^2 - R_*^2)^{3/2}$ ($= 492.4991$ at $R_* = 1.0$). The test set spans a uniform halo ($\rho \equiv 0.03$), thin and compact exponential atmospheres, $r^{-3}$ and $r^{-4}$ power laws, a transversely azimuth-modulated profile (\texttt{dayside\_plume}, varying with transverse azimuth $\varphi$ and symmetric along the illumination axis), an oblate disk, a clumpy 3D medium, a sparse exosphere, and an intentional high-density control (\texttt{dense\_nonbal}). Minimizing the closed-form split-disk cooling closure~\eqref{eq:thm5-closure} directly over $R_* \in [R_0, R_L]$ (with $E_0^+ = 0$) yields $P_{\mathrm{closure}}(1) = 30.59$ at $R_* = 1.0$, a $2.57\times$ tightening over the trivial Roche shadow bound $78.54$. Evaluating the cooling-budget hypothesis $C_{\mathrm{out}}(R_*) := \int_{\Dom_{\mathrm{out}}(R_*)}\Lambda_0\rho^2\dd V \le \PXUV^{\mathrm{abs}}$ via split-domain Gauss--Legendre quadrature on $b \in [R_*, R_L]$ identifies $9$ profiles admissible at $R_* = 1.0$ and $1$ high-density control: all $9/9$ profiles obey the Roche-shadow Jensen law~\eqref{eq:thm5-jensen} ($92.1\%$--$98.9\%$ tightness; $0.989$ for the uniform halo at $\PXUV^{\mathrm{abs}} = 13.978$ and $0.981$ for the sparse exosphere, with $r^{-4}$ at $\PXUV^{\mathrm{abs}} = 3.178$), the budget-independent intermediate Cauchy--Schwarz bound $\PXUV^{\mathrm{abs}} \le F_{\mathrm{XUV}}\bigl(A_* + \frac{\sigma_{\mathrm{abs}}}{m_{\mathrm{abs}}}\sqrt{V_{\mathrm{out}}(R_*)C_{\mathrm{out}}(R_*)/\Lambda_0}\bigr)$, and the conditional closure~\eqref{eq:thm5-closure} ($0.032$--$0.457$ of $30.59$) with zero violations. The high-density control violates the cooling budget at $R_* = 1.0$ ($C_{\mathrm{out}}(1) = 1753.2 \gg \PXUV^{\mathrm{abs}} = 31.521$) and therefore exceeds $P_{\mathrm{closure}}(1)$ ($1.031$), while obeying the unconditional Jensen ($0.556$) and intermediate Cauchy--Schwarz bounds; solving $C_{\mathrm{out}}(R_*) = \PXUV^{\mathrm{abs}}$ gives the numerical admissibility transition $R_* \approx 2.6846$ ($2.684618$, $P_{\mathrm{closure}} \approx 50.94$ [$50.939$], noting that the rounded value $R_* = 2.6846$ itself still fails strict admissibility with $C_{\mathrm{out}}(2.6846) - \PXUV^{\mathrm{abs}} \approx +1.48\times 10^{-3} > 0$), while the cutoff $R_* = 2.685$ is admissible: it satisfies $C_{\mathrm{out}}(2.685) - \PXUV^{\mathrm{abs}} = -0.0314 < 0$ (at two quadrature orders) and yields $P_{\mathrm{closure}}(2.685) = 50.944 > 31.521$, in agreement with~\eqref{eq:thm5-closure}.
+
+To test Theorem~\ref{thm:closure}(b), we evaluate escaping kinetic fluxes across nine Jeans parameters $\lambda_J \in \{0.5, 1.0, 1.5, 2.0, 4.0, 6.0, 10.0, 15.0, 25.0\}$ spanning both branches of the complete sharp envelope~\eqref{eq:thm5-kinetic} ($\min(\sqrt{3/2}, \frac{3}{2\sqrt{\lambda_J}})\,n\vth$, crossing over at $\lambda_J = 3/2$) for Maxwellian Jeans, suprathermal $\kappa = 5$ and $\kappa = 3$ velocity distributions, and exact outward radial beams, finding $0/9$ violations (Figure~\ref{fig:cond-exobase}b). At $\lambda_J = 25$, the non-thermal $\kappa = 3$ tail exceeds classical Maxwellian Jeans escape by $2.36 \times 10^7$, yet remains bounded at $0.80\%$ of~\eqref{eq:thm5-kinetic}. Meanwhile, the radial-beam extremizers attain exact equality ($1.000000$) at every tested $\lambda_J$ on both sides of $\lambda_J = 3/2$ (monoenergetic rms-speed beam for $\lambda_J < 3/2$; two-component rest-plus-threshold beam for $\lambda_J \ge 3/2$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{fig3_conduction_and_exobase.pdf}
+\caption{(a)~Verification of Theorem~\ref{thm:conduction}'s advection-independent conductive entropy-production floor $\dot{S}_{\mathrm{lb}}/\Scond \le 1$ across all $32/32$ steady 1D transonic ODE winds ($2$ zero-cooling winds plus $1$ low-cooling wind with $\GammaThree = 4.94\times 10^{-6}$ placed at the left axis edge; exact rotating Eq.~\eqref{eq:thm4-ent} evaluated on all $6$ rotating winds) for Spitzer plasma conductivity $\kappa \propto T^{5/2}$ (orange circles) and neutral power-law conductivity $\kappa \propto T^{3/4}$ (green triangles), with exact attainment by the harmonic affine-$\Psi$ extremizer (navy star, quadrature ratio $1.000001$). (b)~Complete sharp two-branch kinetic exobase envelope $j_{\mathrm{esc}}/(n\vth) \le \min(\sqrt{3/2},\,\frac{3}{2\sqrt{\lambda_J}})$ (Theorem~\ref{thm:closure}b, solid navy, vertical dotted line at crossover $\lambda_J = 3/2$) compared against Maxwellian Jeans escape (dashed blue), suprathermal $\kappa = 3$ and $\kappa = 5$ distributions, and five Solar System reference scales (red stars; Mars is the orange diamond, Table~\ref{tab:solar-system}).}
+\label{fig:cond-exobase}
+\end{figure}
+
+\subsection{Published Hydrodynamic Grids, Observed Exoplanet Outflows, Solar System Reference Scales, and Exoplanet Demographics}
+\label{sec:obs-tests}
+
+We next evaluate Theorems~\ref{thm:roche-holder}--\ref{thm:closure} against four observational and published-simulation datasets. All astrophysical exoplanet cooling benchmarks below evaluate the non-rotating parameter $\GammaZero = \Lambda_0\Ein/(8\pi G M_p\dPhi^2)$ using Erkaev et al.'s~\cite{erkaev2007} approximate 1D tidal barrier $\Ktide = 1 - \frac{3}{2}\xi_R^{-1} + \frac{1}{2}\xi_R^{-3}$ (rather than the exact rotating 3D Roche $\GammaThree$), together with the benchmark inputs $\Lambda_0 = 5.4\times 10^{-37}\,\mathrm{W\,m^3}/\mH^2$ ($5.4\times 10^{-24}\,\mathrm{erg\,cm^3\,s^{-1}}/\mH^2 = 1.928\times 10^{17}\,\mathrm{W\,m^3\,kg^{-2}}$, corresponding to the Murray-Clay et al.~\cite{murrayclay2009} Lyman-$\alpha$ cooling coefficient at $10^4\,\mathrm{K}$) and $\Ein = \PXUV$ (setting the complete modeled base energy flux---enthalpy, kinetic, and non-advective---to $\Ftot(\Phi_0) = 0$). Because collisional Lyman-$\alpha$ cooling scales as $n_+ n_0$ (with $n_+ n_0 \le n^2/4$ being an upper bound on the species product, not a lower bound), this nominal $\Lambda_0$ is an order-of-magnitude reference scale rather than an unconditional pointwise lower bound; accordingly, all exoplanet cooling comparisons below are \textbf{conditional $\GammaZero$-based benchmark estimates} rather than strict theorem tests, and we report population sensitivity under an illustrative fourfold reduction to $\Lambda_0/4$.
+
+\paragraph{1. Uniform 1D coupled radiative hydrodynamics (Salz et al.~\cite{salz2016cat}).}
+The uniform PLUTO--CLOUDY survey of Salz et al.~\cite{salz2016cat} (system parameters in Table~1; XUV fluxes, upper-limit flags, potentials, and quarter-sphere globally normalized mass-loss rates in Table~3) comprises $21$ nearby gas planets: $16$ explicit numerical escape rates spanning nine decades in $\Mdot$ (from $3.98 \times 10^8\text{ kg s}^{-1}$ on WASP-12\,b down to $0.50\text{ kg s}^{-1}$ on WASP-10\,b), $2$ upper-limit-only targets in Table~3 (HAT-P-2\,b, HAT-P-20\,b), and $3$ unsimulated targets (WASP-38\,b, WASP-18\,b, 55~Cnc\,b); Salz et al.'s Table~3 XUV fluxes for WASP-12\,b and HD~209458\,b carry observational upper-limit flags and are evaluated at their adopted table values. All $16/16$ numerical simulations (evaluated using Salz et al.'s tabulated gravitational potentials $-\Phi_G$) lie below the conditional Theorem~\ref{thm:roche-holder} benchmark estimate at \textbf{both} $R_{\mathrm{XUV}} = R_p$ (Figure~\ref{fig:bench-mag}a) and $R_{\mathrm{XUV}} = 1.5 R_p$: the six low-gravity super-Earths, sub-Neptunes, and warm Neptunes (HD~97658\,b, GJ~1214\,b, GJ~3470\,b, GJ~436\,b, 55~Cnc\,e, HAT-P-11\,b) reach $73.4\%$--$96.1\%$ of the $R_{\mathrm{XUV}} = R_p$ benchmark estimate (peaking at $0.961$ on HD~97658\,b) and $36.4\%$--$46.2\%$ at $R_{\mathrm{XUV}} = 1.5 R_p$, whereas massive hot Jupiters with deep potential wells (WASP-77\,b, WASP-43\,b, CoRoT-2\,b, WASP-8\,b, WASP-10\,b) drop to $9.4\times 10^{-9}$--$1.4\times 10^{-3}$ of the estimate (lowest on WASP-10\,b) due to radiative and conductive quenching.
+
+\paragraph{2. Sourced observed exoplanet Lyman-$\alpha$, He~\textnormal{\textsc{i}} $10{,}830\,\text{\AA}$, and H-$\alpha$ outflows.}
+Table~\ref{tab:obs-outflows} evaluates the conditional $\GammaZero$ benchmark estimate across $12$ spectroscopically detected exoplanet outflows compiled from primary publications~\cite{vidalmadjar2003,lampon2020,lecavelier2010,ehrenreich2015,bourrier2018,lampon2021,spake2018,kirk2020,khodachenko2021,nortmann2018,allart2018,mansfield2018,lampon2023,zhang2023,kirk2022,zhang2022,wyttenbach2020,fossati2018,czesla2024,salz2019}, with planetary and stellar parameters $(R_p, M_p, a, M_*)$ from the NASA Exoplanet Archive~\cite{akeson2013,christiansen2022}. Where a primary paper reports a $1\,\mathrm{AU}$ or reference-distance XUV flux (WASP-107\,b~\cite{khodachenko2021}, HD~73583\,b~\cite{zhang2022}, KELT-9\,b~\cite{fossati2018}), $F_{\mathrm{XUV}}$ is rescaled consistently by $a^{-2}$ to the NASA semi-major axis. To avoid mixing incompatible angular conventions against our whole-planet intercepted power $\pi R_{\mathrm{XUV}}^2 F_{\mathrm{XUV}}$, we checked the geometry of every source model. Whereas 3D global models and globally normalized 1D models report whole-planet rates directly, the 1D substellar hydrodynamic inversions of Lamp\'on et al.~\cite{lampon2020,lampon2021,lampon2023} model the substellar ray over $4\pi\,\mathrm{sr}$ ($4\pi R_{\mathrm{XUV}}^2 F_{\mathrm{XUV}}$) and explicitly note an approximate $1/4$ conversion to globally averaged planetary rates under asymmetric dayside illumination. Table~\ref{tab:obs-outflows} and Figures~\ref{fig:universal-law} and~\ref{fig:bench-mag}a apply this consistent $1/4$ global conversion to all four Lamp\'on-derived entries (HD~209458\,b, GJ~3470\,b, WASP-69\,b, HAT-P-32\,b), while reporting sensitivity to raw unscaled substellar endpoints below (noting that $1/4$ is an approximate model-dependent angular factor). Because published intervals still span distinct tracers and multi-model grids, each row's $[\Mdot_{\mathrm{lo}}, \Mdot_{\mathrm{hi}}]$ represents a documented multi-model literature span rather than a single statistical confidence interval:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{XUV-driven outflows ($11$ planets, globally normalized):} Among the $11$ adopted fiducial rates, $10/11$ lie below the nominal-$\Lambda_0$ benchmark estimate at $R_{\mathrm{XUV}} = R_p$ ($0.030$--$0.447$), while HD~73583\,b's fiducial 3D Microthena rate ($0.12\,M_\oplus\,\mathrm{Gyr}^{-1} = 2.271\times 10^7\,\mathrm{kg\,s^{-1}}$~\cite{zhang2022}, \S5 and Table~3; distinct from their 1D TPCI runs) sits at $1.25\times$ at $R_p$ and drops to $0.41\times$ ($0.405$) at $2R_p$, so all $11/11$ fiducial rates lie below the $2R_p$ input-power sensitivity estimate ($0.008$--$0.405$; note that $2R_p$ serves as a $4\times$ intercepted-power sensitivity rather than a literal closed-lobe shadow disk for ultra-close planets such as WASP-121\,b whose projected Hill radius is $\approx \frac{2}{3}R_H \approx 1.35 R_p < 2R_p$); moreover, Zhang et al.'s best-fit reduced-EUV model ($0.041\,M_\oplus\,\mathrm{Gyr}^{-1}$, the lower endpoint of their Table~3 grid) sits at $0.43\times$ at $R_p$, showing directly that nominal exceedance depends on model selection. Across globally normalized upper endpoints $\Mdot_{\mathrm{hi}}$, \textbf{three planets} exceed the nominal-$R_p$ estimate---HAT-P-11\,b ($4.47\times$ at $R_p$, $1.34\times$ at $2R_p$), HD~73583\,b ($4.39\times$ at $R_p$, $1.42\times$ at $2R_p$), and WASP-107\,b ($2.03\times$ at $R_p$, $0.71\times$ at $2R_p$~\cite{spake2018})---leaving \textbf{two} upper-span exceedances at $2R_p$, while globally converted Lamp\'on upper endpoints drop below the $R_p$ estimate for HD~209458\,b ($0.434\times$), GJ~3470\,b ($0.988\times$ at $R_p$, $0.349\times$ at $2R_p$), WASP-69\,b ($0.051\times$), and HAT-P-32\,b ($0.205\times$). (In a sensitivity check without the $1/4$ global conversion, raw 1D substellar Lamp\'on upper endpoints give $1.74\times$ for HD~209458\,b and $3.95\times$ [$1.40\times$ at $2R_p$] for GJ~3470\,b, raising the raw upper-endpoint counts from $3/11$ to $5/11$ at $R_p$ and from $2/11$ to $3/11$ at $2R_p$; WASP-69\,b [$0.204\times$] and HAT-P-32\,b [$0.821\times$] remain below $1$ either way.) For WASP-121\,b, Czesla et al.'s~\cite{czesla2024} Table~4 3D preferred-model interval $(5.41 \pm 1.10)\times 10^{12}\,\mathrm{g\,s^{-1}}$ ($[4.31, 6.51]\times 10^9\,\mathrm{kg\,s^{-1}}$) with Salz et al.~\cite{salz2019} (\S7) flux $F_{\mathrm{XUV}} = 1585\,\mathrm{W\,m^{-2}}$ sits at $0.114\times$ nominal ($0.138\times$ upper). Strongly irradiated low-gravity planets (HAT-P-32\,b at $\GammaZero = 57.1$, WASP-121\,b at $\GammaZero = 27.6$, GJ~3470\,b at $\GammaZero = 1.50$, WASP-107\,b at $\GammaZero = 1.23$, WASP-52\,b at $\GammaZero = 1.12$) sit deep inside the radiative-cooling regime where $y_*(\GammaZero)$ cuts the allowed escape efficiency to $19\%$--$54\%$ of the classical energy limit.
+\item \emph{FUV/NUV Balmer-heated diagnostic control (KELT-9\,b):} Around its A0 host star ($T_{\mathrm{eff}} \approx 10{,}170\,\mathrm{K}$), the incident $<912\,\text{\AA}$ model-band XUV flux derived from Fossati et al.~\cite{fossati2018} (Table~1, $4000\,\mathrm{erg\,cm^{-2}\,s^{-1}}$ at $0.03\,\mathrm{AU}$ scaled consistently to the NASA distance $a = 0.03368\,\mathrm{AU}$) is only $F_{\mathrm{XUV}} = 3.17\,\mathrm{W\,m^{-2}}$, whereas the distance-scaled \emph{incident} photospheric FUV+NUV irradiance is $\sim 1.27\times 10^7\,\mathrm{W\,m^{-2}}$ (distinct from deposited heating, which requires Balmer-continuum radiative transfer~\cite{fossati2018,garciamunoz2019}). Consequently, KELT-9\,b's observed H-$\alpha$ outflow~\cite{wyttenbach2020} exceeds the XUV-only benchmark across Wyttenbach et al.'s~\cite{wyttenbach2020} selected LTE hydrodynamic solution interval ($41.3\times$ nominal at $R_p$, $10.6\times$ at $2R_p$; Figure~\ref{fig:bench-mag}a), directly illustrating that $\Ein$ in Theorem~\ref{thm:roche-holder} must include the dominant heating bandpass rather than $<912\,\text{\AA}$ XUV alone.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of $12$ sourced spectroscopically observed exoplanet outflows ($11$ XUV-driven plus A0 NUV-driven KELT-9\,b) against the conditional $\GammaZero$-based Theorem~\ref{thm:roche-holder} benchmark estimate at $R_{\mathrm{XUV}} = R_p$ (Erkaev's approximate 1D tidal barrier $\Ktide$ and $a$ from the NASA \texttt{pscomppars} table; $\Lambda_0 = 5.4\times 10^{-37}\,\mathrm{W\,m^3}/\mH^2$, $\Ein = \PXUV$; Lamp\'on et al.~\cite{lampon2020,lampon2021,lampon2023} 1D substellar rates converted consistently by their cited $1/4$ global factor, with the unconverted values in the notes below the table). Among the $11$ XUV-driven systems, $10/11$ fiducial rates lie below the $R_p$ estimate ($11/11$ at $2R_p$), $3/11$ globally normalized upper endpoints exceed $R_p$ ($2/11$ at $2R_p$; raw substellar sensitivity $5/11$ and $3/11$), and KELT-9\,b exceeds XUV-only across its range. The last two columns give the adopted rate and the upper end of the published range, divided by the estimate.}
+\label{tab:obs-outflows}
+\scriptsize\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Planet & Tracer & $\Ktide$ & $F_{\mathrm{XUV}}$ (Src.) & $\GammaZero(R_p)$ & $\Mdot_{\mathrm{obs}}\,[\mathrm{lo},\mathrm{hi}]$ ($\mathrm{kg\,s^{-1}}$) & Nom./Est. & Hi/Est. \\
+\midrule
+HD~209458\,b~\cite{vidalmadjar2003,lampon2020} & Ly-$\alpha$/He~\textsc{i} & $0.639$ & $1.15^\dagger$~\cite{salz2016cat} & $0.0083$ & $10^7\,[10^7, 2.5{\times}10^7]^\ddagger$ & $0.174$ & $0.434$ \\
+HD~189733\,b~\cite{lecavelier2010,salz2016cat} & Ly-$\alpha$ & $0.669$ & $20.9$~\cite{salz2016cat} & $0.0163$ & $10^7\,[10^6, 10^8]$ & $0.030$ & $0.296$ \\
+GJ~436\,b~\cite{ehrenreich2015,salz2016cat} & Ly-$\alpha$ & $0.749$ & $0.63$~\cite{salz2016cat} & $0.0197$ & $10^6\,[10^5, 10^6]$ & $0.191$ & $0.191$ \\
+GJ~3470\,b~\cite{bourrier2018,lampon2021} & Ly-$\alpha$/He~\textsc{i} & $0.725$ & $7.76$~\cite{salz2016cat} & $1.50$ & $1.5{\times}10^7\,[1.5{\times}10^7, 7.5{\times}10^7]^\S$ & $0.198$ & $0.988$ \\
+WASP-107\,b~\cite{spake2018,kirk2020} & He~\textsc{i} & $0.672$ & $2.64^\parallel$~\cite{khodachenko2021} & $1.23$ & $10^7\,[10^7, 3{\times}10^8]$ & $0.068$ & $2.03$ \\
+WASP-69\,b~\cite{nortmann2018,lampon2023} & He~\textsc{i} & $0.665$ & $23.2$~\cite{lampon2023} & $0.923$ & $2.25{\times}10^7\,[10^7, 3.5{\times}10^7]^\ddagger$ & $0.033$ & $0.051$ \\
+HAT-P-11\,b~\cite{allart2018,mansfield2018} & He~\textsc{i} & $0.832$ & $3.24$~\cite{salz2016cat} & $0.0679$ & $10^7\,[10^6, 10^8]$ & $0.447$ & $4.47$ \\
+HAT-P-32\,b~\cite{lampon2023,zhang2023} & He~\textsc{i} & $0.332$ & $417.4$~\cite{lampon2023} & $57.1$ & $10^9\,[10^9, 5{\times}10^9]^\ddagger$ & $0.041$ & $0.205$ \\
+WASP-52\,b~\cite{kirk2022} & He~\textsc{i} & $0.427$ & $24.8$~\cite{kirk2022} & $1.12$ & $1.4{\times}10^8\,[9{\times}10^7, 2.3{\times}10^8]$ & $0.111$ & $0.182$ \\
+HD~73583\,b~\cite{zhang2022} & He~\textsc{i} & $0.878$ & $5.04^\parallel$~\cite{zhang2022} & $0.234$ & $2.27{\times}10^7\,[7.8{\times}10^6, 8.0{\times}10^7]$ & $1.25$ & $4.39$ \\
+WASP-121\,b~\cite{czesla2024} & He~\textsc{i} & $0.319$ & $1585$~\cite{salz2019} & $27.6$ & $5.41{\times}10^9\,[4.31{\times}10^9, 6.51{\times}10^9]$ & $0.114$ & $0.138$ \\
+\midrule
+KELT-9\,b$^*$~\cite{wyttenbach2020,fossati2018} & H-$\alpha$ & $0.465$ & $3.17^{*\parallel}$~\cite{fossati2018} & $0.0027$ & $6.3{\times}10^9\,[3.2{\times}10^9, 1.3{\times}10^{10}]$ & $41.3$ & $85.1$ \\
+\bottomrule
+\multicolumn{8}{@{}p{0.97\linewidth}@{}}{{\scriptsize $F_{\mathrm{XUV}}$ in $\mathrm{W\,m^{-2}}$. $^\dagger$Salz et al.~\cite{salz2016cat} Table~3 upper-limit flag. $^\ddagger$Lamp\'on et al.~\cite{lampon2020,lampon2023} 1D substellar He~\textsc{i} rates divided by $4$ per their global conversion (raw substellar: HD~209458\,b upper $10^8$ [$1.74\times$], WASP-69\,b $9\times 10^7\,[4\times 10^7, 1.4\times 10^8]$ [$0.131\times / 0.204\times$], HAT-P-32\,b upper $2\times 10^{10}$ [$0.821\times$]). $^\S$Spans Bourrier et al.~\cite{bourrier2018} 3D Ly-$\alpha$ neutral-H ($1.5\times 10^7$) and Lamp\'on et al.~\cite{lampon2021} He~\textsc{i} 1D substellar upper $3\times 10^8$ divided by $4$ ($7.5\times 10^7$; raw substellar $3.95\times$). WASP-52\,b from Kirk et al.~\cite{kirk2022} Table~2 Model~2; HD~73583\,b fiducial 3D Microthena ($0.12\,M_\oplus\,\mathrm{Gyr}^{-1}$), best-fit reduced-EUV lower ($0.041\,M_\oplus\,\mathrm{Gyr}^{-1}$), and Table~3 span from Zhang et al.~\cite{zhang2022}; WASP-121\,b preferred 3D model $(5.41\pm 1.10)\times 10^{12}\,\mathrm{g\,s^{-1}}$ from Czesla et al.~\cite{czesla2024} Table~4 with Salz et al.~\cite{salz2019} \S7 flux. $^\parallel$Derived by $a^{-2}$ rescaling of published reference flux to the NASA semi-major axis. $^*$A0 host FUV/NUV Balmer-heated diagnostic control (incident $<912\,\text{\AA}$ XUV-only flux shown).}}
+\end{tabular}
+\end{table}
+
+\paragraph{3. Solar System escape reference scales.}
+Table~\ref{tab:solar-system} and Figure~\ref{fig:cond-exobase}b present illustrative planetary energy and kinetic reference scales across five Solar System worlds---Earth~\cite{catling2017,zahnle2017}, Venus~\cite{barabash2007,fedorov2011}, Mars~\cite{jakosky2018}, Titan~\cite{cui2008,cui2009,strobel2009}, and Pluto~\cite{gladstone2016,young2018}. Because thermospheric $T_{\mathrm{exo}}$ is a representative neutral temperature rather than the exact uncentered second velocity moment of the escaping population---and because Venus compares solar-minimum $\mathrm{H}^+$ ion wake escape ($7.1\times 10^{24}\,\mathrm{s}^{-1} \approx 0.012\,\mathrm{kg\,s^{-1}}$~\cite{fedorov2011}, alongside multi-species $\mathrm{H}^+, \mathrm{O}^+, \mathrm{He}^+$ wake loss~\cite{barabash2007}) against a neutral-H reference while Mars compares total $\mathrm{H}+\mathrm{O}$ loss against an atomic-H reference---we treat Table~\ref{tab:solar-system} as illustrative reference comparisons rather than direct like-for-like species tests of Theorem~\ref{thm:closure}(b). (Multiplying~\eqref{eq:thm5-kinetic} by species mass $m_s$ cancels $m_s$ identically, $m_s j_{\mathrm{esc},s} \le 3 n_s \kB T_{\mathrm{kin},s}/\vesc$, so summing over $\mathrm{H}+\mathrm{O}$ on Mars increases the ceiling and makes the H-only reference conservative.) Every world lies below both the illustrative energy limit $\Mdot_{\mathrm{EL}}$ ($\Mdot_{\mathrm{obs}}/\Mdot_{\mathrm{EL}} \in [6.36\times 10^{-7}, 0.128]$: Earth $3.2\times 10^{-4}$, Venus $6.4\times 10^{-7}$, Mars $4.4\times 10^{-4}$, Titan $0.128$, Pluto $0.088$) and the Theorem~\ref{thm:closure}(b) kinetic scale ($\Mdot_{\mathrm{obs}}/\Mdot_{\mathrm{Thm5B}} \in [2.41\times 10^{-6}, 0.1473]$), even where non-thermal or supra-Jeans processes exceed our isothermal Maxwellian Jeans reference ($3.7\times$ on Earth, $6.0\times$ on Mars, $3.2\times$ on Titan using adopted rounded thermospheric reference values $T_0 = 70\,\mathrm{K}$, $T_{\mathrm{exo}} = 150\,\mathrm{K}$, $n_{\mathrm{H}_2,\mathrm{exo}} = 4.2\times 10^{11}\,\mathrm{m}^{-3}$ relative to Cui et al.~\cite{cui2008,cui2009}, and $8.5\times 10^3\times$ [$8.54\times 10^3$] for Venus $\mathrm{H}^+$ ions vs.\ neutral-H Jeans~\cite{fedorov2011}; Pluto's adopted illustrative scale sits $2.3\times$ above our simplified single-temperature $68\,\mathrm{K}$ reference, reflecting both upper-atmosphere temperature structure and these illustrative exobase inputs relative to Young et al.'s~\cite{young2018} nominal $2885\,\mathrm{km}$ / $2.71\times 10^{12}\,\mathrm{m}^{-3}$ / $6.4\times 10^{25}\,\mathrm{s}^{-1}$ model). Table~\ref{tab:solar-system} also lists an order-of-magnitude conductive-scale diagnostic $\PXUV/\overline{\Pcond}^{\mathrm{est}}$ from Theorem~\ref{thm:conduction} using an adopted uniform neutral power-law conductivity model input $\kappa_0 = 1.5\times 10^{-3}\,\mathrm{W\,m^{-1}\,K^{-1.75}}$ ($p = 3/4$, representative thermospheric neutral scale) across $[T_0, T_{\mathrm{exo}}]$: Pluto's $\PXUV/\overline{\Pcond}^{\mathrm{est}} = 0.57 < 1$ shows that this illustrative XUV-powered hydrostatic temperature structure violates the necessary hydrostatic heating condition~\eqref{eq:thm4-hydro} if all three hypotheses of Theorem~\ref{thm:conduction}(1) hold simultaneously (deposited heating bounded above by the adopted incident XUV power, interior $\mathcal{F}_{\mathrm{Poynt}}(\phi) \le 0$ on $[\Phi_0, \Phi_m]$, and the independent outer-boundary sign condition $\Fcond(\Phi_L) + \mathcal{F}_{\mathrm{Poynt}}(\Phi_L) \ge 0$); this diagnostic rules out sustaining that specified hydrostatic structure by XUV heating alone under those boundary assumptions, without by itself establishing the physical mechanism preventing hydrodynamic blow-off~\cite{gladstone2016,young2018}.
+
+\begin{table}[t]
+\centering
+\caption{Solar System illustrative reference scales compared with Theorem~\ref{thm:closure}(b) (kinetic scale $\Mdot_{\mathrm{Thm5B}}$ vs.\ single-temperature Maxwellian Jeans reference $\Mdot_{\mathrm{Jeans}}$), together with an order-of-magnitude conductive-scale diagnostic $\PXUV/\overline{\Pcond}^{\mathrm{est}}$ (adopted uniform neutral model input $\kappa_0 = 1.5\times 10^{-3}\,\mathrm{W\,m^{-1}\,K^{-1.75}}$, $p = 3/4$, across $[T_0, T_{\mathrm{exo}}]$); all five adopted values lie below the illustrative energy limit $\Mdot_{\mathrm{EL}}$ (ratios $6.36\times 10^{-7}$ to $0.128$: Earth $3.2\times 10^{-4}$, Venus $6.4\times 10^{-7}$, Mars $4.4\times 10^{-4}$, Titan $0.128$, Pluto $0.088$). Titan's thermospheric inputs are adopted rounded reference values relative to Cui et al.~\cite{cui2008}; Venus ($\mathrm{H}^+$ ion~\cite{fedorov2011} vs.\ neutral-H ref.) and Mars (total $\mathrm{H}+\mathrm{O}$ vs.\ H ref.) are cross-species reference comparisons rather than like-for-like species tests.}
+\label{tab:solar-system}
+\footnotesize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+World (Species) & $[T_0, T_{\mathrm{exo}}]$ (K) & $n_{\mathrm{exo}}$ ($\mathrm{m}^{-3}$) & $\lambda_J$ & $\Mdot_{\mathrm{obs}}$ & $\Mdot_{\mathrm{Jeans}}$ & $\Mdot_{\mathrm{obs}}/\Mdot_{\mathrm{Thm5B}}$ & $\PXUV/\overline{\Pcond}^{\mathrm{est}}$ \\
+\midrule
+Earth (H) & $[180, 1000]$ & $1.0\times 10^{11}$ & $7.03$ & $3.0$ & $0.81$ & $1.32\times 10^{-2}$ & $3.68$ \\
+Venus ($\mathrm{H}^+$ ion; H ref.) & $[170, 250]$ & $1.0\times 10^{13}$ & $25.2$ & $0.012$ & $1.40\times 10^{-6}$ & $2.41\times 10^{-6}$ & $64.4$ \\
+Mars (H+O; H ref.) & $[130, 200]$ & $5.0\times 10^{11}$ & $7.23$ & $2.5$ & $0.41$ & $1.82\times 10^{-2}$ & $19.6$ \\
+Titan ($\mathrm{H}_2$) & $[70, 150]$ & $4.2\times 10^{11}$ & $3.56$ & $38.2$ & $11.9$ & $1.47\times 10^{-1}$ & $2.92$ \\
+Pluto ($\mathrm{CH}_4$, thermal) & $[37, 68]$ & $2.0\times 10^{12}$ & $8.66$ & $1.6$ & $0.68$ & $2.17\times 10^{-3}$ & $0.57$ \\
+\bottomrule
+\multicolumn{8}{@{}p{0.97\linewidth}@{}}{{\scriptsize $\Mdot_{\mathrm{obs}}$ and $\Mdot_{\mathrm{Jeans}}$ in $\mathrm{kg\,s^{-1}}$; $\Mdot_{\mathrm{Thm5B}} = 228, 4989, 137, 259, 736\,\mathrm{kg\,s^{-1}}$ for Earth, Venus, Mars, Titan, Pluto, respectively.}}
+\end{tabular}
+\end{table}
+
+\paragraph{4. Confirmed exoplanet population (NASA Exoplanet Archive --- demographic regime scale).}
+Because the NASA Exoplanet Archive (\url{https://doi.org/10.26133/NEA13}) contains no observed mass-loss rates---and its composite \texttt{pscomppars} table combines measurements from heterogeneous literature sources alongside empirically inferred mass--radius values where direct measurements are absent---we use it strictly for conditional cooling-parameter regime estimates rather than a theorem test (as the assumed neutral--ion scaling supplies no universal positive quadratic cooling floor). From the \texttt{pscomppars} catalog ($6{,}488$ confirmed planets retrieved December~25, 2026), excluding $571$ planets lacking positive $(R_p, M_p, a)$ leaves $5{,}917$; excluding $5$ further planets lacking $M_*$ leaves $5{,}912$ with valid Roche geometry; and restricting to complete stellar and orbital parameters $(P, R_*, T_{\mathrm{eff}})$ (excluding $381$ rows) yields $5{,}531$ planets strictly inside their Roche lobes (Figure~\ref{fig:demographics}). Across this $5{,}531$-planet sample, $1{,}023$ ($18.5\%$) experience strong tidal barrier reduction ($\Ktide < 0.8$); fixed demographic reference boxes contain $725$ planets in the Fulton radius valley ($1.5 \le R_p/R_\oplus \le 2.0$, $P \le 100\,\mathrm{d}$) and $197$ planets in the short-period Neptunian desert ($2.5 \le R_p/R_\oplus \le 8.0$, $P \le 5\,\mathrm{d}$). Evaluating $\GammaZero$ (using Erkaev et al.'s~\cite{erkaev2007} approximate 1D tidal barrier $\Ktide$) at a canonical young ($100\,\mathrm{Myr}$) saturated-XUV epoch using $L_{\mathrm{XUV}} = 10^{-3}\min(L_{\mathrm{bol}}, 10\,L_\odot)$ (from present-day $L_{\mathrm{bol}} = 4\pi R_*^2\sigma_{\mathrm{SB}}T_{\mathrm{eff}}^4$), $\Ein = \PXUV$ at $R_{\mathrm{XUV}} = R_p$, and nominal $\Lambda_0 = 5.4\times 10^{-37}\,\mathrm{W\,m^3}/\mH^2$ places $3{,}547/5{,}531$ planets ($64.1\%$, conditional on this $\Lambda_0$) in the cooling-dominated regime ($\GammaZero > 1$), with median $\GammaZero = 3.63$ ($90$th percentile $123.3$) and median efficiency ceiling $y_* = 0.409$ (minimum $0.0032$). Under an illustrative fourfold sensitivity reduction to $\Lambda_0/4$ (not a physical lower bound), $2{,}699/5{,}531$ planets ($48.8\%$) remain at $\GammaZero > 1$, with median $\GammaZero = 0.909$ and median $y_* = 0.566$.
+
+\subsection{Accuracy of the Computations}
+\label{app:verify}
+
+All numbers were computed in IEEE~754 double precision. A second program, separate from the ones that produced the results, recomputed the following: the reduced ODE by an eighth-order Runge--Kutta method over eight decades of $\GammaThree$ (maximum error $4.03\times 10^{-14}$), the maximum $1.071353$ of the cubic ratio, the optimum of the cold ballistic flow, the dipole integral $\Sdip(\xi)$ by adaptive Gauss--Kronrod quadrature, the ten optical-depth profiles (with $64$ and $88$ Gauss--Legendre nodes at the admissible cutoff $R_* = 2.685$), the nine kinetic integrals, the example that attains the entropy bound, the three algebraic examples, and all ratios and counts that involve published data, directly from the public tables. The $32$ one-dimensional winds and the $16$ multi-dimensional simulations were not rerun by this second program. It checked their recorded mass fluxes, input powers and potential differences against the theorems, and for the simulations also the discrete energy balance and the position of the $L_1$ saddle.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{watson1981} A.~J. Watson, T.~M. Donahue, and J.~C.~G. Walker, ``The dynamics of a rapidly escaping atmosphere: Applications to the evolution of Earth and Venus,'' \textit{Icarus} \textbf{48}, 150--166 (1981), \url{https://doi.org/10.1016/0019-1035(81)90101-9}.
+\bibitem{kasting1983} J.~F. Kasting and J.~B. Pollack, ``Loss of water from Venus. I. Hydrodynamic escape of hydrogen,'' \textit{Icarus} \textbf{53}, 479--508 (1983), \url{https://doi.org/10.1016/0019-1035(83)90212-9}.
+\bibitem{jakosky2018} B.~M. Jakosky, D. Brain, M. Chaffin, S. Curry, J. Deighan, J. Grebowsky, J. Halekas, F. Leblanc, R. Lillis, J.~G. Luhmann, et al., ``Loss of the Martian atmosphere to space: Present-day loss rates determined from MAVEN observations and integrated loss through time,'' \textit{Icarus} \textbf{315}, 146--157 (2018), \url{https://doi.org/10.1016/j.icarus.2018.05.030}.
+\bibitem{brain2016} D.~A. Brain, F. Bagenal, Y.-J. Ma, H. Nilsson, and G. Stenberg Wieser, ``Atmospheric escape from unmagnetized bodies,'' \textit{J.\ Geophys.\ Res.\ Planets} \textbf{121}, 2364--2385 (2016), \url{https://doi.org/10.1002/2016JE005162}.
+\bibitem{zahnle2017} K.~J. Zahnle and D.~C. Catling, ``The Cosmic Shoreline: The evidence that escape determines which planets have atmospheres, and what this may mean for Proxima Centauri b,'' \textit{Astrophys.\ J.} \textbf{843}, 122 (2017), \url{https://doi.org/10.3847/1538-4357/aa7846}.
+\bibitem{mazeh2016} T. Mazeh, T. Holczer, and S. Faigler, ``Dearth of short-period Neptunian exoplanets: A desert in period-mass and period-radius planes,'' \textit{Astron.\ Astrophys.} \textbf{589}, A75 (2016), \url{https://doi.org/10.1051/0004-6361/201528065}.
+\bibitem{owen2013} J.~E. Owen and Y. Wu, ``\textit{Kepler} planets: A tale of evaporation,'' \textit{Astrophys.\ J.} \textbf{775}, 105 (2013), \url{https://doi.org/10.1088/0004-637X/775/2/105}.
+\bibitem{lopez2013} E.~D. Lopez and J.~J. Fortney, ``The role of core mass in controlling evaporation: The \textit{Kepler} radius distribution and the \textit{Kepler}-36 density dichotomy,'' \textit{Astrophys.\ J.} \textbf{776}, 2 (2013), \url{https://doi.org/10.1088/0004-637X/776/1/2}.
+\bibitem{fulton2017} B.~J. Fulton, E.~A. Petigura, A.~W. Howard, H. Isaacson, G.~W. Marcy, P.~A. Cargile, L. Hebb, L.~M. Weiss, J.~A. Johnson, T.~D. Morton, E. Sinukoff, I.~J.~M. Crossfield, and L.~A. Hirsch, ``The California-\textit{Kepler} Survey. III. A gap in the radius distribution of small planets,'' \textit{Astron.\ J.} \textbf{154}, 109 (2017), \url{https://doi.org/10.3847/1538-3881/aa80eb}.
+\bibitem{owen2017} J.~E. Owen and Y. Wu, ``The evaporation valley in the \textit{Kepler} planets,'' \textit{Astrophys.\ J.} \textbf{847}, 29 (2017), \url{https://doi.org/10.3847/1538-4357/aa890a}.
+\bibitem{ginzburg2018} S. Ginzburg, H.~E. Schlichting, and R. Sari, ``Core-powered mass-loss and the radius distribution of small exoplanets,'' \textit{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{476}, 759--765 (2018), \url{https://doi.org/10.1093/mnras/sty290}.
+\bibitem{owen2019} J.~E. Owen, ``Atmospheric escape and the evolution of close-in exoplanets,'' \textit{Annu.\ Rev.\ Earth Planet.\ Sci.} \textbf{47}, 67--90 (2019), \url{https://doi.org/10.1146/annurev-earth-053018-060246}.
+\bibitem{yan2018} F. Yan and T. Henning, ``An extended hydrogen envelope of the extremely hot giant exoplanet KELT-9b,'' \textit{Nature Astron.} \textbf{2}, 714--718 (2018), \url{https://doi.org/10.1038/s41550-018-0503-3}.
+\bibitem{vidalmadjar2003} A. Vidal-Madjar, A. Lecavelier des Etangs, J.-M. D\'esert, G.~E. Ballester, R. Ferlet, G. H\'ebrard, and M. Mayor, ``An extended upper atmosphere around the extrasolar planet HD209458b,'' \textit{Nature} \textbf{422}, 143--146 (2003), \url{https://doi.org/10.1038/nature01448}.
+\bibitem{lecavelier2010} A. Lecavelier des Etangs, D. Ehrenreich, A. Vidal-Madjar, G.~E. Ballester, J.-M. D\'esert, R. Ferlet, G. H\'ebrard, D.~K. Sing, K.-O. Tchakoumegni, and S. Udry, ``Evaporation of the planet HD~189733b observed in H~\textsc{i} Lyman-$\alpha$,'' \textit{Astron.\ Astrophys.} \textbf{514}, A72 (2010), \url{https://doi.org/10.1051/0004-6361/200913347}.
+\bibitem{ehrenreich2015} D. Ehrenreich, V. Bourrier, P.~J. Wheatley, A. Lecavelier des Etangs, G. H\'ebrard, S. Udry, X. Bonfils, X. Delfosse, J.-M. D\'esert, D.~K. Sing, and A. Vidal-Madjar, ``A giant comet-like cloud of hydrogen escaping the warm Neptune-mass exoplanet GJ~436b,'' \textit{Nature} \textbf{522}, 459--461 (2015), \url{https://doi.org/10.1038/nature14501}.
+\bibitem{bourrier2018} V. Bourrier, A. Lecavelier des Etangs, D. Ehrenreich, J. Sanz-Forcada, R. Allart, G.~E. Ballester, L.~A. Buchhave, O. Cohen, D. Deming, T.~M. Evans, A. Garc\'ia Mu\~noz, G.~W. Henry, T. Kataria, P. Lavvas, N. Lewis, M. L\'opez-Morales, M. Marley, D.~K. Sing, and H.~R. Wakeford, ``\textit{Hubble} PanCET: An extended upper atmosphere of neutral hydrogen around the warm Neptune GJ~3470b,'' \textit{Astron.\ Astrophys.} \textbf{620}, A147 (2018), \url{https://doi.org/10.1051/0004-6361/201833675}.
+\bibitem{spake2018} J.~J. Spake, D.~K. Sing, T.~M. Evans, A. Oklop\v{c}i\'c, V. Bourrier, L. Kreidberg, B.~V. Rackham, J. Irwin, D. Ehrenreich, A. Wyttenbach, H.~R. Wakeford, Y. Zhou, K.~L. Chubb, N. Nikolov, J.~M. Goyal, G.~W. Henry, M.~H. Williamson, S. Blumenthal, D.~R. Anderson, C. Hellier, D. Charbonneau, S. Udry, and N. Madhusudhan, ``Helium in the eroding atmosphere of an exoplanet,'' \textit{Nature} \textbf{557}, 68--70 (2018), \url{https://doi.org/10.1038/s41586-018-0067-5}.
+\bibitem{nortmann2018} L. Nortmann, E. Pall\'e, M. Salz, J. Sanz-Forcada, E. Nagel, F.~J. Alonso-Floriano, S. Czesla, F. Yan, G. Chen, I.~A.~G. Snellen, M. Zechmeister, J.~H.~M.~M. Schmitt, M. L\'opez-Puertas, N. Casasayas-Barris, F.~F. Bauer, P.~J. Amado, J.~A. Caballero, S. Dreizler, T. Henning, M. Lamp\'on, D. Montes, K. Molaverdikhani, A. Quirrenbach, A. Reiners, I. Ribas, A. S\'anchez-L\'opez, P.~C. Schneider, and M.~R. Zapatero Osorio, ``Ground-based detection of an extended helium atmosphere in the Saturn-mass exoplanet WASP-69b,'' \textit{Science} \textbf{362}, 1388--1391 (2018), \url{https://doi.org/10.1126/science.aat5348}.
+\bibitem{allart2018} R. Allart, V. Bourrier, C. Lovis, D. Ehrenreich, J.~J. Spake, A. Wyttenbach, L. Pino, F. Pepe, D.~K. Sing, and A. Lecavelier des Etangs, ``Spectrally resolved helium absorption from the extended atmosphere of a warm Neptune-mass exoplanet,'' \textit{Science} \textbf{362}, 1384--1387 (2018), \url{https://doi.org/10.1126/science.aat5879}.
+\bibitem{lampon2021} M. Lamp\'on, M. L\'opez-Puertas, J. Sanz-Forcada, A. S\'anchez-L\'opez, K. Molaverdikhani, S. Czesla, A. Quirrenbach, E. Pall\'e, J.~A. Caballero, T. Henning, M. Salz, L. Nortmann, J. Aceituno, P.~J. Amado, F.~F. Bauer, D. Montes, E. Nagel, A. Reiners, and I. Ribas, ``Modelling the He~\textsc{i} triplet absorption at 10\,830\,\AA{} in the atmospheres of HD~189733\,b and GJ~3470\,b,'' \textit{Astron.\ Astrophys.} \textbf{647}, A129 (2021), \url{https://doi.org/10.1051/0004-6361/202039417}.
+\bibitem{zhang2022} M. Zhang, H.~A. Knutson, L. Wang, F. Dai, and O. Barrag\'an, ``Escaping helium from TOI~560.01, a young mini-Neptune,'' \textit{Astron.\ J.} \textbf{163}, 67 (2022), \url{https://doi.org/10.3847/1538-3881/ac3fa7}.
+\bibitem{kirk2022} J. Kirk, L.~A. Dos Santos, M. L\'opez-Morales, M.~K. Alam, A. Oklop\v{c}i\'c, M. MacLeod, L. Zeng, and G. Zhou, ``Keck/NIRSPEC studies of He~\textsc{i} in the atmospheres of two inflated hot gas giants orbiting K dwarfs: WASP-52b and WASP-177b,'' \textit{Astron.\ J.} \textbf{164}, 24 (2022), \url{https://doi.org/10.3847/1538-3881/ac722f}.
+\bibitem{gladstone2019} G.~R. Gladstone and L.~A. Young, ``New Horizons observations of the atmosphere of Pluto,'' \textit{Annu.\ Rev.\ Earth Planet.\ Sci.} \textbf{47}, 119--140 (2019), \url{https://doi.org/10.1146/annurev-earth-053018-060128}.
+\bibitem{gronoff2020} G. Gronoff, P. Arras, S. Baraka, J.~M. Bell, G. Cessateur, O. Cohen, S.~M. Curry, J.~J. Drake, M. Elrod, J. Erwin, K. Garcia-Sage, C. Garraffo, A. Glocer, N.~G. Heavens, K. Lovato, R. Maggiolo, C.~D. Parkinson, C. Simon Wedlund, D.~R. Weimer, and W.~B. Moore, ``Atmospheric escape processes and planetary atmospheric evolution,'' \textit{J.\ Geophys.\ Res.\ Space Phys.} \textbf{125}, e2019JA027639 (2020), \url{https://doi.org/10.1029/2019JA027639}.
+\bibitem{krenn2021} A.~F. Krenn, L. Fossati, D. Kubyshkina, and H. Lammer, ``A critical assessment of the applicability of the energy-limited approximation for estimating exoplanetary mass-loss rates,'' \textit{Astron.\ Astrophys.} \textbf{650}, A94 (2021), \url{https://doi.org/10.1051/0004-6361/202140437}.
+\bibitem{vissapragada2022} S. Vissapragada, H.~A. Knutson, L.~A. dos Santos, L. Wang, and F. Dai, ``The maximum mass-loss efficiency for a photoionization-driven isothermal Parker wind,'' \textit{Astrophys.\ J.} \textbf{927}, 96 (2022), \url{https://doi.org/10.3847/1538-4357/ac4e8a}.
+\bibitem{parker1958} E.~N. Parker, ``Dynamics of the interplanetary gas and magnetic fields,'' \textit{Astrophys.\ J.} \textbf{128}, 664--676 (1958), \url{https://doi.org/10.1086/146579}.
+\bibitem{lammer2003} H. Lammer, F. Selsis, I. Ribas, E.~F. Guinan, S.~J. Bauer, and W.~W. Weiss, ``Atmospheric loss of exoplanets resulting from stellar X-ray and extreme-ultraviolet heating,'' \textit{Astrophys.\ J.} \textbf{598}, L121--L124 (2003), \url{https://doi.org/10.1086/380815}.
+\bibitem{erkaev2007} N.~V. Erkaev, Yu.~N. Kulikov, H. Lammer, F. Selsis, D. Langmayr, G.~F. Jaritz, and H.~K. Biernat, ``Roche lobe effects on the atmospheric loss from ``Hot Jupiters'','' \textit{Astron.\ Astrophys.} \textbf{472}, 329--334 (2007), \url{https://doi.org/10.1051/0004-6361:20066929}.
+\bibitem{murrayclay2009} R.~A. Murray-Clay, E.~I. Chiang, and N. Murray, ``Atmospheric escape from hot Jupiters,'' \textit{Astrophys.\ J.} \textbf{693}, 23--42 (2009), \url{https://doi.org/10.1088/0004-637X/693/1/23}.
+\bibitem{owen2016} J.~E. Owen and M.~A. Alvarez, ``UV driven evaporation of close-in planets: Energy-limited, recombination-limited, and photon-limited flows,'' \textit{Astrophys.\ J.} \textbf{816}, 34 (2016), \url{https://doi.org/10.3847/0004-637X/816/1/34}.
+\bibitem{yelle2004} R.~V. Yelle, ``Aeronomy of extra-solar giant planets at small orbital distances,'' \textit{Icarus} \textbf{170}, 167--179 (2004), \url{https://doi.org/10.1016/j.icarus.2004.02.008}.
+\bibitem{tian2005} F. Tian, O.~B. Toon, A.~A. Pavlov, and H. De Sterck, ``Transonic hydrodynamic escape of hydrogen from extrasolar planetary atmospheres,'' \textit{Astrophys.\ J.} \textbf{621}, 1049--1060 (2005), \url{https://doi.org/10.1086/427204}.
+\bibitem{salz2016} M. Salz, P.~C. Schneider, S. Czesla, and J.~H.~M.~M. Schmitt, ``Energy-limited escape revised: The transition from strong planetary winds to stable thermospheres,'' \textit{Astron.\ Astrophys.} \textbf{585}, L2 (2016), \url{https://doi.org/10.1051/0004-6361/201527042}.
+\bibitem{kubyshkina2018} D. Kubyshkina, L. Fossati, N.~V. Erkaev, P.~E. Cubillos, C.~P. Johnstone, K.~G. Kislyakova, H. Lammer, M. Lendl, and P. Odert, ``Overcoming the limitations of the energy-limited approximation for planet atmospheric escape,'' \textit{Astrophys.\ J.\ Lett.} \textbf{866}, L18 (2018), \url{https://doi.org/10.3847/2041-8213/aae586}.
+\bibitem{caldiroli2021} A. Caldiroli, F. Haardt, E. Gallo, R. Spinelli, I. Malsky, and E. Rauscher, ``Irradiation-driven escape of primordial planetary atmospheres. I. The ATES photoionization hydrodynamics code,'' \textit{Astron.\ Astrophys.} \textbf{655}, A30 (2021), \url{https://doi.org/10.1051/0004-6361/202141497}.
+\bibitem{adams2011} F.~C. Adams, ``Magnetically controlled outflows from hot Jupiters,'' \textit{Astrophys.\ J.} \textbf{730}, 27 (2011), \url{https://doi.org/10.1088/0004-637X/730/1/27}.
+\bibitem{trammell2011} G.~B. Trammell, P. Arras, and Z.-Y. Li, ``Hot Jupiter magnetospheres,'' \textit{Astrophys.\ J.} \textbf{728}, 152 (2011), \url{https://doi.org/10.1088/0004-637X/728/2/152}.
+\bibitem{owen2014} J.~E. Owen and F.~C. Adams, ``Magnetically controlled mass-loss from extrasolar planets in close orbits,'' \textit{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{444}, 3761--3779 (2014), \url{https://doi.org/10.1093/mnras/stu1684}.
+\bibitem{carolan2021} S. Carolan, A.~A. Vidotto, G. Hazra, C. Villarreal D'Angelo, and D. Kubyshkina, ``The effects of magnetic fields on observational signatures of atmospheric escape in exoplanets: Double tail structures,'' \textit{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{508}, 6001--6012 (2021), \url{https://doi.org/10.1093/mnras/stab2947}.
+\bibitem{chamberlain1963} J.~W. Chamberlain, ``Planetary coronae and atmospheric evaporation,'' \textit{Planet.\ Space Sci.} \textbf{11}, 901--960 (1963), \url{https://doi.org/10.1016/0032-0633(63)90122-3}.
+\bibitem{hunten1973} D.~M. Hunten, ``The escape of light gases from planetary atmospheres,'' \textit{J.\ Atmos.\ Sci.} \textbf{30}, 1481--1494 (1973), \url{https://doi.org/10.1175/1520-0469(1973)030<1481:TEOLGF>2.0.CO;2}.
+\bibitem{catling2017} D.~C. Catling and J.~F. Kasting, \textit{Atmospheric Evolution on Inhabited and Lifeless Worlds} (Cambridge University Press, Cambridge, 2017), \url{https://doi.org/10.1017/9781139020558}.
+\bibitem{tassoul2000} J.-L. Tassoul, \textit{Stellar Rotation} (Cambridge University Press, Cambridge, 2000), \url{https://doi.org/10.1017/CBO9780511546044}.
+\bibitem{federer1969} H. Federer, \textit{Geometric Measure Theory} (Springer, Berlin, 1969), \url{https://doi.org/10.1007/978-3-642-62010-2}.
+\bibitem{spitzer1953} L. Spitzer and R. H\"arm, ``Transport phenomena in a completely ionized gas,'' \textit{Phys.\ Rev.} \textbf{89}, 977--981 (1953), \url{https://doi.org/10.1103/PhysRev.89.977}.
+\bibitem{salz2016cat} M. Salz, S. Czesla, P.~C. Schneider, and J.~H.~M.~M. Schmitt, ``Simulating the escaping atmospheres of hot gas planets in the solar neighborhood,'' \textit{Astron.\ Astrophys.} \textbf{586}, A75 (2016), \url{https://doi.org/10.1051/0004-6361/201526109}.
+\bibitem{lampon2020} M. Lamp\'on, M. L\'opez-Puertas, L.~M. Lara, A. S\'anchez-L\'opez, M. Salz, S. Czesla, J. Sanz-Forcada, K. Molaverdikhani, F.~J. Alonso-Floriano, L. Nortmann, et al., ``Modelling the He~\textsc{i} triplet absorption at 10\,830\,\AA{} in the atmosphere of HD~209458\,b,'' \textit{Astron.\ Astrophys.} \textbf{636}, A13 (2020), \url{https://doi.org/10.1051/0004-6361/201937175}.
+\bibitem{kirk2020} J. Kirk, M.~K. Alam, M. L\'opez-Morales, and L. Zeng, ``Confirmation of WASP-107b's extended helium atmosphere with Keck~II/NIRSPEC,'' \textit{Astron.\ J.} \textbf{159}, 115 (2020), \url{https://doi.org/10.3847/1538-3881/ab6e66}.
+\bibitem{khodachenko2021} M.~L. Khodachenko, I.~F. Shaikhislamov, L. Fossati, H. Lammer, M.~S. Rumenskikh, A.~G. Berezutsky, I.~B. Miroshnichenko, and M.~A. Efimov, ``Simulation of 10830\,\AA{} absorption with a 3D hydrodynamic model reveals the solar He abundance in upper atmosphere of WASP-107b,'' \textit{Mon.\ Not.\ R.\ Astron.\ Soc.\ Lett.} \textbf{503}, L23--L27 (2021), \url{https://doi.org/10.1093/mnrasl/slab015}.
+\bibitem{mansfield2018} M. Mansfield, J.~L. Bean, A. Oklop\v{c}i\'c, L. Kreidberg, J.-M. D\'esert, E.~M.-R. Kempton, M.~R. Line, J.~J. Fortney, G.~W. Henry, M. Mallonn, K.~B. Stevenson, D. Dragomir, R. Allart, and V. Bourrier, ``Detection of helium in the atmosphere of the exo-Neptune HAT-P-11b,'' \textit{Astrophys.\ J.\ Lett.} \textbf{868}, L34 (2018), \url{https://doi.org/10.3847/2041-8213/aaf166}.
+\bibitem{lampon2023} M. Lamp\'on, M. L\'opez-Puertas, J. Sanz-Forcada, S. Czesla, L. Nortmann, N. Casasayas-Barris, J. Orell-Miquel, A. S\'anchez-L\'opez, C. Danielski, E. Pall\'e, K. Molaverdikhani, T. Henning, J.~A. Caballero, P.~J. Amado, A. Quirrenbach, A. Reiners, and I. Ribas, ``Characterisation of the upper atmospheres of HAT-P-32~b, WASP-69~b, GJ~1214~b, and WASP-76~b through their He~\textsc{i} triplet absorption,'' \textit{Astron.\ Astrophys.} \textbf{673}, A140 (2023), \url{https://doi.org/10.1051/0004-6361/202245649}.
+\bibitem{zhang2023} Z. Zhang, C.~V. Morley, M. Gully-Santiago, M. MacLeod, A. Oklop\v{c}i\'c, J. Luna, Q.~H. Tran, J.~P. Ninan, S. Mahadevan, D.~M. Krolikowski, W.~D. Cochran, B.~P. Bowler, M. Endl, G. Stef\'ansson, B.~M. Tofflemire, A. Vanderburg, and G.~R. Zeimann, ``Giant tidal tails of helium escaping the hot Jupiter HAT-P-32~b,'' \textit{Sci.\ Adv.} \textbf{9}, eadf8736 (2023), \url{https://doi.org/10.1126/sciadv.adf8736}.
+\bibitem{wyttenbach2020} A. Wyttenbach, P. Molli\`ere, D. Ehrenreich, H.~M. Cegla, V. Bourrier, C. Lovis, L. Pino, R. Allart, J.~V. Seidel, H.~J. Hoeijmakers, L.~D. Nielsen, B. Lavie, F. Pepe, X. Bonfils, and I.~A.~G. Snellen, ``Mass-loss rate and local thermodynamic state of the KELT-9~b thermosphere from the hydrogen Balmer series,'' \textit{Astron.\ Astrophys.} \textbf{638}, A87 (2020), \url{https://doi.org/10.1051/0004-6361/201937316}.
+\bibitem{fossati2018} L. Fossati, T. Koskinen, J.~D. Lothringer, K. France, M.~E. Young, and A.~G. Sreejith, ``Extreme-ultraviolet Radiation from A-stars: Implications for Ultra-hot Jupiters,'' \textit{Astrophys.\ J.\ Lett.} \textbf{868}, L30 (2018), \url{https://doi.org/10.3847/2041-8213/aaf0a5}.
+\bibitem{czesla2024} S. Czesla, F. Nail, A. Lavail, D. Cont, L. Nortmann, F. Lesjak, M. Rengel, L. Boldt-Christmas, D. Shulyak, U. Seemann, P.~C. Schneider, A. Hatzes, O. Kochukhov, N. Piskunov, A. Reiners, D.~J. Wilson, and F. Yan, ``The overflowing atmosphere of WASP-121~b,'' \textit{Astron.\ Astrophys.} \textbf{692}, A230 (2024), \url{https://doi.org/10.1051/0004-6361/202451003}.
+\bibitem{salz2019} M. Salz, P.~C. Schneider, L. Fossati, S. Czesla, K. France, and J.~H.~M.~M. Schmitt, ``Swift UVOT near-UV transit observations of WASP-121 b,'' \textit{Astron.\ Astrophys.} \textbf{623}, A57 (2019), \url{https://doi.org/10.1051/0004-6361/201732419}.
+\bibitem{akeson2013} R.~L. Akeson, X. Chen, D. Ciardi, M. Crane, J. Good, M. Harbut, E. Jackson, S.~R. Kane, A.~C. Laity, S. Leifer, M. Lynn, D.~L. McElroy, M. Papin, P. Plavchan, S.~V. Ram\'irez, R. Rey, K. von Braun, M. Wittman, M. Abajian, B. Ali, C. Beichman, A. Beekley, G.~B. Berriman, S. Berukoff, G. Bryden, B. Chan, S. Groom, C. Lau, A.~N. Payne, M. Regelson, M. Saucedo, M. Schmitz, J. Stauffer, P. Wyatt, and A. Zhang, ``The NASA Exoplanet Archive: Data and tools for exoplanet research,'' \textit{Publ.\ Astron.\ Soc.\ Pac.} \textbf{125}, 989--999 (2013), \url{https://doi.org/10.1086/672273}.
+\bibitem{christiansen2022} J.~L. Christiansen, ``Five thousand exoplanets at the NASA Exoplanet Archive,'' \textit{Nature Astron.} \textbf{6}, 516--519 (2022), \url{https://doi.org/10.1038/s41550-022-01661-8}.
+\bibitem{garciamunoz2019} A. Garc\'ia Mu\~noz and P.~C. Schneider, ``Rapid escape of ultra-hot exoplanet atmospheres driven by hydrogen Balmer absorption,'' \textit{Astrophys.\ J.\ Lett.} \textbf{884}, L43 (2019), \url{https://doi.org/10.3847/2041-8213/ab498d}.
+\bibitem{barabash2007} S. Barabash, A. Fedorov, J.~J. Sauvaud, R. Lundin, C.~T. Russell, Y. Futaana, T.~L. Zhang, H. Andersson, K. Brinkfeldt, A. Grigoriev, et al., ``The loss of ions from Venus through the plasma wake,'' \textit{Nature} \textbf{450}, 650--653 (2007), \url{https://doi.org/10.1038/nature06434}.
+\bibitem{fedorov2011} A. Fedorov, S. Barabash, J.-A. Sauvaud, Y. Futaana, T.~L. Zhang, R. Lundin, and C. Ferrier, ``Measurements of the ion escape rates from Venus for solar minimum,'' \textit{J.\ Geophys.\ Res.\ Space Phys.} \textbf{116}, A07220 (2011), \url{https://doi.org/10.1029/2011JA016427}.
+\bibitem{cui2008} J. Cui, R.~V. Yelle, and K. Volk, ``Distribution and escape of molecular hydrogen in Titan's thermosphere and exosphere,'' \textit{J.\ Geophys.\ Res.\ Planets} \textbf{113}, E10004 (2008), \url{https://doi.org/10.1029/2007JE003032}.
+\bibitem{cui2009} J. Cui, R.~V. Yelle, V. Vuitton, J.~H. Waite, W.~T. Kasprzak, D.~A. Gell, H.~B. Niemann, I.~C.~F. M\"uller-Wodarg, N. Borggren, G.~G. Fletcher, E.~L. Patrick, E. Raaen, and B.~A. Magee, ``Analysis of Titan's neutral upper atmosphere from Cassini Ion Neutral Mass Spectrometer measurements,'' \textit{Icarus} \textbf{200}, 581--615 (2009), \url{https://doi.org/10.1016/j.icarus.2008.12.005}.
+\bibitem{strobel2009} D.~F. Strobel, ``Titan's hydrodynamically escaping atmosphere: Escape rates and the structure of the exobase region,'' \textit{Icarus} \textbf{202}, 632--641 (2009), \url{https://doi.org/10.1016/j.icarus.2009.03.007}.
+\bibitem{gladstone2016} G.~R. Gladstone, S.~A. Stern, K. Ennico, C.~B. Olkin, H.~A. Weaver, L.~A. Young, M.~E. Summers, D.~F. Strobel, D.~P. Hinson, J.~A. Kammer, et al., ``The atmosphere of Pluto as observed by New Horizons,'' \textit{Science} \textbf{351}, aad8866 (2016), \url{https://doi.org/10.1126/science.aad8866}.
+\bibitem{young2018} L.~A. Young, J.~A. Kammer, A.~J. Steffl, G.~R. Gladstone, M.~E. Summers, D.~F. Strobel, D.~P. Hinson, S.~A. Stern, H.~A. Weaver, C.~B. Olkin, K. Ennico, D.~J. McComas, A.~F. Cheng, P. Gao, P. Lavvas, I.~R. Linscott, M.~L. Wong, Y.~L. Yung, N. Cunningham, M. Davis, J.~W. Parker, E. Schindhelm, O.~H.~W. Siegmund, J. Stone, K. Retherford, and M. Versteeg, ``Structure and composition of Pluto's atmosphere from the New Horizons solar ultraviolet occultation,'' \textit{Icarus} \textbf{300}, 174--199 (2018), \url{https://doi.org/10.1016/j.icarus.2017.09.006}.
+
+\bibitem{mitani2025} H. Mitani, R. Nakatani, and R. Kuiper, ``Physically motivated analytic model of energy efficiency for extreme-ultraviolet-driven atmospheric escape of close-in exoplanets,'' \textit{Astron.\ Astrophys.} \textbf{695}, A153 (2025), \url{https://doi.org/10.1051/0004-6361/202452749}.
+\bibitem{sethi2026} R. Sethi, M. MacLeod, and S. Millholland, ``Atmospheric escape rates of planets in stellar tidal fields from 3-D hydrodynamic simulations,'' preprint (2026), \url{https://arxiv.org/abs/2607.24733}.
+\end{thebibliography}
+
+\end{document}

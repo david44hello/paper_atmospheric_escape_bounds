@@ -1,0 +1,25 @@
+# Radiative Cooling Caps Atmospheric Outflow from Planets of Any Shape, Spin and Tide
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-26)  
+**Permanent record:** https://mathpreprints.org/HFJCG.WCVTH  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25655145  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25655144
+
+## Abstract
+
+How fast can a planet lose its atmosphere to space? Estimates usually combine an energy budget with a fitted heating efficiency and with approximate factors for tides and rotation. We prove five theorems in three dimensions that need no fitted efficiency. They are conditional on stated physical inputs, such as a lower bound Λ₀ ρ² on the radiative cooling of gas of density ρ. The main tool is Gauss's law. Through each level surface of the combined gravitational, tidal and centrifugal potential, the total gravity of a planet of given mass is the same for every shape and every tide, and rotation only lowers it. (1) If a steady flow rises everywhere in a shell between two such surfaces, and no net heat or work flows inward, then the mass-loss rate has an explicit ceiling. For weak cooling it is the energy limit. For strong cooling it grows only like the 2/3 power of the input power, and at a fixed tidal factor the mass of the planet cancels. (2) For turbulent flows that also fall back, but receive no mean energy from above, a ceiling holds at a given rms speed. (3) A magnetic field that closes part of each surface lowers both strong-cooling ceilings, for a dipole by factors in closed form. (4) Without rotation, and if the conductivity depends only on temperature, the average heat conducted down through a shell depends only on the temperatures on its two boundary surfaces, whatever the gas does in between. The entropy produced by conduction has a sharp lower bound. (5) The absorbed stellar power has a ceiling without an assumed absorption radius, and the flux of particles that escape from the exobase has a sharp ceiling in terms of density and kinetic temperature. Computed steady winds in one, two and three dimensions obey the bounds that apply to them. With a reference cooling rate for hydrogen, we estimate for which of 5,531 known exoplanets cooling limited the escape in their youth.
+
+## Contents
+
+- `paper/radiative_cooling_caps_atmospheric_outflow_v1.pdf`: the paper (v1, 37 pages).
+- `paper/radiative_cooling_caps_atmospheric_outflow_v1.tex`: its LaTeX source.
+- `paper/fig1_universal_escape_law.pdf, paper/fig2_benchmarks_and_magnetosphere.pdf, paper/fig3_conduction_and_exobase.pdf, paper/fig4_exoplanet_demographics.pdf`: the figures.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->
