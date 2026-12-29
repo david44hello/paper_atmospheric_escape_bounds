@@ -1,9 +1,9 @@
 # Radiative Cooling Caps Atmospheric Outflow from Planets of Any Shape, Spin and Tide
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-29)  
 **Permanent record:** https://mathpreprints.org/HFJCG.WCVTH  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25655145  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25735523  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25655144
 
 ## Abstract
@@ -16,16 +16,19 @@ Lean 4 source: https://github.com/david44hello/paper_atmospheric_escape_bounds/t
 
 **Partial formalization.** Lean 4 and nanoda checked the proofs. `lake comparator` matched all 31 proved declarations to their Lean statements. Eleven are direct. Twenty are conditional, including steps of this paper's own proof taken as hypotheses. Theorems 1–5 each have selected bounds and reductions in Lean. None is formalized in full. No custom Lean axioms are used. See [the proof guide](lean/README.md) for the assumptions and omissions.
 
-Theorem numbers as in version 1 of the paper.
+Theorem numbers as in version 2 of the paper.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_atmospheric_escape_bounds/
 
 ## Contents
 
-- `paper/radiative_cooling_caps_atmospheric_outflow_v1.pdf`: the paper (v1, 37 pages).
-- `paper/radiative_cooling_caps_atmospheric_outflow_v1.tex`: its LaTeX source.
-- `paper/fig1_universal_escape_law.pdf, paper/fig2_benchmarks_and_magnetosphere.pdf, paper/fig3_conduction_and_exobase.pdf, paper/fig4_exoplanet_demographics.pdf`: the figures.
+- `paper/radiative_cooling_caps_atmospheric_outflow_v2.pdf`: the paper (v2, 37 pages).
+- `paper/radiative_cooling_caps_atmospheric_outflow_v2.tex`: its LaTeX source.
+- `paper/fig1_universal_escape_law.pdf, paper/fig4_exoplanet_demographics.pdf, paper/fig2_benchmarks_and_magnetosphere.pdf, paper/fig3_conduction_and_exobase.pdf`: the figures.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -37,8 +40,8 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_atmosp
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 11:50:44 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981689** (`2026-12-26 13:32:07 UTC`)
-- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](timestamps/lean_v1/SHA256SUMS.txt) (29 files: lean/) | RFC 3161 (DigiCert): `2026-12-29 01:18:18 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-29 01:18 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_atmospheric_escape_bounds/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_atmospheric_escape_bounds/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 11:50:44 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981689** (`2026-12-26 13:32:07 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_atmospheric_escape_bounds/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_atmospheric_escape_bounds/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (29 files: lean/) | RFC 3161 (DigiCert): `2026-12-29 01:18:18 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-29 01:18 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
