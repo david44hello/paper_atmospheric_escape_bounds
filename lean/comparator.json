@@ -1,0 +1,43 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "AtmosphericEscape.Paper.lemma_1_gauss_law",
+    "AtmosphericEscape.Paper.lemma_1_coarea_div_grad",
+    "AtmosphericEscape.Paper.lemma_2_energy_flux",
+    "AtmosphericEscape.Paper.thm_1_transcendental",
+    "AtmosphericEscape.Paper.thm_1_cardano_envelope",
+    "AtmosphericEscape.Paper.thm_1_strong_cooling",
+    "AtmosphericEscape.Paper.thm_1_energy_limit_zero_cooling",
+    "AtmosphericEscape.Paper.cor_1_rotating_bound",
+    "AtmosphericEscape.Paper.thm_1_ballistic_sharpness",
+    "AtmosphericEscape.Paper.thm_2a_recirculation",
+    "AtmosphericEscape.Paper.thm_2a_averaged_quadratic_law",
+    "AtmosphericEscape.Paper.thm_2a_fatou_time_average",
+    "AtmosphericEscape.Paper.thm_2b_photon_limit",
+    "AtmosphericEscape.Paper.thm_2b_partial_ionization",
+    "AtmosphericEscape.Paper.thm_3_open_field_cubic",
+    "AtmosphericEscape.Paper.thm_3_open_field_recomb",
+    "AtmosphericEscape.Paper.thm_3_closed_zero_outflow",
+    "AtmosphericEscape.Paper.thm_3_dipole_closed_form",
+    "AtmosphericEscape.Paper.thm_4_conduction_identity",
+    "AtmosphericEscape.Paper.thm_4_hydrostatic_heating",
+    "AtmosphericEscape.Paper.thm_4_entropy_floor",
+    "AtmosphericEscape.Paper.thm_4_closed_forms",
+    "AtmosphericEscape.Paper.thm_5a_roche_shadow_jensen",
+    "AtmosphericEscape.Paper.thm_5a_optical_depth_closure",
+    "AtmosphericEscape.Paper.thm_5b_kinetic_exobase_envelope",
+    "AtmosphericEscape.Paper.thm_5b_radon_attainment",
+    "AtmosphericEscape.Paper.thm_5b_smooth_supremum",
+    "AtmosphericEscape.Paper.thm_5b_energy_bridge",
+    "AtmosphericEscape.Paper.centrifugal_laplacian",
+    "AtmosphericEscape.Paper.cold_ballistic_euler_realization",
+    "AtmosphericEscape.Paper.variational_ode_attainment"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
